@@ -56,17 +56,28 @@ DATASETS = {
     },
     "flood-myths": {
         "title": "Wheel of Heaven Flood-Myth Concordance",
-        "subtitle": "Eleven ancient flood traditions compared side by side (CC0)",
-        "blurb": "A comparative table of eleven ancient flood traditions — survivor, decreeing power, "
-                 "warner, cause, vessel, birds released, landing place, and aftermath — with links to "
-                 "the digitized source texts.",
+        "subtitle": "Eleven flood accounts with cited observations and evidence states (CC0)",
+        "version": "1.2",
+        "blurb": "Eleven textual flood accounts compared through 88 passage-level observations: "
+                 "survivor, decree, warning, cause, vessel, birds, landing and aftermath. "
+                 "Named editions, evidence states and qualified chronology accompany the values.",
+        "provenance": "Projected from the reviewed Wheel of Heaven core concordance. "
+                      "The JSON contains the source register, inspected scopes and relationship records.",
+        "limitations": "Attested means stated in the selected representation, not historically verified. "
+                       "Not-stated and damaged-text values do not establish absence. Read the state, references "
+                       "and note with every observation. Composition, witness, internal date and event date "
+                       "are distinct; legacy_date retains unendorsed old values. Related textual streams are "
+                       "not independent evidence. CC0 covers the compiled observations, not the linked source editions.",
         "keywords": ["flood-myth", "deluge", "comparative-mythology", "ancient-near-east",
                      "atrahasis", "gilgamesh", "genesis", "digital-humanities"],
-        "columns": "tradition, source_text, approx_date, survivor, flood_decreed_by, warned_by, "
-                   "cause, vessel, birds_released, landing_place, aftermath, woh_library",
-        "files": ["datasets/flood-myths.csv", "datasets/flood-myths.json"],
+        "kaggle_keywords": ["text", "history"],
+        "columns": "Account CSV: original 13 columns plus inspected_scope, per-field state/references/note, "
+                   "and JSON-encoded chronology. Observation CSV: one cited observation per row. "
+                   "Chronology CSV: four distinct date kinds per account. JSON: complete structured record.",
+        "files": ["datasets/flood-myths.csv", "datasets/flood-myths.json",
+                  "datasets/flood-myths-observations.csv", "datasets/flood-myths-chronology.csv"],
         "landing": f"{WWW}/datasets/flood-myths/",
-        "records": "11 traditions",
+        "records": "11 accounts; 88 observations; 44 chronology fields, five with qualified positive values",
     },
     "divine-council-index": {
         "title": "Wheel of Heaven Divine-Council Index",
@@ -121,6 +132,7 @@ DATASETS = {
         "records": "48 traditions",
     },
     "myth-index": {
+        "version": "1.1",
         "title": "Wheel of Heaven Myth Index",
         "subtitle": "75 myth-motif attestations across 9 families, ATU/TMI-aligned (CC0)",
         "blurb": "A cross-cultural index of mythological motifs — flood, divine council, theomachy, "
@@ -208,6 +220,9 @@ def hf_card(slug, d):
         if slug == "content-graph"
         else f"configs:\n- config_name: default\n  data_files: {slug}.csv\n"
     )
+    if slug == "flood-myths":
+        configs += ("- config_name: observations\n  data_files: flood-myths-observations.csv\n"
+                    "- config_name: chronology\n  data_files: flood-myths-chronology.csv\n")
     front = (
         "---\n"
         "license: cc0-1.0\n"
@@ -224,9 +239,9 @@ def hf_card(slug, d):
         f"- **Columns / structure:** {d['columns']}\n"
         f"- **Formats:** {', '.join(Path(f).suffix[1:].upper() for f in d['files'])}\n"
         f"- **License:** CC0-1.0 (public domain)\n"
-        f"- **Version:** {VERSION}\n\n"
+        f"- **Version:** {d.get('version', VERSION)}\n\n"
         "## Provenance\n\n"
-        f"Extracted from the live [Wheel of Heaven]({WWW}) corpus and published as open data. "
+        f"{d.get('provenance', 'Extracted from the Wheel of Heaven corpus and published as open data.')} "
         f"A documented landing page with a citation widget lives at "
         f"[{d['landing']}]({d['landing']}); the same files are served from the project API at "
         f"[{API}/v1/]({API}/v1/).\n\n"
@@ -235,6 +250,8 @@ def hf_card(slug, d):
         f"{AUTHOR}. {d['title']}. {ORG}, 2026. CC0-1.0. {d['landing']}\n"
         "```\n"
     )
+    if d.get("limitations"):
+        body += "\n## Reading the evidence\n\n" + d["limitations"] + "\n"
     return front + body
 
 
@@ -249,13 +266,17 @@ def kaggle_meta(slug, d, kaggle_user):
         f"Extracted from the Wheel of Heaven corpus. Documented landing page with a citation widget: "
         f"{d['landing']} — API copy: {API}/v1/.\n"
     )
+    if d.get("version"):
+        desc += f"\nVersion: {d['version']}.\n"
+    if d.get("limitations"):
+        desc += "\n" + d["limitations"] + "\n"
     return {
         "title": d["title"],
         "id": f"{kaggle_user}/{slug}",
         "subtitle": subtitle,
         "description": desc,
         "licenses": [{"name": "CC0-1.0"}],
-        "keywords": d["keywords"],
+        "keywords": d.get("kaggle_keywords", d["keywords"]),
         "resources": [{"path": Path(f).name, "description": d["title"]} for f in d["files"]],
     }
 
@@ -290,8 +311,12 @@ def main():
     if missing:
         sys.exit("missing source files:\n  " + "\n  ".join(missing))
 
-    if DIST.exists():
-        shutil.rmtree(DIST)
+    # A single-dataset rebuild must not discard other prepared upload folders.
+    for platform in ("huggingface", "kaggle"):
+        for slug in slugs:
+            folder = DIST / platform / slug
+            if folder.exists():
+                shutil.rmtree(folder)
     print(f"Packaging {len(slugs)} dataset(s) → {DIST.relative_to(ROOT)}/  (kaggle user: {args.kaggle_user})\n")
     for s in slugs:
         build(s, DATASETS[s], args.kaggle_user)

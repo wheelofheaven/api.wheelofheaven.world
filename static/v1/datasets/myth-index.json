@@ -2,7 +2,7 @@
  "name": "Wheel of Heaven Myth Index",
  "description": "A cross-cultural index of mythological motifs — flood, divine council, theomachy, creation of humans, sky-descent, tower of Babel, giants, garden-paradise, and the immortality quest — one row per attestation, with named primary text, locator, Thompson Motif-Index cross-references, and links to the digitized source texts. CC0 public domain.",
  "license": "CC0-1.0",
- "version": "1.0",
+ "version": "1.1",
  "landing_page": "https://www.wheelofheaven.world/datasets/myth-index/",
  "columns": [
   "id",
@@ -25,9 +25,9 @@
    "id": "flood-sumerian-ziusudra",
    "motif_family": "flood",
    "tradition": "Sumerian",
-   "source_text": "Eridu Genesis / Sumerian Flood Story",
-   "reference": "ETCSL 1.7.4 (Sumerian Flood Story, segments C–E)",
-   "summary": "The gods resolve to destroy humankind; Ziusudra, king of Shuruppak, is warned by Enki, rides out the seven-day flood in a great boat, and is granted eternal life in Dilmun.",
+   "source_text": "Sumerian Flood Story, selected surviving lines",
+   "reference": "Jacobsen/Livius 81′–185′; ETCSL composite gap structure C–E; Kramer 1963 pp. 163–164",
+   "summary": "Ziusudra, king and priest, hears a warning from a voice tentatively identified as Enki. He survives in a large boat, sacrifices to Utu, and receives enduring life in Dilmun.",
    "thompson_motifs": [
     "A1010",
     "A1021"
@@ -35,7 +35,7 @@
    "atu_type": "",
    "aarne_1910_type": "",
    "woh_wiki": "https://www.wheelofheaven.world/wiki/great-flood/",
-   "woh_library": "https://www.wheelofheaven.world/library/eridu-genesis/",
+   "woh_library": "https://www.wheelofheaven.world/library/flood-story-woh/",
    "see_dataset": "flood-myths",
    "woh_reading": "Canon reads the flood as a deliberate planetary reset ordered from the Elohim home world, with a favored lineage preserved."
   },
@@ -43,9 +43,9 @@
    "id": "flood-babylonian-atrahasis",
    "motif_family": "flood",
    "tradition": "Babylonian (Akkadian)",
-   "source_text": "Atra-ḫasīs",
-   "reference": "Atra-ḫasīs, Tablet III (OB version)",
-   "summary": "Enlil, exasperated by the noise of overpopulated humankind, has the assembly swear a flood into being; Enki leaks the plan through a reed wall and Atra-ḫasīs builds the boat that saves his household.",
+   "source_text": "Atra-hasis, Sippar Tablet III with synoptic motivation passages",
+   "reference": "SEAL III C1 (+) C2, displayed translation i–viii; I 351–363; II A 1–20, E 56–78, G 16–97 and H 1–28",
+   "summary": "Human multiplication and noise prompt successive disasters, escalating to the flood. Enki warns Atrahasis through the reed wall; his family boards a roofed boat. The cited SEAL passages distinguish the Sippar witness from synoptic material.",
    "thompson_motifs": [
     "A1010",
     "A1018",
@@ -62,9 +62,9 @@
    "id": "flood-babylonian-utnapishtim",
    "motif_family": "flood",
    "tradition": "Babylonian (Akkadian)",
-   "source_text": "Epic of Gilgamesh, Tablet XI",
-   "reference": "Epic of Gilgamesh, Tablet XI.1–206",
-   "summary": "Utnapishtim recounts to Gilgamesh how Ea told him to build a cube-shaped boat, how the storm terrified even the gods, and how the raven he released did not return; he and his wife receive immortality.",
+   "source_text": "Epic of Gilgamesh, Standard Babylonian Tablet XI",
+   "reference": "Kovacs/Livius XI.1–205",
+   "summary": "Ea warns Utnapishtim, who builds an equal-sided boat with six decks forming seven levels. He releases a dove, swallow and raven; the boat rests at Nimus, and he and his wife receive immortality.",
    "thompson_motifs": [
     "A1010",
     "A1021",
@@ -82,8 +82,8 @@
    "motif_family": "flood",
    "tradition": "Hebrew / Biblical",
    "source_text": "Genesis 6–9",
-   "reference": "Genesis 6:5–9:17",
-   "summary": "Yahweh resolves to blot out corrupt humankind; Noah builds the ark to specification, survives the flood with his family and the animals, and receives the rainbow covenant.",
+   "reference": "Genesis 6, 8 and 9, JPS/Mechon-Mamre",
+   "summary": "Noah receives instructions for the ark and survives with his family. The selected passages describe wickedness and violence, the bird releases, the mountains of Ararat, sacrifice and a covenant after the flood.",
    "thompson_motifs": [
     "A1010",
     "A1018",
@@ -101,9 +101,9 @@
    "id": "flood-islamic-nuh",
    "motif_family": "flood",
    "tradition": "Islamic",
-   "source_text": "Qurʾān (Sūrahs 11, 71, 23)",
-   "reference": "Qurʾān 11:25–48; 71:1–28; 23:23–30",
-   "summary": "Nūḥ preaches in vain, builds the ark under revelation, and the disbelievers — his own son among them — drown; the ark comes to rest on Mount Jūdī.",
+   "source_text": "Qur’an 11:25–49",
+   "reference": "Shakir/Livius 11:25–49",
+   "summary": "In Qur’an 11, Nuh builds the ark under revelation. Believers and the permitted family members board; his son drowns, and the ark rests on al-Judi. No bird release is stated in the inspected passage.",
    "thompson_motifs": [
     "A1010",
     "A1018",
@@ -120,9 +120,9 @@
    "id": "flood-greek-deucalion",
    "motif_family": "flood",
    "tradition": "Greek",
-   "source_text": "Apollodorus, Bibliotheca 1.7.2",
-   "reference": "Apollodorus, Bibliotheca 1.7.2",
-   "summary": "Zeus floods the Bronze Age race; forewarned by Prometheus, Deucalion floats in a chest to Parnassus and repopulates the earth with Pyrrha by casting stones over their shoulders.",
+   "source_text": "Apollodorus, Library 1.7.2",
+   "reference": "Frazer 1921, 1.7.2",
+   "summary": "Prometheus advises Deucalion, who survives with Pyrrha in a chest and reaches Parnassus. Apollodorus also reports other mountain survivors; Zeus instructs the couple to throw stones to produce people.",
    "thompson_motifs": [
     "A1010",
     "A1021"
@@ -138,9 +138,9 @@
    "id": "flood-berossus-xisuthros",
    "motif_family": "flood",
    "tradition": "Greco-Babylonian",
-   "source_text": "Berossus, Babyloniaca (via Alexander Polyhistor)",
-   "reference": "Berossos, Babyloniaca (FGrH 680 F 4)",
-   "summary": "Kronos reveals the coming flood to Xisuthros, who buries the writings at Sippar, builds an enormous boat, releases birds three times, and is translated to live with the gods.",
+   "source_text": "Berossus flood fragment preserved in Syncellus",
+   "reference": "Chronological Excerpts 53–56, Verbrugghe/Wickersham adaptation",
+   "summary": "Cronus warns Xisuthrus, who builds a large boat and releases birds three times. The account preserved through Syncellus places the landing in Armenia; Xisuthrus, his wife, daughter and pilot join the gods.",
    "thompson_motifs": [
     "A1010",
     "A1021",
@@ -157,9 +157,9 @@
    "id": "flood-vedic-manu",
    "motif_family": "flood",
    "tradition": "Vedic / Hindu",
-   "source_text": "Śatapatha Brāhmaṇa 1.8.1",
-   "reference": "Śatapatha Brāhmaṇa 1.8.1.1–10",
-   "summary": "A fish Manu spares grows huge, warns him of the flood, and tows his boat to the northern mountain; sole survivor, Manu regenerates humankind through Iḍā.",
+   "source_text": "Śatapatha Brāhmaṇa, Mādhyandina 1.8.1.1–11",
+   "reference": "Eggeling 1882; TITUS 1–6 and Sacred Texts 7–11",
+   "summary": "An unnamed fish warns Manu and tows his ship to the northern mountain. Manu alone survives in the selected passage and, through subsequent ritual and Ida, generates his race.",
    "thompson_motifs": [
     "A1010",
     "A1021"
@@ -175,9 +175,9 @@
    "id": "flood-aztec-tata-nena",
    "motif_family": "flood",
    "tradition": "Aztec / Nahua",
-   "source_text": "Leyenda de los Soles (Codex Chimalpopoca)",
-   "reference": "Leyenda de los Soles (Codex Chimalpopoca), the Fourth Sun (Nahui-Atl)",
-   "summary": "At the end of the Fourth Sun the world drowns; Tata and Nena ride out the flood in a hollowed cypress log, but roast a fish against orders and are turned into dogs by Tezcatlipoca.",
+   "source_text": "Leyenda de los Soles, water-sun and Tata/Nene episodes",
+   "reference": "Velázquez 1992, pp. 119–120",
+   "summary": "In Velázquez’s translation, Titlacahuan warns Tata and Nene to enter a hollowed ahuehuetl. After the waters diminish, they cook fish; the smoke provokes the gods, and Titlacahuan/Tezcatlipoca turns them into dogs.",
    "thompson_motifs": [
     "A1010",
     "A1021"
@@ -193,9 +193,9 @@
    "id": "flood-inca-viracocha",
    "motif_family": "flood",
    "tradition": "Andean / Inca",
-   "source_text": "Betanzos, Suma y narración de los Incas; Molina, Relación de las fábulas y ritos de los Incas",
-   "reference": "Betanzos, Suma y narración de los Incas I.1–2; Molina, Relación de las fábulas y ritos",
-   "summary": "Colonial chroniclers record that Con Ticci Viracocha destroyed a first, disobedient race by flood and refashioned humanity in stone at Tiwanaku by Lake Titicaca.",
+   "source_text": "Molina, An Account of the Fables and Rites of the Yncas",
+   "reference": "Markham 1873, pp. 4–5",
+   "summary": "Molina’s selected account describes an unnamed man and woman surviving in a box. Afterward the Creator forms nations from clay at Huanaco, glossed by Markham as Tia-huanacu; no initiating flood motive is stated.",
    "thompson_motifs": [
     "A1010"
    ],
@@ -210,9 +210,9 @@
    "id": "flood-norse-bergelmir",
    "motif_family": "flood",
    "tradition": "Norse",
-   "source_text": "Prose Edda (Gylfaginning); Vafþrúðnismál",
-   "reference": "Vafþrúðnismál 35; Gylfaginning 7",
-   "summary": "The blood of the slain primordial giant Ymir drowns the frost-giants; only Bergelmir and his wife escape — on Snorri’s reading aboard a lúðr, a hollowed trunk — to continue the jötnar.",
+   "source_text": "Snorri, Gylfaginning VII, including its quoted verse",
+   "reference": "Brodeur 1916, p. 19",
+   "summary": "Ymir’s blood drowns the rime-giants; Bergelmir and his wife survive and continue their lineage. Brodeur renders their vessel as a ship but glosses it as a mill-bench or mortar, leaving the object uncertain.",
    "thompson_motifs": [
     "A1010",
     "A1012.3.1"
@@ -1337,5 +1337,6 @@
    "see_dataset": "",
    "woh_reading": ""
   }
- ]
+ ],
+ "revision_note": "Flood-family summaries and inspected scopes reconciled with Flood-Myth Concordance 1.2; other motif families and motif classifications were not reassessed."
 }

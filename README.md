@@ -123,6 +123,18 @@ mise exec -- python3 -m unittest discover -s scripts -p 'test_graph.py' -v
 
 ## Data Sources
 
+The Flood-Myth Concordance 1.2 is projected manually from the reviewed record
+in sibling `core/docs/research/flood-concordance/`. Run
+`python3 scripts/build_flood_concordance.py` to update its four static downloads,
+identical www download copies, and the marked account section of the www page.
+Use `--check` to detect drift. Ordinary API deployment serves these committed
+files and does not require a core checkout. See the
+[dataset documentation](https://docs.wheelofheaven.world/reference/datasets/#flood-myth-concordance)
+for evidence states, date semantics and compatibility with the original columns.
+
+Run the focused download and packaging checks with
+`mise exec -- python3 -m unittest discover -s scripts -p 'test_flood_concordance.py' -v`.
+
 This API generates JSON from two data submodules:
 
 | Submodule | Path | Description |
