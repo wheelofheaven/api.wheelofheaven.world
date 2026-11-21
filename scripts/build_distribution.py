@@ -81,7 +81,8 @@ DATASETS = {
     },
     "divine-council-index": {
         "title": "Wheel of Heaven Divine-Council Index",
-        "subtitle": "Divine assemblies and courts across eleven traditions, with cited evidence states (CC0)",
+        "version": "1.2",
+        "subtitle": "Divine assemblies and courts in eleven traditions, with evidence states (CC0)",
         "blurb": "Sixteen passages in which divine beings gather with a ruler (assembly, court, throne vision "
                  "or allotment) across eleven traditions. Each field is checked against a named edition and "
                  "carries an evidence state, locator and note; scene type and attested deliberation are "
@@ -134,9 +135,9 @@ DATASETS = {
         "records": "48 traditions",
     },
     "myth-index": {
-        "version": "1.1",
+        "version": "1.2",
         "title": "Wheel of Heaven Myth Index",
-        "subtitle": "75 myth-motif attestations across 9 families, ATU/TMI-aligned (CC0)",
+        "subtitle": "74 myth-motif attestations across 9 families, ATU/TMI-aligned (CC0)",
         "blurb": "A cross-cultural index of mythological motifs — flood, divine council, theomachy, "
                  "creation of humans, sky-descent, tower of Babel, giants, garden-paradise, and the "
                  "immortality quest. One row per attestation, with named primary text, locator, "
@@ -150,7 +151,7 @@ DATASETS = {
                    "atu_type, aarne_1910_type, woh_wiki, woh_library, see_dataset, woh_reading",
         "files": ["datasets/myth-index.csv", "datasets/myth-index.json"],
         "landing": f"{WWW}/datasets/myth-index/",
-        "records": "75 attestations across 9 motif families",
+        "records": "74 attestations across 9 motif families",
     },
     "aarne-1910-tale-types": {
         "title": "Aarne 1910 Tale-Type Index (Verzeichnis der Märchentypen)",
