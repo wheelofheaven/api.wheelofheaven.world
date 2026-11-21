@@ -135,6 +135,13 @@ for evidence states, date semantics and compatibility with the original columns.
 Run the focused download and packaging checks with
 `mise exec -- python3 -m unittest discover -s scripts -p 'test_flood_concordance.py' -v`.
 
+The Divine-Council Index 1.2 is projected the same way from
+`core/docs/research/divine-council-index/` (`audit.json`, the reviewed source
+audit, and `release-1.2.json`, the founder's release decisions). Run
+`python3 scripts/build_divine_council_index.py` to update its three static
+downloads, or `--check` to detect drift; test with
+`mise exec -- python3 -m unittest discover -s scripts -p 'test_divine_council_index.py' -v`.
+
 This API generates JSON from two data submodules:
 
 | Submodule | Path | Description |

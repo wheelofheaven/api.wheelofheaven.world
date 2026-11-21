@@ -51,6 +51,7 @@
         "flood_myths_json": "/v1/datasets/flood-myths.json",
         "divine_council_index_csv": "/v1/datasets/divine-council-index.csv",
         "divine_council_index_json": "/v1/datasets/divine-council-index.json",
+        "divine_council_index_observations_csv": "/v1/datasets/divine-council-index-observations.csv",
         "theomachy_crossrefs_csv": "/v1/datasets/theomachy-crossrefs.csv",
         "theomachy_crossrefs_json": "/v1/datasets/theomachy-crossrefs.json",
         "world_ages_csv": "/v1/datasets/world-ages.csv",

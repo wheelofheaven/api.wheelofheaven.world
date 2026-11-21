@@ -2,7 +2,7 @@
  "name": "Wheel of Heaven Myth Index",
  "description": "A cross-cultural index of mythological motifs — flood, divine council, theomachy, creation of humans, sky-descent, tower of Babel, giants, garden-paradise, and the immortality quest — one row per attestation, with named primary text, locator, Thompson Motif-Index cross-references, and links to the digitized source texts. CC0 public domain.",
  "license": "CC0-1.0",
- "version": "1.1",
+ "version": "1.2",
  "landing_page": "https://www.wheelofheaven.world/datasets/myth-index/",
  "columns": [
   "id",
@@ -19,7 +19,7 @@
   "see_dataset",
   "woh_reading"
  ],
- "count": 75,
+ "count": 74,
  "rows": [
   {
    "id": "flood-sumerian-ziusudra",
@@ -229,8 +229,8 @@
    "motif_family": "divine-council",
    "tradition": "Ugaritic (Canaanite)",
    "source_text": "Baal Cycle",
-   "reference": "KTU 1.1–1.6",
-   "summary": "At Ugarit the sons of El sit as the assembled council (pḫr mʿd) under aged El while Baal, Yam and Mot contend for kingship.",
+   "reference": "KTU 1.1 IV 1–32 (inspected); KTU 1.2 I and 1.4 VI (cited, not inspected)",
+   "summary": "El names his son Yam at a divine feast; the assembly scene in which Yam's envoys come before the gathered gods (KTU 1.2 I) is cited here but was not inspected in a line-numbered edition.",
    "thompson_motifs": [
     "A167.1"
    ],
@@ -239,15 +239,15 @@
    "woh_wiki": "https://www.wheelofheaven.world/wiki/council-of-eternals/",
    "woh_library": "https://www.wheelofheaven.world/library/baal-cycle-woh/",
    "see_dataset": "divine-council-index",
-   "woh_reading": "Canon: the biblical divine council preserves the memory of the Council of the Eternals presided over by Yahweh."
+   "woh_reading": "The corpus compares the biblical and Ugaritic councils with the canon's Council of the Eternals, whose majority stands behind its president, Yahweh (LWTE 2:28); a resemblance, not an identification."
   },
   {
    "id": "divine-council-hebrew-psalm-82",
    "motif_family": "divine-council",
    "tradition": "Hebrew / Biblical",
    "source_text": "Psalms",
-   "reference": "Psalm 82:1",
-   "summary": "Elohim takes his stand in the council of El and sentences the gods of the nations to die like men — the courtroom scene of biblical council theology.",
+   "reference": "Psalm 82:1–8 (assembly 82:1; indictment 82:2–5; sentence 82:6–7; appeal 82:8)",
+   "summary": "God takes his stand in the assembly of El and judges the ʾĕlōhîm, sentencing them to die like men; whether the ʾĕlōhîm are gods or human judges is a matter of reading.",
    "thompson_motifs": [
     "A167.1"
    ],
@@ -264,7 +264,7 @@
    "tradition": "Hebrew / Biblical",
    "source_text": "1 Kings (Micaiah's vision)",
    "reference": "1 Kings 22:19–23",
-   "summary": "Micaiah sees Yahweh enthroned with the host of heaven at his right and left, deliberating how to entice Ahab; a spirit volunteers.",
+   "summary": "Micaiah sees Yahweh enthroned with all the host of heaven at his right and left; they propose ways to entice Ahab until a spirit volunteers.",
    "thompson_motifs": [
     "A167.1"
    ],
@@ -280,8 +280,8 @@
    "motif_family": "divine-council",
    "tradition": "Hebrew / Biblical",
    "source_text": "Job (heavenly court)",
-   "reference": "Job 1:6; 2:1",
-   "summary": "The sons of God present themselves before Yahweh on a set day, the Accuser among them, and the wager over Job is struck in session.",
+   "reference": "Job 1:6–12; 2:1–7",
+   "summary": "The sons of God present themselves before Yahweh, the satan among them; the satan challenges Job's integrity and Yahweh permits a test.",
    "thompson_motifs": [
     "A167.1"
    ],
@@ -298,7 +298,7 @@
    "tradition": "Hebrew / Biblical",
    "source_text": "Deuteronomy (Song of Moses)",
    "reference": "Deuteronomy 32:8–9",
-   "summary": "ʿElyon divides the nations according to the number of the sons of God, each people allotted to a council member; Yahweh’s own portion is Israel.",
+   "summary": "The Most High divides the nations according to the number of the sons of God (4QDeut^j; the Masoretic text reads 'children of Israel'); Yahweh's portion is his people Jacob.",
    "thompson_motifs": [
     "A167.1"
    ],
@@ -315,7 +315,7 @@
    "tradition": "Hebrew / Biblical",
    "source_text": "Isaiah (throne vision)",
    "reference": "Isaiah 6:1–8",
-   "summary": "Isaiah’s throne vision: seraphim in attendance and the council plural — “who will go for us?” — before the prophet volunteers.",
+   "summary": "Isaiah sees the Lord enthroned with seraphim standing above; the Lord asks 'whom shall I send, and who will go for us?' and the prophet volunteers.",
    "thompson_motifs": [
     "A167.1"
    ],
@@ -331,8 +331,8 @@
    "motif_family": "divine-council",
    "tradition": "Babylonian (Akkadian)",
    "source_text": "Enūma Eliš",
-   "reference": "Tablets II–VI",
-   "summary": "The assembly of the gods (puḫur ilāni) feasts, deliberates, and invests Marduk with kingship and the Tablet of Destinies to face Tiamat.",
+   "reference": "Tablet III 1–66, 109–138; IV 1–34 (King 1902 numbering); Tablet VI assemblies not located in an inspected edition",
+   "summary": "The gods gather before Anšar, decree Marduk's fate and give him kingship, throne, sceptre and weapon to fight Tiamat; Marduk later takes the Tablet of Destinies from Kingu.",
    "thompson_motifs": [
     "A167",
     "A167.1"
@@ -340,7 +340,7 @@
    "atu_type": "",
    "aarne_1910_type": "",
    "woh_wiki": "https://www.wheelofheaven.world/wiki/anunnaki/",
-   "woh_library": "",
+   "woh_library": "https://www.wheelofheaven.world/library/enuma-elish/",
    "see_dataset": "divine-council-index",
    "woh_reading": ""
   },
@@ -349,8 +349,8 @@
    "motif_family": "divine-council",
    "tradition": "Babylonian (Akkadian)",
    "source_text": "Atra-ḫasīs",
-   "reference": "Tablets I–III",
-   "summary": "The great gods in assembly swear the flood into being over Enki’s dissent — divine policy made by vote and oath.",
+   "reference": "I 7–18, 101–144, 172–226 (offices; assembly on the Igigi strike; creation of man); II Seg. A 5–15, E 9–16, E 67–74, G 49q–u, G 63–97, H 1–28; III C1 iii 36′–54′, v 39″–45″, vi 5–27, vi 41′–44′",
+   "summary": "Under Anu as king and Enlil as counsellor the gods decide in assembly, on the creation of humans, the plagues and the flood; Enki objects to the oath (in restored lines) and criticizes the flood afterwards.",
    "thompson_motifs": [
     "A167",
     "A167.1"
@@ -367,8 +367,8 @@
    "motif_family": "divine-council",
    "tradition": "Second Temple / Apocrypha",
    "source_text": "Book of the Watchers (1 Enoch)",
-   "reference": "1 Enoch 6–16; 14",
-   "summary": "The heavenly court of the Holy Ones judges the Watchers who descended; the archangels petition and sentence is passed.",
+   "reference": "1 Enoch 9:1–11; 10:1–16; 12:1–16:4 (throne vision 14:8–25)",
+   "summary": "The archangels petition the Most High, who sentences the Watchers; in Enoch's throne vision the Great Glory is attended by myriads but 'needed no counsellor' (1 Enoch 14:22).",
    "thompson_motifs": [
     "A167.1",
     "V236"
@@ -381,29 +381,12 @@
    "woh_reading": ""
   },
   {
-   "id": "divine-council-anatolian-song-of-emergence",
-   "motif_family": "divine-council",
-   "tradition": "Hurrian-Hittite",
-   "source_text": "Song of Emergence (Kingship in Heaven)",
-   "reference": "CTH 344",
-   "summary": "Kingship in heaven passes dynastically — Alalu, Anu, Kumarbi, Teshub — the council rendered as a succession struggle among the gods of heaven.",
-   "thompson_motifs": [
-    "A167"
-   ],
-   "atu_type": "",
-   "aarne_1910_type": "",
-   "woh_wiki": "https://www.wheelofheaven.world/wiki/theomachy/",
-   "woh_library": "",
-   "see_dataset": "divine-council-index",
-   "woh_reading": ""
-  },
-  {
    "id": "divine-council-mormon-council-in-heaven",
    "motif_family": "divine-council",
    "tradition": "Latter-day Saint",
    "source_text": "Book of Moses / Book of Abraham",
-   "reference": "Moses 4:1–4; Abraham 3:22–28",
-   "summary": "In the LDS scriptures a premortal council debates the plan of salvation and the choice of a Redeemer before the world is organized.",
+   "reference": "Moses 4:1–4; Abraham 3:22–28; cf. D&C 121:32",
+   "summary": "Before the world, the Lord asks 'Whom shall I send?' among the noble and great ones; the first volunteer is chosen and Satan rebels. 'Council' itself is D&C 121:32 wording.",
    "thompson_motifs": [
     "A167.1"
    ],
@@ -420,7 +403,7 @@
    "tradition": "Greek (Olympian)",
    "source_text": "Homer, Iliad",
    "reference": "Iliad 4.1–72; 20.4–30",
-   "summary": "Zeus convenes the Olympian agora; Hera and Athena argue the fate of Troy and the war is steered from the assembly floor.",
+   "summary": "Zeus sits with the gods in assembly: in Book 4 Hera argues for Troy's fall and Athena is sent to break the truce; in Book 20 Themis summons all the gods and Zeus releases them to the war.",
    "thompson_motifs": [
     "A167",
     "A167.1"
@@ -437,8 +420,8 @@
    "motif_family": "divine-council",
    "tradition": "Egyptian",
    "source_text": "The Contendings of Horus and Seth (Papyrus Chester Beatty I)",
-   "reference": "Chester Beatty I (20th Dynasty, c. 1147 BCE)",
-   "summary": "The Great Ennead sits as a tribunal for eighty years over the succession of Osiris’s throne, weighing Horus against Seth.",
+   "reference": "P. Chester Beatty I, recto (Gardiner 1931); papyrus dated by Gardiner to the reign of Ramesses V, roughly 1160 BC",
+   "summary": "The Ennead sits as a tribunal under the sun-god, 'the Master of the Universe', hearing the case of Horus against Seth over Osiris's office, which has been before it for eighty years.",
    "thompson_motifs": [
     "A167",
     "A167.1"
@@ -455,8 +438,8 @@
    "motif_family": "divine-council",
    "tradition": "Roman",
    "source_text": "Ovid, Metamorphoses",
-   "reference": "Metamorphoses 1.163–252",
-   "summary": "Jupiter summons the concilium deorum, denounces Lycaon, and wins the assembly’s assent to destroy humankind by flood.",
+   "reference": "Metamorphoses 1.163–252 (flood choice 1.253–261)",
+   "summary": "Jupiter convenes the gods and announces his sworn sentence on humankind; they assent with grief and questions, and he alone afterwards chooses the flood.",
    "thompson_motifs": [
     "A167.1"
    ],
@@ -472,8 +455,8 @@
    "motif_family": "divine-council",
    "tradition": "Norse",
    "source_text": "Völuspá (Poetic Edda); Prose Edda (Gylfaginning)",
-   "reference": "Völuspá st. 6, 9, 23–25; Gylfaginning ch. 14",
-   "summary": "The regin repeatedly take their rökstólar, the seats of counsel, to order time, fashion the dwarves, and weigh the Æsir–Vanir war.",
+   "reference": "Völuspá st. 6, 9, 23, 25 (Codex Regius order; Bellows 6, 9, 24, 25); Gylfaginning ch. 14",
+   "summary": "The gods go to their seats of counsel (rökstólar) to name the times, decide on the dwarves, debate tribute and seek who poisoned the air; in Gylfaginning Allfather presides from the high-seat.",
    "thompson_motifs": [
     "A167",
     "A167.1"
@@ -490,8 +473,8 @@
    "motif_family": "divine-council",
    "tradition": "Sumerian",
    "source_text": "Enlil and Ninlil (ETCSL 1.2.1)",
-   "reference": "ETCSL 1.2.1 (the Ki-ur / Ekur judgment scene)",
-   "summary": "The assembly of the fifty great gods at Nippur seizes, judges and banishes Enlil himself — the council as a court above even its president.",
+   "reference": "ETCSL 1.2.1, lines 54–64 (Enlil seized in the Ki-ur)",
+   "summary": "In the Ki-ur the fifty great gods and the seven gods who decide destinies have Enlil seized; he leaves the city, ritually impure, as had been decided.",
    "thompson_motifs": [
     "A167",
     "A167.1"
@@ -508,8 +491,8 @@
    "motif_family": "divine-council",
    "tradition": "Hindu",
    "source_text": "Mahābhārata, Adi Parva (Āstīka Parva)",
-   "reference": "Adi Parva, Sections XVII–XVIII (the churning of the ocean of milk)",
-   "summary": "The devas sit in conclave on Meru; counseled by Nārāyaṇa, they resolve to churn the ocean of milk for the amrita.",
+   "reference": "Ganguli Adi Parva Section XVII (council); XVIII (churning). Critical edition 1.15.5–13 (council), 1.16 (churning)",
+   "summary": "The gods, seated together on Meru, begin to deliberate how to obtain amṛta; Nārāyaṇa advises Brahmā that gods and asuras should churn the ocean.",
    "thompson_motifs": [
     "A167",
     "A167.1",
@@ -1338,5 +1321,5 @@
    "woh_reading": ""
   }
  ],
- "revision_note": "Flood-family summaries and inspected scopes reconciled with Flood-Myth Concordance 1.2; other motif families and motif classifications were not reassessed."
+ "revision_note": "Flood-family summaries reconciled with Flood-Myth Concordance 1.2; divine-council family reconciled with Divine-Council Index 1.2 (one row withdrawn: the Hurrian-Hittite Song of Emergence has no assembly). Other motif families and motif classifications were not reassessed."
 }

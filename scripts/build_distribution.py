@@ -81,17 +81,19 @@ DATASETS = {
     },
     "divine-council-index": {
         "title": "Wheel of Heaven Divine-Council Index",
-        "subtitle": "The divine council across twelve ancient traditions (CC0)",
-        "blurb": "Seventeen attestations of the divine council across twelve ancient traditions — presiding "
-                 "figure, council term, members, function, and primary reference — with links to the "
-                 "digitized texts.",
+        "subtitle": "Divine assemblies and courts across eleven traditions, with cited evidence states (CC0)",
+        "blurb": "Sixteen passages in which divine beings gather with a ruler (assembly, court, throne vision "
+                 "or allotment) across eleven traditions. Each field is checked against a named edition and "
+                 "carries an evidence state, locator and note; scene type and attested deliberation are "
+                 "recorded separately. Row count is not evidence of a shared institution.",
         "keywords": ["divine-council", "sons-of-god", "assembly-of-the-gods", "comparative-religion",
                      "ancient-near-east", "ugaritic", "biblical-studies", "digital-humanities"],
         "columns": "tradition, source_text, reference, council_term, presiding_figure, members, "
-                   "function, woh_library",
-        "files": ["datasets/divine-council-index.csv", "datasets/divine-council-index.json"],
+                   "function, woh_library, scene_type, deliberation, plus per-field state, references and note",
+        "files": ["datasets/divine-council-index.csv", "datasets/divine-council-index.json",
+                  "datasets/divine-council-index-observations.csv"],
         "landing": f"{WWW}/datasets/divine-council-index/",
-        "records": "17 attestations across 12 traditions",
+        "records": "16 passages across 11 traditions; 80 field observations",
     },
     "theomachy-crossrefs": {
         "title": "Wheel of Heaven Theomachy Cross-References",

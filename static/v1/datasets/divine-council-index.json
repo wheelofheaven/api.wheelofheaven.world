@@ -1,8 +1,9 @@
 {
   "name": "Wheel of Heaven Divine-Council Index",
-  "description": "An index of the divine council — the assembly of divine beings that governs and decides — across the ancient traditions: the presiding figure, the council term (in the original), the members, the function, and the primary reference, with links to the digitized texts. CC0 public domain.",
+  "description": "16 passages showing divine beings gathered with a ruler (assembly, court, throne vision or allotment) across 11 traditions, each field checked against a named edition with an evidence state. Row count is not evidence of a shared institution.",
   "license": "CC0-1.0",
-  "version": "1.1",
+  "version": "1.2",
+  "updated": "2026-11-21",
   "landing_page": "https://www.wheelofheaven.world/datasets/divine-council-index/",
   "columns": [
     "id",
@@ -13,196 +14,1812 @@
     "presiding_figure",
     "members",
     "function",
-    "woh_library"
+    "woh_library",
+    "scene_type",
+    "deliberation",
+    "deliberation_locator",
+    "reference_state",
+    "reference_references",
+    "reference_note",
+    "council_term_state",
+    "council_term_references",
+    "council_term_note",
+    "presiding_figure_state",
+    "presiding_figure_references",
+    "presiding_figure_note",
+    "members_state",
+    "members_references",
+    "members_note",
+    "function_state",
+    "function_references",
+    "function_note"
   ],
-  "count": 17,
+  "count": 16,
+  "row_unit": "One passage in an inspected edition; not a whole tradition.",
+  "inclusion_rule": "A row is a passage in a primary text, at an inspected edition, that shows divine beings gathered with a ruler as an assembly, a court, a throne attendance or an allotment. The scene_type column says which; the deliberation column says whether the passage itself shows the gathered beings deliberating.",
+  "scene_types": {
+    "assembly": "Divine beings gathered to decide or be addressed on a matter",
+    "court": "Divine beings gathered to hear or judge a case, or presented before a ruler",
+    "throne_vision": "Beings attending a throne in a vision, without a stated assembly",
+    "allotment": "A distribution among divine beings stated without a narrated gathering"
+  },
+  "deliberation_states": {
+    "attested": "the passage shows members proposing, arguing or deciding",
+    "qualified": "deliberation is partial, implied or depends on restoration; see note",
+    "not_stated": "the passage does not show deliberation",
+    "explicitly_absent": "the passage denies counsel; locator required",
+    "not_checked": "the deliberative passage was not inspected"
+  },
+  "fields": [
+    "reference",
+    "council_term",
+    "presiding_figure",
+    "members",
+    "function"
+  ],
+  "state_definitions": {
+    "attested": "stated in the inspected representation",
+    "qualified": "stated, but restoration, attribution, translation or timing changes its force; see note",
+    "not_stated": "silent within the inspected scope; not a denial",
+    "text_damaged": "lacunae obstruct the question",
+    "uncertain": "translation or attribution unresolved",
+    "not_checked": "the passage could not be inspected; see note"
+  },
+  "withdrawn": [
+    {
+      "row_id": "anatolian-song-of-emergence",
+      "reason": "The inspected edition (Rieken et al., Hethitologie Portal Mainz, CTH 344) shows a proem addressing the primeval gods and kingship passing by combat; there is no assembly, court, throne attendance or allotment. The row is withdrawn from this index; it belongs with succession myths (see the theomachy cross-references dataset)."
+    }
+  ],
+  "compatibility": "The nine 1.1 columns and row IDs are retained; one row is withdrawn (see 'withdrawn'). scene_type, deliberation and per-field state, references and note columns are added. The 1.1 values are kept per row under 'legacy' for comparison, not endorsed.",
+  "review": {
+    "verdict": "pass with corrections",
+    "date": "2026-11-21",
+    "scope": "Independent re-check of the high-impact findings at their locators and 25 attested spot checks; not original-language collation."
+  },
+  "provenance": {
+    "research_file": "core/docs/research/divine-council-index/audit.json",
+    "research_sha256": "d2f9659a5be8032aface97f01468c91a1346246ccab3bdf21ff7b592f0a7838b",
+    "research_format_version": "0.1.0",
+    "baseline_version": "1.1",
+    "core_bindings": {
+      "woh-claim-0011": "0.1.0",
+      "woh-claim-0060": "0.1.0"
+    }
+  },
+  "sources": [
+    {
+      "key": "mam",
+      "title": "Miqra according to the Masorah (MAM)",
+      "edition": "Digital Masoretic edition based on the Aleppo Codex and related MSS",
+      "translator_or_editor": "Avi Kadish et al. (hosted by Sefaria)",
+      "year": "current online",
+      "url": "https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah",
+      "inspected_scope": "Ps 82:1-8; 1 Kgs 22:19-23; Job 1:6-12; 2:1; Deut 32:8-9; Isa 6:1-8 (vocalized Hebrew)",
+      "access": "full_text",
+      "limitations": "Mechon-Mamre (the suggested host) returned a Cloudflare challenge page and could not be read; MAM via Sefaria API used instead. CC-BY-SA text, not redistributed.",
+      "audit_group": "A"
+    },
+    {
+      "key": "jps1917",
+      "title": "The Holy Scriptures According to the Masoretic Text: A New Translation",
+      "edition": "JPS 1917 (public domain), Sefaria digitization",
+      "translator_or_editor": "Jewish Publication Society",
+      "year": "1917",
+      "url": "https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917)",
+      "inspected_scope": "Same passages as mam; also Job 2:2-7",
+      "access": "full_text",
+      "limitations": "Digitization, not page images.",
+      "audit_group": "A"
+    },
+    {
+      "key": "lxx-ellopos",
+      "title": "The Greek Old Testament (Septuagint), Deuteronomy 32",
+      "edition": "Unnamed received/majority-type text (site names no critical edition)",
+      "translator_or_editor": "ellopos.net (Elpenor)",
+      "year": "n.d.",
+      "url": "https://www.ellopos.net/elpenor/greek-texts/septuagint/chapter.asp?book=5&page=32",
+      "inspected_scope": "Deut 32:8-9",
+      "access": "excerpt",
+      "limitations": "Not a critical edition; prints the majority reading ἀγγέλων Θεοῦ. Göttingen (Wevers) apparatus not inspected.",
+      "audit_group": "A"
+    },
+    {
+      "key": "hendel-bar",
+      "title": "Sidebar 'Deuteronomy 32:8' to R. Hendel, 'Combine the Best from Each Tradition' (Biblical Archaeology Review)",
+      "edition": "BAS Library web sidebar",
+      "translator_or_editor": "BAR editors, reporting R. Hendel's view",
+      "year": "n.d. (issue not shown)",
+      "url": "https://library.biblicalarchaeology.org/sidebar/deuteronomy-328/",
+      "inspected_scope": "Sidebar text on Deut 32:8",
+      "access": "secondary",
+      "limitations": "Secondary; states 4QDeutj reads 'sons of God' (Hebrew given in transliteration-font garble 'µyhwla ynb' = בני אלוהים) and LXX 'sons of God'. DJD XIV (Ulrich, Cross et al. 1995) not opened; fragment photo not inspected. The sidebar is written by the editors about Hendel, not by Hendel.",
+      "audit_group": "A"
+    },
+    {
+      "key": "wevers-via-search",
+      "title": "Report that Göttingen Septuagint Deuteronomy (Wevers, Septuaginta III.2, p. 347) adopts υἱῶν θεοῦ",
+      "edition": "Secondary report (Heiser, Bibliotheca Sacra 158 (2001), via search snippet)",
+      "translator_or_editor": "J. W. Wevers (reported)",
+      "year": "1977 (edition); 2001 (article)",
+      "url": "https://www.galaxie.com/article/bsac158-629-04",
+      "inspected_scope": "Search-result summary only",
+      "access": "secondary",
+      "limitations": "Article paywalled; neither Wevers' text nor apparatus inspected. Papyrus witness (e.g. 848) not confirmed.",
+      "audit_group": "A"
+    },
+    {
+      "key": "charles1912",
+      "title": "The Book of Enoch or 1 Enoch",
+      "edition": "Translated from the editor's Ethiopic text, new edition",
+      "translator_or_editor": "R. H. Charles",
+      "year": "1912",
+      "url": "https://iapsop.com/ssoc/1912__charles___book_of_enoch.pdf",
+      "inspected_scope": "1 Enoch 6:1; 9:1-10; 10:1-4; 12-13 (partial); 14:1-2, 14:15-25; 15:1-4 (pp. 13-35); introduction to Section II, p. 66",
+      "access": "page_images",
+      "limitations": "Read via OCR text layer of the scan (pdftotext); English translation only; Ethiopic and Greek terms not checked.",
+      "audit_group": "A"
+    },
+    {
+      "key": "lds-scriptures",
+      "title": "Pearl of Great Price (Moses 4; Abraham 3) and Doctrine and Covenants 121",
+      "edition": "Official online scripture text, The Church of Jesus Christ of Latter-day Saints",
+      "translator_or_editor": "The Church of Jesus Christ of Latter-day Saints",
+      "year": "current online (2013 edition text)",
+      "url": "https://www.churchofjesuschrist.org/study/scriptures/pgp/abr/3?lang=eng",
+      "inspected_scope": "Moses 4:1-4 and chapter heading; Abraham 3:22-28 and chapter heading; D&C 121:32; footnotes only as far as the 'Council in Heaven' Topical Guide cross-reference",
+      "access": "full_text",
+      "limitations": "Also https://www.churchofjesuschrist.org/study/scriptures/pgp/moses/4?lang=eng and .../dc-testament/dc/121?lang=eng. Abraham 4-5 ('the Gods took counsel') not inspected. Joseph Smith's 1844 sermons not inspected.",
+      "audit_group": "A"
+    },
+    {
+      "key": "ugt-ktu11",
+      "title": "Die ugaritischen Texte in Umschrift: KTU 1.1 (= RS 3.361)",
+      "edition": "Ugarit-Portal Göttingen transliteration from tablet photographs, with reconstruction column and notes (CC BY-SA 4.0)",
+      "translator_or_editor": "Clemens Steinberger",
+      "year": "2022",
+      "url": "https://uni-goettingen.de/de/document/download/6deafdc9fb240bff8a80e839dd97bbfb.pdf/KTU%201.1.pdf",
+      "inspected_scope": "KTU 1.1 IV 1–32 with notes 8–19",
+      "access": "full_text",
+      "limitations": "Transliteration only, no translation; English glosses in observations are the auditor's word-level reading of the printed consonantal text, not a published translation.",
+      "audit_group": "B"
+    },
+    {
+      "key": "ugt-ktu13",
+      "title": "Die ugaritischen Texte in Umschrift: KTU 1.3",
+      "edition": "Ugarit-Portal Göttingen transliteration (CC BY-SA 4.0)",
+      "translator_or_editor": "Clemens Steinberger",
+      "year": "2022",
+      "url": "https://uni-goettingen.de/de/document/download/d6c91d1c359b05212b33beb294ae1add.pdf/KTU%201.3.pdf",
+      "inspected_scope": "KTU 1.3 IV 40–55, V 1–18 (searched whole file for pḫr, mˁd, šbˁm, bn ilm, aṯrt)",
+      "access": "full_text",
+      "limitations": "Transliteration only. No open edition of KTU 1.2, 1.4, 1.5 or 1.6 with column/line could be retrieved: no Ugarit-Portal file for them was found; EUPT (eupt.uni-goettingen.de) has not released the Baal epic; Smith 1994 / Smith–Pitard 2009 / Wyatt / Gibson are not openly hosted (only unauthorised copies, not used).",
+      "audit_group": "B"
+    },
+    {
+      "key": "king-1902",
+      "title": "The Seven Tablets of Creation, vol. I",
+      "edition": "Transliteration and translation (archive.org OCR djvu text of the 1902 Luzac edition)",
+      "translator_or_editor": "L. W. King",
+      "year": "1902",
+      "url": "https://archive.org/details/the-seven-tablets-of-creation.-vol.-1",
+      "inspected_scope": "Tablet I c. 129–138 (Tiamat–Kingu); III 51–66, 109–138; IV 1–34 (transliteration and translation), IV c. 119–122 (Tablets of Destiny); fragment fragment King assigns to Tablet V (registration number read through OCR as K. 3,449[a]), Anu and the bow; Tablet VII 10–18",
+      "access": "full_text",
+      "limitations": "Public domain but obsolete: King's line numbering differs from Lambert 2013/Talon/eBL; Tablet V largely and Tablet VI almost entirely missing in 1902; OCR is noisy (Akkadian forms read through OCR errors). eBL corpus (ebl.lmu.de) API timed out; Lambert translation hosts (etana.org offline, worldhistory.org and open.maricopa.edu 403) could not be opened.",
+      "audit_group": "B"
+    },
+    {
+      "key": "seal-atra-i",
+      "title": "Atraḫasis I (all periods)",
+      "edition": "SEAL synoptic edition with transliteration of all witnesses and translation",
+      "translator_or_editor": "Sources of Early Akkadian Literature (N. Wasserman, M. P. Streck et al.)",
+      "year": "accessed 2026-11-21",
+      "url": "https://seal.huji.ac.il/node/1515?tid=70",
+      "inspected_scope": "I 1–18, 57–59, 79–226a (translation); transliteration of I 5–8 and every pu-úḫ-r* line",
+      "access": "full_text",
+      "limitations": "Synoptic: line numbers combine OB (A, E…) and later (ba, bb, S+T-NA) witnesses.",
+      "audit_group": "B"
+    },
+    {
+      "key": "seal-atra-ii",
+      "title": "Atraḫasis II (all periods)",
+      "edition": "SEAL synoptic edition, segments A–I",
+      "translator_or_editor": "Sources of Early Akkadian Literature",
+      "year": "accessed 2026-11-21",
+      "url": "https://seal.huji.ac.il/index.php/node/39732?tid=339",
+      "inspected_scope": "Seg. A 1–15, E 7–22, E 61–78, G 49m–97, H 1–36, I 1–7b; transliteration of A 5, E 3/21–22 (be), G 49r (X-MB), G 63–66 (C0, D), H 8–16 (B, D, C0)",
+      "access": "full_text",
+      "limitations": "Synoptic; G 49q–u only in X-MB (Middle Babylonian); H 9–16 heavily restored in B vii and D vii.",
+      "audit_group": "B"
+    },
+    {
+      "key": "seal-atra-iii",
+      "title": "Atraḫasis OB III (Sippar)",
+      "edition": "SEAL edition of C1 (+) C2",
+      "translator_or_editor": "Sources of Early Akkadian Literature",
+      "year": "accessed 2026-11-21",
+      "url": "https://seal.huji.ac.il/node/1517?tid=80",
+      "inspected_scope": "C1 iii 30′–54′, iv 3′–27′, v 30″–52″, vi 1–49′, viii 8′–19′; transliteration of iii 36′ and vi 27",
+      "access": "full_text",
+      "limitations": "One OB witness; vi 28–37 missing.",
+      "audit_group": "B"
+    },
+    {
+      "key": "etcsl-121",
+      "title": "Enlil and Ninlil (ETCSL 1.2.1): translation and composite text",
+      "edition": "Electronic Text Corpus of Sumerian Literature",
+      "translator_or_editor": "J. A. Black et al. (ETCSL, Oxford)",
+      "year": "1998–2006",
+      "url": "https://etcsl.orinst.ox.ac.uk/section1/tr121.htm ; https://etcsl.orinst.ox.ac.uk/section1/c121.htm",
+      "inspected_scope": "Translation 1–64 (esp. 35–64); composite 53–65; whole composite searched for ukkin, a-nun, e2-kur",
+      "access": "full_text",
+      "limitations": "ETCSL orthography (dijir = diĝir, c = š, j = ĝ).",
+      "audit_group": "B"
+    },
+    {
+      "key": "monro-iliad",
+      "title": "Homeri Opera (Iliad)",
+      "edition": "Oxford Classical Texts, 3rd ed.; Perseus TEI tlg0012.tlg001.perseus-grc2",
+      "translator_or_editor": "David B. Monro and Thomas W. Allen",
+      "year": "1908-1920",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-grc2.xml",
+      "inspected_scope": "Iliad 4.1-72; 20.1-32",
+      "access": "full_text",
+      "limitations": "Digital transcription; no apparatus inspected. Perseus hopper refused automated requests; GitHub TEI used.",
+      "audit_group": "C"
+    },
+    {
+      "key": "magnus-met",
+      "title": "P. Ovidius Naso, Metamorphoses",
+      "edition": "Perseus TEI phi0959.phi006.perseus-lat2",
+      "translator_or_editor": "Hugo Magnus",
+      "year": "1892",
+      "url": "https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi0959/phi006/phi0959.phi006.perseus-lat2.xml",
+      "inspected_scope": "Met. 1.163-262",
+      "access": "full_text",
+      "limitations": "Digital transcription; no apparatus inspected. Year from the standard Magnus (Gotha 1892) edition; TEI header not checked for date. Year from the Perseus TEI header (marked low certainty there).",
+      "audit_group": "C"
+    },
+    {
+      "key": "reshafim-contendings",
+      "title": "The Contendings of Horus and Seth (English translation, web page)",
+      "edition": "reshafim.org.il 'Ancient Egyptian texts', June 2003, via Wayback snapshot 2019-03-31",
+      "translator_or_editor": "Translator not named on the page (wording matches the Wente translation in Simpson ed., The Literature of Ancient Egypt; page cites Lichtheim AEL II pp. 222f in a note)",
+      "year": "2003 (web)",
+      "url": "http://web.archive.org/web/20190331002503/http://reshafim.org.il:80/ad/egypt/texts/horus_and_seth.htm",
+      "inspected_scope": "Whole story as presented (no papyrus page/line locators)",
+      "access": "excerpt",
+      "limitations": "Adapted web excerpt of unclear attribution; no Chester Beatty I page/line numbers; no Egyptian text. Gardiner 1931, Lichtheim AEL II and Simpson could not be opened.",
+      "audit_group": "C"
+    },
+    {
+      "key": "wikipedia-contendings",
+      "title": "The Contendings of Horus and Seth (Wikipedia)",
+      "edition": "en.wikipedia.org, accessed 2026-11-21",
+      "translator_or_editor": "",
+      "year": "2026",
+      "url": "https://en.wikipedia.org/wiki/The_Contendings_of_Horus_and_Seth",
+      "inspected_scope": "Dating statements and infobox",
+      "access": "secondary",
+      "limitations": "Used only to trace the origin of 'c. 1147 BCE'; not evidence.",
+      "audit_group": "C"
+    },
+    {
+      "key": "gj-voluspa",
+      "title": "Völuspá (Eddukvæði / Sæmundar-Edda)",
+      "edition": "heimskringla.no text",
+      "translator_or_editor": "Guðni Jónsson (normalised Old Norse)",
+      "year": "1949 (Guðni Jónsson edition)",
+      "url": "https://heimskringla.no/wiki/V%C3%B6lusp%C3%A1",
+      "inspected_scope": "Völuspá st. 1-28",
+      "access": "full_text",
+      "limitations": "Normalised text, Codex Regius order; no apparatus. Edition year from the standard Guðni Jónsson Eddukvæði, not from the page.",
+      "audit_group": "C"
+    },
+    {
+      "key": "brodeur-gylf",
+      "title": "The Prose Edda",
+      "edition": "American-Scandinavian Foundation; archive.org OCR proseedda00snor",
+      "translator_or_editor": "Arthur Gilchrist Brodeur",
+      "year": "1916",
+      "url": "https://archive.org/details/proseedda00snor",
+      "inspected_scope": "Gylfaginning ch. XIV, pp. 25-26",
+      "access": "full_text",
+      "limitations": "OCR text; English only.",
+      "audit_group": "C"
+    },
+    {
+      "key": "ganguli-adi",
+      "title": "The Mahabharata, Book 1: Adi Parva",
+      "edition": "Bharata Press, Calcutta; Wikisource transcription of 1884 scan",
+      "translator_or_editor": "Kisari Mohan Ganguli (publ. Protap Chandra Roy)",
+      "year": "1884",
+      "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_17",
+      "inspected_scope": "Astika Parva Sections XVII-XVIII (pp. 78-81)",
+      "access": "full_text",
+      "limitations": "Translation of the vulgate (non-critical) recension; Section XVIII read through the poison episode.",
+      "audit_group": "C"
+    },
+    {
+      "key": "bori-gretil-adi",
+      "title": "Mahābhārata, Ādiparvan (critical edition text)",
+      "edition": "BORI Pune electronic text 1999 via GRETIL (mbh_01_u.htm)",
+      "translator_or_editor": "BORI; entered by Muneo Tokunaga et al., revised by John Smith",
+      "year": "1999 (e-text)",
+      "url": "https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/mbh_01_u.htm",
+      "inspected_scope": "1.15.1-13; 1.16.1-4",
+      "access": "full_text",
+      "limitations": "Constituted text plus some starred passages; vulgate (Nīlakaṇṭha) text not inspected.",
+      "audit_group": "C"
+    },
+    {
+      "key": "gardiner1931",
+      "title": "The Library of A. Chester Beatty: Description of a Hieratic Papyrus with a Mythological Story, Love-Songs, and Other Miscellaneous Texts",
+      "edition": "A. H. Gardiner, The Chester Beatty Papyri, No. I (London, 1931)",
+      "translator_or_editor": "Alan H. Gardiner",
+      "year": "1931",
+      "url": "https://chesterbeatty.ie/assets/uploads/2018/11/The-Library-of-A.-Chestera-Beatty-Description-of-a-Hieratic-Papyrus-with-a-Mythological-Story-Love-Songs-and-Other-Miscellaneous-Texts.pdf",
+      "inspected_scope": "Ch. I §1 (dating); p. 12 n. 1; p. 14 n. 3; translation passages cited",
+      "access": "full_text",
+      "limitations": "Inspected by the independent reviewer (2026-11-21), not by the original audit group; locators are papyrus page, line as Gardiner prints them.",
+      "audit_group": "review"
+    },
+    {
+      "key": "tov-thetorah",
+      "title": "The Sons of Israel or God? Deuteronomy 32:8",
+      "edition": "TheTorah.com article",
+      "translator_or_editor": "Emanuel Tov",
+      "year": "2023",
+      "url": "https://www.thetorah.com/article/the-sons-of-israel-or-god-deuteronomy-32-8",
+      "inspected_scope": "Report of the Göttingen LXX reading and Papyrus 848",
+      "access": "secondary",
+      "limitations": "Secondary report; the Göttingen edition itself was not inspected. Added by the independent reviewer.",
+      "audit_group": "review"
+    }
+  ],
   "rows": [
     {
       "id": "ugaritic-baal-cycle",
       "tradition": "Ugaritic (Canaanite)",
       "source_text": "Baal Cycle",
-      "reference": "KTU 1.1–1.6",
-      "council_term": "puḫru môʿidi / pḫr mʿd (“the assembled council”); bn ilm (“sons of El”)",
-      "presiding_figure": "El, the aged father of the gods",
-      "members": "The sons of El / the seventy sons of Athirat",
-      "function": "El presides while the assembly debates and confers kingship (Baal, Yam, Mot contend)",
-      "woh_library": "https://www.wheelofheaven.world/library/baal-cycle-woh/"
+      "woh_library": "https://www.wheelofheaven.world/library/baal-cycle-woh/",
+      "scene_type": "assembly",
+      "deliberation": "not_checked",
+      "deliberation_locator": "KTU 1.2 I (not inspected)",
+      "reference": "KTU 1.1 IV 1–32 (inspected); KTU 1.2 I and 1.4 VI (cited, not inspected)",
+      "reference_state": "qualified",
+      "reference_references": "Die ugaritischen Texte in Umschrift: KTU 1.1 (= RS 3.361): KTU 1.1 IV 1–32; KTU 1.3 V 3–4 (https://uni-goettingen.de/de/document/download/6deafdc9fb240bff8a80e839dd97bbfb.pdf/KTU%201.1.pdf)",
+      "reference_note": "Whole-cycle reference is too broad. Only KTU 1.1 and 1.3 could be opened in a line-numbered edition. In 1.1 IV the scene is fragmentary: Smith restores lp[ḫr.il] at l. 3 with a question mark; the words 'only a guess' in Steinberger's n. 9 are Smith's, about qb[ṣ] in l. 2. The key assembly passage (1.2 I) was not inspected.",
+      "council_term": "pḫr mʿd (cited for KTU 1.2 I, not inspected); bn ilm (attested here only in a reconstruction, KTU 1.3 V 18)",
+      "council_term_state": "not_checked",
+      "council_term_references": "Die ugaritischen Texte in Umschrift: KTU 1.3: KTU 1.2 I (not opened); KTU 1.3 V 18; KTU 1.1 IV 2–3 n. 9 (https://uni-goettingen.de/de/document/download/d6c91d1c359b05212b33beb294ae1add.pdf/KTU%201.3.pdf)",
+      "council_term_note": "No open line-numbered edition of KTU 1.2 I was found, so pḫr mˁd is not confirmed. Ugaritic script is consonantal, so 'puḫru môʿidi' is a modern vocalization (Akkadian-style) and does not appear in the text. In the files inspected, bn . ilm occurs only in the reconstruction column at 1.3 V 18 ([d . bn . ilm . m]t, Mot), and pḫr only in Smith's tentative restoration at 1.1 IV 3.",
+      "presiding_figure": "El (lṭpn il dpid), who speaks and names Yam in KTU 1.1 IV; his presiding over the 1.2 I assembly not inspected",
+      "presiding_figure_state": "qualified",
+      "presiding_figure_references": "Die ugaritischen Texte in Umschrift: KTU 1.1 (= RS 3.361): KTU 1.1 IV 4, 12–14, 18 (https://uni-goettingen.de/de/document/download/6deafdc9fb240bff8a80e839dd97bbfb.pdf/KTU%201.1.pdf)",
+      "presiding_figure_note": "In 1.1 IV 13–14 'wyˁn lṭpn il d[pid] … šm bny yw' (the Kindly One, El, answers: the name of my son is Yw); l. 4 'ṣḥ il' (El calls). This shows El speaking at a feast (drinking, l. 9–10). The text does not call him presiding, and 'the aged father' is an epithet that the inspected lines do not print.",
+      "members": "The gods / the sons of Athirat (bn aṯrt, KTU 1.3 V 4); the seventy sons (1.4 VI) not inspected",
+      "members_state": "qualified",
+      "members_references": "Die ugaritischen Texte in Umschrift: KTU 1.3: KTU 1.3 V 3–4 (kilm // kbn . aṯrt); IV 48 (reconstruction) (https://uni-goettingen.de/de/document/download/d6c91d1c359b05212b33beb294ae1add.pdf/KTU%201.3.pdf)",
+      "members_note": "1.3 V 3–4 reads lytn . bt . lbˁl . kilm / [wḥẓ]r . kbn . aṯrt, which glosses as 'no house for Baal like the gods, [no court] like the sons of Athirat'. This attests 'sons of Athirat' as a group of gods. It is a set formula, not an assembly scene. The number seventy was not seen in any inspected file. 'Sons of El' (bn il/ilm) is not confirmed (see council_term).",
+      "function": "El names his son Yam at a divine feast (KTU 1.1 IV 13–15); the assembly scene of 1.2 I was not inspected",
+      "function_state": "qualified",
+      "function_references": "Die ugaritischen Texte in Umschrift: KTU 1.1 (= RS 3.361): KTU 1.1 IV 13–15, 20, 24 (reconstruction gršnn . l[ksi . mlkh …]) (https://uni-goettingen.de/de/document/download/6deafdc9fb240bff8a80e839dd97bbfb.pdf/KTU%201.1.pdf)",
+      "function_note": "In the inspected text, kingship is conferred by El's naming speech, not by an assembly vote. The throne clause at l. 24 is Steinberger's reconstruction. The Baal–Yam–Mot contest spans the cycle, but the 1.2 I assembly and the 1.6 I Athtar episode were not inspected.",
+      "observations": {
+        "reference": {
+          "value": "KTU 1.1 IV 1–32 (inspected); KTU 1.2 I and 1.4 VI (cited, not inspected)",
+          "state": "qualified",
+          "locator": "KTU 1.1 IV 1–32; KTU 1.3 V 3–4",
+          "source_ids": [
+            "ugt-ktu11"
+          ],
+          "note": "Whole-cycle reference is too broad. Only KTU 1.1 and 1.3 could be opened in a line-numbered edition. In 1.1 IV the scene is fragmentary: Smith restores lp[ḫr.il] at l. 3 with a question mark; the words 'only a guess' in Steinberger's n. 9 are Smith's, about qb[ṣ] in l. 2. The key assembly passage (1.2 I) was not inspected.",
+          "value_edited_for_release": true
+        },
+        "council_term": {
+          "value": "pḫr mʿd (cited for KTU 1.2 I, not inspected); bn ilm (attested here only in a reconstruction, KTU 1.3 V 18)",
+          "state": "not_checked",
+          "locator": "KTU 1.2 I (not opened); KTU 1.3 V 18; KTU 1.1 IV 2–3 n. 9",
+          "source_ids": [
+            "ugt-ktu13"
+          ],
+          "note": "No open line-numbered edition of KTU 1.2 I was found, so pḫr mˁd is not confirmed. Ugaritic script is consonantal, so 'puḫru môʿidi' is a modern vocalization (Akkadian-style) and does not appear in the text. In the files inspected, bn . ilm occurs only in the reconstruction column at 1.3 V 18 ([d . bn . ilm . m]t, Mot), and pḫr only in Smith's tentative restoration at 1.1 IV 3.",
+          "value_edited_for_release": true
+        },
+        "presiding_figure": {
+          "value": "El (lṭpn il dpid), who speaks and names Yam in KTU 1.1 IV; his presiding over the 1.2 I assembly not inspected",
+          "state": "qualified",
+          "locator": "KTU 1.1 IV 4, 12–14, 18",
+          "source_ids": [
+            "ugt-ktu11"
+          ],
+          "note": "In 1.1 IV 13–14 'wyˁn lṭpn il d[pid] … šm bny yw' (the Kindly One, El, answers: the name of my son is Yw); l. 4 'ṣḥ il' (El calls). This shows El speaking at a feast (drinking, l. 9–10). The text does not call him presiding, and 'the aged father' is an epithet that the inspected lines do not print.",
+          "value_edited_for_release": true
+        },
+        "members": {
+          "value": "The gods / the sons of Athirat (bn aṯrt, KTU 1.3 V 4); the seventy sons (1.4 VI) not inspected",
+          "state": "qualified",
+          "locator": "KTU 1.3 V 3–4 (kilm // kbn . aṯrt); IV 48 (reconstruction)",
+          "source_ids": [
+            "ugt-ktu13"
+          ],
+          "note": "1.3 V 3–4 reads lytn . bt . lbˁl . kilm / [wḥẓ]r . kbn . aṯrt, which glosses as 'no house for Baal like the gods, [no court] like the sons of Athirat'. This attests 'sons of Athirat' as a group of gods. It is a set formula, not an assembly scene. The number seventy was not seen in any inspected file. 'Sons of El' (bn il/ilm) is not confirmed (see council_term).",
+          "value_edited_for_release": true
+        },
+        "function": {
+          "value": "El names his son Yam at a divine feast (KTU 1.1 IV 13–15); the assembly scene of 1.2 I was not inspected",
+          "state": "qualified",
+          "locator": "KTU 1.1 IV 13–15, 20, 24 (reconstruction gršnn . l[ksi . mlkh …])",
+          "source_ids": [
+            "ugt-ktu11"
+          ],
+          "note": "In the inspected text, kingship is conferred by El's naming speech, not by an assembly vote. The throne clause at l. 24 is Steinberger's reconstruction. The Baal–Yam–Mot contest spans the cycle, but the 1.2 I assembly and the 1.6 I Athtar episode were not inspected.",
+          "value_edited_for_release": true
+        }
+      },
+      "legacy": {
+        "reference": "KTU 1.1–1.6",
+        "council_term": "puḫru môʿidi / pḫr mʿd (“the assembled council”); bn ilm (“sons of El”)",
+        "presiding_figure": "El, the aged father of the gods",
+        "members": "The sons of El / the seventy sons of Athirat",
+        "function": "El presides while the assembly debates and confers kingship (Baal, Yam, Mot contend)"
+      }
     },
     {
       "id": "hebrew-psalm-82",
       "tradition": "Hebrew / Biblical",
       "source_text": "Psalms",
-      "reference": "Psalm 82:1",
-      "council_term": "ʿădat-ʾēl (“the divine council / assembly of El”)",
-      "presiding_figure": "Elohim (God) takes his stand",
-      "members": "The ʾĕlōhîm (“gods”), judged for unjust rule and sentenced to “die like men”",
+      "woh_library": "https://www.wheelofheaven.world/library/psalms/",
+      "scene_type": "court",
+      "deliberation": "not_stated",
+      "deliberation_locator": "Ps 82:1–8 (God alone speaks the judgment)",
+      "reference": "Psalm 82:1–8 (assembly 82:1; indictment 82:2–5; sentence 82:6–7; appeal 82:8)",
+      "reference_state": "attested",
+      "reference_references": "Miqra according to the Masorah (MAM): Ps 82:1-8 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | The Holy Scriptures According to the Masoretic Text: A New Translation: Ps 82:1-8 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917))",
+      "reference_note": "Old reference (82:1) shows only the assembly; the judgment and the sentence the row describes are in vv. 2-7.",
+      "council_term": "ʿădat-ʾēl (בַּעֲדַת־אֵל, “assembly of El / of God”; JPS 1917 “congregation of God”)",
+      "council_term_state": "qualified",
+      "council_term_references": "Miqra according to the Masorah (MAM): Ps 82:1 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | The Holy Scriptures According to the Masoretic Text: A New Translation: Ps 82:1 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917))",
+      "council_term_note": "Term printed in MAM at 82:1. Rendering \"divine council / assembly of El\" is interpretive: JPS 1917 reads ʾēl as \"God\" (\"congregation of God\").",
+      "presiding_figure": "Elohim (God) takes his stand and judges in the midst of the ʾĕlōhîm",
+      "presiding_figure_state": "attested",
+      "presiding_figure_references": "Miqra according to the Masorah (MAM): Ps 82:1 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | The Holy Scriptures According to the Masoretic Text: A New Translation: Ps 82:1 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917))",
+      "presiding_figure_note": "ʾĕlōhîm niṣṣāb (\"God standeth\") ... bəqereb ʾĕlōhîm yišpōṭ. Standing, not enthroned.",
+      "members": "The ʾĕlōhîm (82:1, 6), also called bənê ʿelyôn (“sons of the Most High”, 82:6); sentenced to die kə-ʾādām (“like men”) and fall like one of the princes (82:7)",
+      "members_state": "qualified",
+      "members_references": "Miqra according to the Masorah (MAM): Ps 82:1, 6-7 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | The Holy Scriptures According to the Masoretic Text: A New Translation: Ps 82:1, 6-7 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917))",
+      "members_note": "Hebrew ʾĕlōhîm printed in both verses, but JPS 1917 renders it \"judges\" (v.1) and \"godlike beings\" (v.6); identity as gods is the reading, not the only translation.",
       "function": "Judgment and demotion of the council gods",
-      "woh_library": "https://www.wheelofheaven.world/library/psalms/"
+      "function_state": "attested",
+      "function_references": "Miqra according to the Masorah (MAM): Ps 82:2-7 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | The Holy Scriptures According to the Masoretic Text: A New Translation: Ps 82:2-7 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917))",
+      "function_note": "Indictment for unjust judgment (vv.2-4), sentence of mortality (vv.6-7). \"Demotion\" is a fair gloss of v.7.",
+      "observations": {
+        "reference": {
+          "value": "Psalm 82:1–8 (assembly 82:1; indictment 82:2–5; sentence 82:6–7; appeal 82:8)",
+          "state": "attested",
+          "locator": "Ps 82:1-8",
+          "source_ids": [
+            "mam",
+            "jps1917"
+          ],
+          "note": "Old reference (82:1) shows only the assembly; the judgment and the sentence the row describes are in vv. 2-7.",
+          "value_edited_for_release": false
+        },
+        "council_term": {
+          "value": "ʿădat-ʾēl (בַּעֲדַת־אֵל, “assembly of El / of God”; JPS 1917 “congregation of God”)",
+          "state": "qualified",
+          "locator": "Ps 82:1",
+          "source_ids": [
+            "mam",
+            "jps1917"
+          ],
+          "note": "Term printed in MAM at 82:1. Rendering \"divine council / assembly of El\" is interpretive: JPS 1917 reads ʾēl as \"God\" (\"congregation of God\").",
+          "value_edited_for_release": false
+        },
+        "presiding_figure": {
+          "value": "Elohim (God) takes his stand and judges in the midst of the ʾĕlōhîm",
+          "state": "attested",
+          "locator": "Ps 82:1",
+          "source_ids": [
+            "mam",
+            "jps1917"
+          ],
+          "note": "ʾĕlōhîm niṣṣāb (\"God standeth\") ... bəqereb ʾĕlōhîm yišpōṭ. Standing, not enthroned.",
+          "value_edited_for_release": false
+        },
+        "members": {
+          "value": "The ʾĕlōhîm (82:1, 6), also called bənê ʿelyôn (“sons of the Most High”, 82:6); sentenced to die kə-ʾādām (“like men”) and fall like one of the princes (82:7)",
+          "state": "qualified",
+          "locator": "Ps 82:1, 6-7",
+          "source_ids": [
+            "mam",
+            "jps1917"
+          ],
+          "note": "Hebrew ʾĕlōhîm printed in both verses, but JPS 1917 renders it \"judges\" (v.1) and \"godlike beings\" (v.6); identity as gods is the reading, not the only translation.",
+          "value_edited_for_release": false
+        },
+        "function": {
+          "value": "Judgment and demotion of the council gods",
+          "state": "attested",
+          "locator": "Ps 82:2-7",
+          "source_ids": [
+            "mam",
+            "jps1917"
+          ],
+          "note": "Indictment for unjust judgment (vv.2-4), sentence of mortality (vv.6-7). \"Demotion\" is a fair gloss of v.7.",
+          "value_edited_for_release": false
+        }
+      },
+      "legacy": {
+        "reference": "Psalm 82:1",
+        "council_term": "ʿădat-ʾēl (“the divine council / assembly of El”)",
+        "presiding_figure": "Elohim (God) takes his stand",
+        "members": "The ʾĕlōhîm (“gods”), judged for unjust rule and sentenced to “die like men”",
+        "function": "Judgment and demotion of the council gods"
+      }
     },
     {
       "id": "hebrew-1kings-22",
       "tradition": "Hebrew / Biblical",
       "source_text": "1 Kings (Micaiah's vision)",
+      "woh_library": "https://www.wheelofheaven.world/library/1-kings/",
+      "scene_type": "assembly",
+      "deliberation": "attested",
+      "deliberation_locator": "1 Kgs 22:20 (\"one said … another said\")",
       "reference": "1 Kings 22:19–23",
-      "council_term": "ṣəbāʾ haššāmayim (“the host of heaven”)",
+      "reference_state": "attested",
+      "reference_references": "Miqra according to the Masorah (MAM): 1 Kgs 22:19-23 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | The Holy Scriptures According to the Masoretic Text: A New Translation: 1 Kgs 22:19-23 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917))",
+      "reference_note": "Scene runs exactly 22:19-23.",
+      "council_term": "kol-ṣəbāʾ haššāmayim (וְכׇל־צְבָא הַשָּׁמַיִם, “all the host of heaven”)",
+      "council_term_state": "attested",
+      "council_term_references": "Miqra according to the Masorah (MAM): 1 Kgs 22:19 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | The Holy Scriptures According to the Masoretic Text: A New Translation: 1 Kgs 22:19 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917))",
+      "council_term_note": "Printed with kol (\"all\"); otherwise as given.",
       "presiding_figure": "Yahweh, enthroned",
+      "presiding_figure_state": "attested",
+      "presiding_figure_references": "Miqra according to the Masorah (MAM): 1 Kgs 22:19 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | The Holy Scriptures According to the Masoretic Text: A New Translation: 1 Kgs 22:19 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917))",
+      "presiding_figure_note": "yōšēb ʿal-kisʾô, \"sitting on His throne\"; Yahweh poses the question (v.20) and authorizes (v.22).",
       "members": "The host of heaven, standing on his right and left",
+      "members_state": "attested",
+      "members_references": "Miqra according to the Masorah (MAM): 1 Kgs 22:19-21 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | The Holy Scriptures According to the Masoretic Text: A New Translation: 1 Kgs 22:19-21 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917))",
+      "members_note": "ʿōmēd ʿālāyw mîmînô ûmiśśəmōʾlô. Also \"the spirit\" (hārûaḥ, with article) who comes forth, v.21.",
       "function": "Deliberation — a spirit volunteers as a “lying spirit” to entice Ahab",
-      "woh_library": "https://www.wheelofheaven.world/library/1-kings/"
+      "function_state": "attested",
+      "function_references": "Miqra according to the Masorah (MAM): 1 Kgs 22:20-22 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | The Holy Scriptures According to the Masoretic Text: A New Translation: 1 Kgs 22:20-22 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917))",
+      "function_note": "\"one said: On this manner; and another said: On that manner\" (v.20) - genuine deliberation; the spirit volunteers to be a rûaḥ šeqer.",
+      "observations": {
+        "reference": {
+          "value": "1 Kings 22:19–23",
+          "state": "attested",
+          "locator": "1 Kgs 22:19-23",
+          "source_ids": [
+            "mam",
+            "jps1917"
+          ],
+          "note": "Scene runs exactly 22:19-23.",
+          "value_edited_for_release": false
+        },
+        "council_term": {
+          "value": "kol-ṣəbāʾ haššāmayim (וְכׇל־צְבָא הַשָּׁמַיִם, “all the host of heaven”)",
+          "state": "attested",
+          "locator": "1 Kgs 22:19",
+          "source_ids": [
+            "mam",
+            "jps1917"
+          ],
+          "note": "Printed with kol (\"all\"); otherwise as given.",
+          "value_edited_for_release": false
+        },
+        "presiding_figure": {
+          "value": "Yahweh, enthroned",
+          "state": "attested",
+          "locator": "1 Kgs 22:19",
+          "source_ids": [
+            "mam",
+            "jps1917"
+          ],
+          "note": "yōšēb ʿal-kisʾô, \"sitting on His throne\"; Yahweh poses the question (v.20) and authorizes (v.22).",
+          "value_edited_for_release": false
+        },
+        "members": {
+          "value": "The host of heaven, standing on his right and left",
+          "state": "attested",
+          "locator": "1 Kgs 22:19-21",
+          "source_ids": [
+            "mam",
+            "jps1917"
+          ],
+          "note": "ʿōmēd ʿālāyw mîmînô ûmiśśəmōʾlô. Also \"the spirit\" (hārûaḥ, with article) who comes forth, v.21.",
+          "value_edited_for_release": false
+        },
+        "function": {
+          "value": "Deliberation — a spirit volunteers as a “lying spirit” to entice Ahab",
+          "state": "attested",
+          "locator": "1 Kgs 22:20-22",
+          "source_ids": [
+            "mam",
+            "jps1917"
+          ],
+          "note": "\"one said: On this manner; and another said: On that manner\" (v.20) - genuine deliberation; the spirit volunteers to be a rûaḥ šeqer.",
+          "value_edited_for_release": false
+        }
+      },
+      "legacy": {
+        "reference": "1 Kings 22:19–23",
+        "council_term": "ṣəbāʾ haššāmayim (“the host of heaven”)",
+        "presiding_figure": "Yahweh, enthroned",
+        "members": "The host of heaven, standing on his right and left",
+        "function": "Deliberation — a spirit volunteers as a “lying spirit” to entice Ahab"
+      }
     },
     {
       "id": "hebrew-job-court",
       "tradition": "Hebrew / Biblical",
       "source_text": "Job (heavenly court)",
-      "reference": "Job 1:6; 2:1",
-      "council_term": "bənê hāʾĕlōhîm (“the sons of God”)",
+      "woh_library": "https://www.wheelofheaven.world/library/job-woh/",
+      "scene_type": "court",
+      "deliberation": "not_stated",
+      "deliberation_locator": "Job 1:6–12; 2:1–7 (dialogue between Yahweh and the satan only)",
+      "reference": "Job 1:6–12; 2:1–7",
+      "reference_state": "attested",
+      "reference_references": "Miqra according to the Masorah (MAM): Job 1:6-12; 2:1-7 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | The Holy Scriptures According to the Masoretic Text: A New Translation: Job 1:6-12; 2:1-7 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917))",
+      "reference_note": "Old value cites only the arrival verses; the exchange the row's function describes is 1:7-12 and 2:2-7 (2:2-7 checked in JPS 1917 only).",
+      "council_term": "bənê hāʾĕlōhîm (בְּנֵי הָאֱלֹהִים, “the sons of God”)",
+      "council_term_state": "attested",
+      "council_term_references": "Miqra according to the Masorah (MAM): Job 1:6; 2:1 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | The Holy Scriptures According to the Masoretic Text: A New Translation: Job 1:6; 2:1 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917))",
+      "council_term_note": "Printed with the article in both verses; JPS 1917 \"the sons of God\".",
       "presiding_figure": "Yahweh",
-      "members": "The sons of God, with ha-śāṭān (“the Accuser”) among them",
-      "function": "The court presents itself; the wager over Job",
-      "woh_library": "https://www.wheelofheaven.world/library/job-woh/"
+      "presiding_figure_state": "attested",
+      "presiding_figure_references": "Miqra according to the Masorah (MAM): Job 1:6-7 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | The Holy Scriptures According to the Masoretic Text: A New Translation: Job 1:6-7 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917))",
+      "presiding_figure_note": "They come \"to present themselves before (ʿal) YHWH\"; no throne mentioned; Yahweh questions and permits.",
+      "members": "The sons of God, with ha-śāṭān (\"the satan\", often glossed \"the Accuser\") among them",
+      "members_state": "qualified",
+      "members_references": "Miqra according to the Masorah (MAM): Job 1:6; 2:1 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | The Holy Scriptures According to the Masoretic Text: A New Translation: Job 1:6; 2:1 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917))",
+      "members_note": "haśśāṭān \"came also among them\" is printed; \"the Accuser\" is an interpretive gloss of the articled noun (JPS 1917 renders it as a name, \"Satan\").",
+      "function": "The court presents itself before Yahweh; the Satan challenges Job's integrity and Yahweh permits him to test Job",
+      "function_state": "qualified",
+      "function_references": "Miqra according to the Masorah (MAM): Job 1:6-12; 2:2-6 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | The Holy Scriptures According to the Masoretic Text: A New Translation: Job 1:6-12; 2:2-6 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917))",
+      "function_note": "No wager is stated: the Satan challenges (1:9-11) and Yahweh grants power over Job's possessions (1:12). \"Wager\" is interpretation.",
+      "observations": {
+        "reference": {
+          "value": "Job 1:6–12; 2:1–7",
+          "state": "attested",
+          "locator": "Job 1:6-12; 2:1-7",
+          "source_ids": [
+            "mam",
+            "jps1917"
+          ],
+          "note": "Old value cites only the arrival verses; the exchange the row's function describes is 1:7-12 and 2:2-7 (2:2-7 checked in JPS 1917 only).",
+          "value_edited_for_release": false
+        },
+        "council_term": {
+          "value": "bənê hāʾĕlōhîm (בְּנֵי הָאֱלֹהִים, “the sons of God”)",
+          "state": "attested",
+          "locator": "Job 1:6; 2:1",
+          "source_ids": [
+            "mam",
+            "jps1917"
+          ],
+          "note": "Printed with the article in both verses; JPS 1917 \"the sons of God\".",
+          "value_edited_for_release": false
+        },
+        "presiding_figure": {
+          "value": "Yahweh",
+          "state": "attested",
+          "locator": "Job 1:6-7",
+          "source_ids": [
+            "mam",
+            "jps1917"
+          ],
+          "note": "They come \"to present themselves before (ʿal) YHWH\"; no throne mentioned; Yahweh questions and permits.",
+          "value_edited_for_release": false
+        },
+        "members": {
+          "value": "The sons of God, with ha-śāṭān (\"the satan\", often glossed \"the Accuser\") among them",
+          "state": "qualified",
+          "locator": "Job 1:6; 2:1",
+          "source_ids": [
+            "mam",
+            "jps1917"
+          ],
+          "note": "haśśāṭān \"came also among them\" is printed; \"the Accuser\" is an interpretive gloss of the articled noun (JPS 1917 renders it as a name, \"Satan\").",
+          "value_edited_for_release": true
+        },
+        "function": {
+          "value": "The court presents itself before Yahweh; the Satan challenges Job's integrity and Yahweh permits him to test Job",
+          "state": "qualified",
+          "locator": "Job 1:6-12; 2:2-6",
+          "source_ids": [
+            "mam",
+            "jps1917"
+          ],
+          "note": "No wager is stated: the Satan challenges (1:9-11) and Yahweh grants power over Job's possessions (1:12). \"Wager\" is interpretation.",
+          "value_edited_for_release": false
+        }
+      },
+      "legacy": {
+        "reference": "Job 1:6; 2:1",
+        "council_term": "bənê hāʾĕlōhîm (“the sons of God”)",
+        "presiding_figure": "Yahweh",
+        "members": "The sons of God, with ha-śāṭān (“the Accuser”) among them",
+        "function": "The court presents itself; the wager over Job"
+      }
     },
     {
       "id": "hebrew-deut-32",
       "tradition": "Hebrew / Biblical",
       "source_text": "Deuteronomy (Song of Moses)",
+      "woh_library": "https://www.wheelofheaven.world/library/deuteronomy/",
+      "scene_type": "allotment",
+      "deliberation": "not_stated",
+      "deliberation_locator": "Deut 32:8–9",
       "reference": "Deuteronomy 32:8–9",
-      "council_term": "bənê ʾĕlōhîm / bənê ʾēl (“sons of God,” LXX & 4QDeut)",
+      "reference_state": "attested",
+      "reference_references": "Miqra according to the Masorah (MAM): Deut 32:8-9 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | The Holy Scriptures According to the Masoretic Text: A New Translation: Deut 32:8-9 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917))",
+      "reference_note": "",
+      "council_term": "bənê ʾĕlōhîm (\"sons of God\"), the reading of 4QDeut^j as reported (DJD XIV not inspected); LXX ἀγγέλων θεοῦ (common text), υἱῶν θεοῦ (Göttingen, reported); the Masoretic text reads bənê yiśrāʾēl, \"children of Israel\"",
+      "council_term_state": "qualified",
+      "council_term_references": "Miqra according to the Masorah (MAM): Deut 32:8 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | Sidebar 'Deuteronomy 32:8' to R. Hendel, 'Combine the Best from Each Tradition' (Biblical Archaeology Review): Deut 32:8 (https://library.biblicalarchaeology.org/sidebar/deuteronomy-328/) | The Greek Old Testament (Septuagint), Deuteronomy 32: Deut 32:8 (https://www.ellopos.net/elpenor/greek-texts/septuagint/chapter.asp?book=5&page=32) | Report that Göttingen Septuagint Deuteronomy (Wevers, Septuaginta III.2, p. 347) adopts υἱῶν θεοῦ: Deut 32:8 (https://www.galaxie.com/article/bsac158-629-04) | The Sons of Israel or God? Deuteronomy 32:8: Deut 32:8 (https://www.thetorah.com/article/the-sons-of-israel-or-god-deuteronomy-32-8)",
+      "council_term_note": "MT inspected: בני ישראל, JPS 1917 \"children of Israel\". 4QDeutj reading and Göttingen υἱῶν θεοῦ known only from secondary discussion; DJD XIV not opened. The common LXX text inspected prints ἀγγέλων Θεοῦ. \"bənê ʾēl\" not supported by any inspected source - it is a scholarly reconstruction; drop it or label as conjecture. Tov (TheTorah.com) independently reports that Wevers adopts 'sons of God', citing Papyrus 848.",
       "presiding_figure": "ʿElyon (the Most High) apportions",
-      "members": "The sons of God — one set over each nation; Yahweh's allotment is Israel",
-      "function": "Division of the nations among the council members",
-      "woh_library": "https://www.wheelofheaven.world/library/deuteronomy/"
+      "presiding_figure_state": "attested",
+      "presiding_figure_references": "Miqra according to the Masorah (MAM): Deut 32:8 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | The Holy Scriptures According to the Masoretic Text: A New Translation: Deut 32:8 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917))",
+      "presiding_figure_note": "bəhanḥēl ʿelyôn gôyim, \"When the Most High gave to the nations their inheritance\". Whether ʿElyon is distinct from Yahweh (v.9) is interpretive; row does not assert it.",
+      "members": "In the 4QDeutj / Göttingen-LXX reading, the sons of God, by whose number the peoples' borders are fixed; Yahweh's portion is his people, Jacob (MT); Jacob and Israel (LXX v.9)",
+      "members_state": "qualified",
+      "members_references": "Miqra according to the Masorah (MAM): Deut 32:8-9 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | The Holy Scriptures According to the Masoretic Text: A New Translation: Deut 32:8-9 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917)) | The Greek Old Testament (Septuagint), Deuteronomy 32: Deut 32:8-9 (https://www.ellopos.net/elpenor/greek-texts/septuagint/chapter.asp?book=5&page=32) | Sidebar 'Deuteronomy 32:8' to R. Hendel, 'Combine the Best from Each Tradition' (Biblical Archaeology Review): Deut 32:8-9 (https://library.biblicalarchaeology.org/sidebar/deuteronomy-328/)",
+      "members_note": "Under MT there are no divine members (\"children of Israel\"). \"One set over each nation\" is not stated in any inspected text; it is an inference from \"according to the number of\". MT v.9 names Jacob; the LXX names both Ἰακώβ and Ἰσραήλ.",
+      "function": "Allotment of the nations' borders according to the number of the sons of God (non-MT reading)",
+      "function_state": "qualified",
+      "function_references": "Miqra according to the Masorah (MAM): Deut 32:8 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | Sidebar 'Deuteronomy 32:8' to R. Hendel, 'Combine the Best from Each Tradition' (Biblical Archaeology Review): Deut 32:8 (https://library.biblicalarchaeology.org/sidebar/deuteronomy-328/)",
+      "function_note": "Distribution is attested; that the council members receive the nations depends on the variant and an inference.",
+      "observations": {
+        "reference": {
+          "value": "Deuteronomy 32:8–9",
+          "state": "attested",
+          "locator": "Deut 32:8-9",
+          "source_ids": [
+            "mam",
+            "jps1917"
+          ],
+          "note": "",
+          "value_edited_for_release": false
+        },
+        "council_term": {
+          "value": "bənê ʾĕlōhîm (\"sons of God\"), the reading of 4QDeut^j as reported (DJD XIV not inspected); LXX ἀγγέλων θεοῦ (common text), υἱῶν θεοῦ (Göttingen, reported); the Masoretic text reads bənê yiśrāʾēl, \"children of Israel\"",
+          "state": "qualified",
+          "locator": "Deut 32:8",
+          "source_ids": [
+            "mam",
+            "hendel-bar",
+            "lxx-ellopos",
+            "wevers-via-search",
+            "tov-thetorah"
+          ],
+          "note": "MT inspected: בני ישראל, JPS 1917 \"children of Israel\". 4QDeutj reading and Göttingen υἱῶν θεοῦ known only from secondary discussion; DJD XIV not opened. The common LXX text inspected prints ἀγγέλων Θεοῦ. \"bənê ʾēl\" not supported by any inspected source - it is a scholarly reconstruction; drop it or label as conjecture. Tov (TheTorah.com) independently reports that Wevers adopts 'sons of God', citing Papyrus 848.",
+          "value_edited_for_release": true
+        },
+        "presiding_figure": {
+          "value": "ʿElyon (the Most High) apportions",
+          "state": "attested",
+          "locator": "Deut 32:8",
+          "source_ids": [
+            "mam",
+            "jps1917"
+          ],
+          "note": "bəhanḥēl ʿelyôn gôyim, \"When the Most High gave to the nations their inheritance\". Whether ʿElyon is distinct from Yahweh (v.9) is interpretive; row does not assert it.",
+          "value_edited_for_release": false
+        },
+        "members": {
+          "value": "In the 4QDeutj / Göttingen-LXX reading, the sons of God, by whose number the peoples' borders are fixed; Yahweh's portion is his people, Jacob (MT); Jacob and Israel (LXX v.9)",
+          "state": "qualified",
+          "locator": "Deut 32:8-9",
+          "source_ids": [
+            "mam",
+            "jps1917",
+            "lxx-ellopos",
+            "hendel-bar"
+          ],
+          "note": "Under MT there are no divine members (\"children of Israel\"). \"One set over each nation\" is not stated in any inspected text; it is an inference from \"according to the number of\". MT v.9 names Jacob; the LXX names both Ἰακώβ and Ἰσραήλ.",
+          "value_edited_for_release": false
+        },
+        "function": {
+          "value": "Allotment of the nations' borders according to the number of the sons of God (non-MT reading)",
+          "state": "qualified",
+          "locator": "Deut 32:8",
+          "source_ids": [
+            "mam",
+            "hendel-bar"
+          ],
+          "note": "Distribution is attested; that the council members receive the nations depends on the variant and an inference.",
+          "value_edited_for_release": false
+        }
+      },
+      "legacy": {
+        "reference": "Deuteronomy 32:8–9",
+        "council_term": "bənê ʾĕlōhîm / bənê ʾēl (“sons of God,” LXX & 4QDeut)",
+        "presiding_figure": "ʿElyon (the Most High) apportions",
+        "members": "The sons of God — one set over each nation; Yahweh's allotment is Israel",
+        "function": "Division of the nations among the council members"
+      }
     },
     {
       "id": "hebrew-isaiah-6",
       "tradition": "Hebrew / Biblical",
       "source_text": "Isaiah (throne vision)",
+      "woh_library": "https://www.wheelofheaven.world/library/isaiah/",
+      "scene_type": "throne_vision",
+      "deliberation": "not_stated",
+      "deliberation_locator": "Isa 6:8 (\"for us\" is attested; a council reading is interpretation)",
       "reference": "Isaiah 6:1–8",
-      "council_term": "The seraphim before the throne",
-      "presiding_figure": "Yahweh, “high and lifted up”",
-      "members": "The seraphim",
-      "function": "Commissioning — “Whom shall I send, and who will go for us?” (the council plural)",
-      "woh_library": "https://www.wheelofheaven.world/library/isaiah/"
+      "reference_state": "attested",
+      "reference_references": "Miqra according to the Masorah (MAM): Isa 6:1-8 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | The Holy Scriptures According to the Masoretic Text: A New Translation: Isa 6:1-8 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917))",
+      "reference_note": "Commission speech continues to 6:13; 6:1-8 covers the scene.",
+      "council_term": "No council term; śərāpîm ʿōmədîm mimmaʿal lô (שְׂרָפִים עֹמְדִים מִמַּעַל לוֹ, “seraphim standing above him”)",
+      "council_term_state": "qualified",
+      "council_term_references": "Miqra according to the Masorah (MAM): Isa 6:2 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | The Holy Scriptures According to the Masoretic Text: A New Translation: Isa 6:2 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917))",
+      "council_term_note": "Seraphim stand \"above Him\" (JPS 1917), not \"before the throne\"; they praise (v.3) and one purifies the prophet (vv.6-7). They are never addressed or described as deliberating; council status is interpretive.",
+      "presiding_figure": "ʾĂdōnāy sitting on a throne “high and lifted up” (6:1); “the King, YHWH of hosts” (6:5)",
+      "presiding_figure_state": "qualified",
+      "presiding_figure_references": "Miqra according to the Masorah (MAM): Isa 6:1, 5 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | The Holy Scriptures According to the Masoretic Text: A New Translation: Isa 6:1, 5 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917))",
+      "presiding_figure_note": "Text names ʾĂdōnāy in v.1 (Yahweh in v.3, 5). \"High and lifted up\" (rām wənissāʾ) qualifies the throne in JPS 1917 and by agreement (the indefinite adjectives follow the indefinite kissēʾ; ʾĂdōnāy is definite); the row attaches it to Yahweh.",
+      "members": "The seraphim (6:2, 6); no other attendants named",
+      "members_state": "attested",
+      "members_references": "Miqra according to the Masorah (MAM): Isa 6:2, 6 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | The Holy Scriptures According to the Masoretic Text: A New Translation: Isa 6:2, 6 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917))",
+      "members_note": "",
+      "function": "Commissioning — “Whom shall I send, and who will go for us (lānû)?” (6:8); the first-person plural is read by some as addressed to a council",
+      "function_state": "qualified",
+      "function_references": "Miqra according to the Masorah (MAM): Isa 6:8 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=hebrew|Miqra%20according%20to%20the%20Masorah) | The Holy Scriptures According to the Masoretic Text: A New Translation: Isa 6:8 (https://www.sefaria.org/api/v3/texts/Psalms.82?version=english|The%20Holy%20Scriptures:%20A%20New%20Translation%20(JPS%201917))",
+      "function_note": "לָנוּ (\"for us\") is attested wording; \"council plural\" is an interpretation, not stated in the text.",
+      "observations": {
+        "reference": {
+          "value": "Isaiah 6:1–8",
+          "state": "attested",
+          "locator": "Isa 6:1-8",
+          "source_ids": [
+            "mam",
+            "jps1917"
+          ],
+          "note": "Commission speech continues to 6:13; 6:1-8 covers the scene.",
+          "value_edited_for_release": false
+        },
+        "council_term": {
+          "value": "No council term; śərāpîm ʿōmədîm mimmaʿal lô (שְׂרָפִים עֹמְדִים מִמַּעַל לוֹ, “seraphim standing above him”)",
+          "state": "qualified",
+          "locator": "Isa 6:2",
+          "source_ids": [
+            "mam",
+            "jps1917"
+          ],
+          "note": "Seraphim stand \"above Him\" (JPS 1917), not \"before the throne\"; they praise (v.3) and one purifies the prophet (vv.6-7). They are never addressed or described as deliberating; council status is interpretive.",
+          "value_edited_for_release": false
+        },
+        "presiding_figure": {
+          "value": "ʾĂdōnāy sitting on a throne “high and lifted up” (6:1); “the King, YHWH of hosts” (6:5)",
+          "state": "qualified",
+          "locator": "Isa 6:1, 5",
+          "source_ids": [
+            "mam",
+            "jps1917"
+          ],
+          "note": "Text names ʾĂdōnāy in v.1 (Yahweh in v.3, 5). \"High and lifted up\" (rām wənissāʾ) qualifies the throne in JPS 1917 and by agreement (the indefinite adjectives follow the indefinite kissēʾ; ʾĂdōnāy is definite); the row attaches it to Yahweh.",
+          "value_edited_for_release": false
+        },
+        "members": {
+          "value": "The seraphim (6:2, 6); no other attendants named",
+          "state": "attested",
+          "locator": "Isa 6:2, 6",
+          "source_ids": [
+            "mam",
+            "jps1917"
+          ],
+          "note": "",
+          "value_edited_for_release": false
+        },
+        "function": {
+          "value": "Commissioning — “Whom shall I send, and who will go for us (lānû)?” (6:8); the first-person plural is read by some as addressed to a council",
+          "state": "qualified",
+          "locator": "Isa 6:8",
+          "source_ids": [
+            "mam",
+            "jps1917"
+          ],
+          "note": "לָנוּ (\"for us\") is attested wording; \"council plural\" is an interpretation, not stated in the text.",
+          "value_edited_for_release": false
+        }
+      },
+      "legacy": {
+        "reference": "Isaiah 6:1–8",
+        "council_term": "The seraphim before the throne",
+        "presiding_figure": "Yahweh, “high and lifted up”",
+        "members": "The seraphim",
+        "function": "Commissioning — “Whom shall I send, and who will go for us?” (the council plural)"
+      }
     },
     {
       "id": "babylonian-enuma-elish",
       "tradition": "Babylonian (Akkadian)",
       "source_text": "Enūma Eliš",
-      "reference": "Tablets II–VI",
-      "council_term": "puḫur ilāni (“the assembly of the gods”)",
-      "presiding_figure": "Anšar, then Marduk (elected)",
-      "members": "The great gods (the Anunnaki)",
-      "function": "The assembly grants Marduk kingship and the Tablet of Destinies to fight Tiamat",
-      "woh_library": ""
+      "woh_library": "https://www.wheelofheaven.world/library/enuma-elish/",
+      "scene_type": "assembly",
+      "deliberation": "attested",
+      "deliberation_locator": "King 1902, III 129–138; IV 1–34",
+      "reference": "Tablet III 1–66, 109–138; IV 1–34 (King 1902 numbering); Tablet VI assemblies not located in an inspected edition",
+      "reference_state": "qualified",
+      "reference_references": "The Seven Tablets of Creation, vol. I: King 1902, III 51–66, 109–138; IV 1–34 (King's numbering) (https://archive.org/details/the-seven-tablets-of-creation.-vol.-1)",
+      "reference_note": "Narrowed from 'Tablets II–VI'. The line numbers are King's. Tablet VI is almost entirely missing in King 1902, and eBL (API timeout) and the Lambert translation hosts were unreachable, so modern-edition locators for II and VI are not given.",
+      "council_term": "puḫru 'assembly' (III 60/118, IV 15 ina puḫri); ina puḫur ilāni 'in the assembly of the gods' (Tiamat's speech to Kingu, I c. 136 and repeats; Anu and the bow, King's Tablet V fragment; VII 13); assembly hall Upšukkinakku (III 61)",
+      "council_term_state": "qualified",
+      "council_term_references": "The Seven Tablets of Creation, vol. I: King I c. 134–138; III 60–61; IV 15; King's Tablet V fragment (K. 3,449[a], OCR); VII 13 (https://archive.org/details/the-seven-tablets-of-creation.-vol.-1)",
+      "council_term_note": "The forms are confirmed only through King's 1902 transliteration, read through OCR. 'puḫur ilāni' is attested, but its first uses are for Tiamat's counter-assembly that exalts Kingu. In the Anšar/Marduk scenes King prints puḫru/puḫri. The modern-edition wording was not checked.",
+      "presiding_figure": "Anšar (the gods are summoned and 'enter before Anšar', III 131); the gods enthrone Marduk, who is acclaimed king (IV 29); Marduk's later presiding (VI) not checked",
+      "presiding_figure_state": "qualified",
+      "presiding_figure_references": "The Seven Tablets of Creation, vol. I: King III 1–14, 129–138; IV 28–29 (https://archive.org/details/the-seven-tablets-of-creation.-vol.-1)",
+      "presiding_figure_note": "'Elected' compresses IV 1–29. The gods set up a dais and test his word, and then 'Marduk is king' (Marduk-ma šarru, IV 29). In the King fragment, Anu raises the bow ina puḫur ilāni. That fragment is VI in modern editions and was not checked there.",
+      "members": "The great gods 'who decree fate', including Laḫmu and Laḫamu, gathered before Anšar (the Igigi lament, III 126); designation of the assembly as 'the Anunnaki' (VI) not checked",
+      "members_state": "qualified",
+      "members_references": "The Seven Tablets of Creation, vol. I: King III 125–132 (https://archive.org/details/the-seven-tablets-of-creation.-vol.-1)",
+      "members_note": "King III 130: 'the great gods, all of them, who decree [fate]'. In the inspected Anšar scenes 'Anunnaki' names Tiamat's host in the Kingu speech (I c. 137), not the assembly that empowers Marduk.",
+      "function": "The assembly decrees Marduk's fate and gives him kingship over the whole universe, with throne, sceptre, palû and an unrivalled weapon, to fight Tiamat. Marduk later takes the Tablet(s) of Destinies from Kingu; the assembly does not grant them",
+      "function_state": "qualified",
+      "function_references": "The Seven Tablets of Creation, vol. I: King III 136–138; IV 14, 29–31; Tablet of Destinies: I c. 137, IV c. 119–122 (https://archive.org/details/the-seven-tablets-of-creation.-vol.-1)",
+      "function_note": "Correction: Tiamat gives the Tablet(s) of Destiny to Kingu (King I c. 137), and Marduk seizes them after the battle (King IV c. 119–122, p. 75). The assembly gives kingship (šarrūtu kiššat kal gimrēti, IV 14) and the throne, sceptre and palû (IV 30) and the weapon (IV 31). Line numbers are King's and approximate where the OCR breaks.",
+      "observations": {
+        "reference": {
+          "value": "Tablet III 1–66, 109–138; IV 1–34 (King 1902 numbering); Tablet VI assemblies not located in an inspected edition",
+          "state": "qualified",
+          "locator": "King 1902, III 51–66, 109–138; IV 1–34 (King's numbering)",
+          "source_ids": [
+            "king-1902"
+          ],
+          "note": "Narrowed from 'Tablets II–VI'. The line numbers are King's. Tablet VI is almost entirely missing in King 1902, and eBL (API timeout) and the Lambert translation hosts were unreachable, so modern-edition locators for II and VI are not given.",
+          "value_edited_for_release": true
+        },
+        "council_term": {
+          "value": "puḫru 'assembly' (III 60/118, IV 15 ina puḫri); ina puḫur ilāni 'in the assembly of the gods' (Tiamat's speech to Kingu, I c. 136 and repeats; Anu and the bow, King's Tablet V fragment; VII 13); assembly hall Upšukkinakku (III 61)",
+          "state": "qualified",
+          "locator": "King I c. 134–138; III 60–61; IV 15; King's Tablet V fragment (K. 3,449[a], OCR); VII 13",
+          "source_ids": [
+            "king-1902"
+          ],
+          "note": "The forms are confirmed only through King's 1902 transliteration, read through OCR. 'puḫur ilāni' is attested, but its first uses are for Tiamat's counter-assembly that exalts Kingu. In the Anšar/Marduk scenes King prints puḫru/puḫri. The modern-edition wording was not checked.",
+          "value_edited_for_release": false
+        },
+        "presiding_figure": {
+          "value": "Anšar (the gods are summoned and 'enter before Anšar', III 131); the gods enthrone Marduk, who is acclaimed king (IV 29); Marduk's later presiding (VI) not checked",
+          "state": "qualified",
+          "locator": "King III 1–14, 129–138; IV 28–29",
+          "source_ids": [
+            "king-1902"
+          ],
+          "note": "'Elected' compresses IV 1–29. The gods set up a dais and test his word, and then 'Marduk is king' (Marduk-ma šarru, IV 29). In the King fragment, Anu raises the bow ina puḫur ilāni. That fragment is VI in modern editions and was not checked there.",
+          "value_edited_for_release": false
+        },
+        "members": {
+          "value": "The great gods 'who decree fate', including Laḫmu and Laḫamu, gathered before Anšar (the Igigi lament, III 126); designation of the assembly as 'the Anunnaki' (VI) not checked",
+          "state": "qualified",
+          "locator": "King III 125–132",
+          "source_ids": [
+            "king-1902"
+          ],
+          "note": "King III 130: 'the great gods, all of them, who decree [fate]'. In the inspected Anšar scenes 'Anunnaki' names Tiamat's host in the Kingu speech (I c. 137), not the assembly that empowers Marduk.",
+          "value_edited_for_release": false
+        },
+        "function": {
+          "value": "The assembly decrees Marduk's fate and gives him kingship over the whole universe, with throne, sceptre, palû and an unrivalled weapon, to fight Tiamat. Marduk later takes the Tablet(s) of Destinies from Kingu; the assembly does not grant them",
+          "state": "qualified",
+          "locator": "King III 136–138; IV 14, 29–31; Tablet of Destinies: I c. 137, IV c. 119–122",
+          "source_ids": [
+            "king-1902"
+          ],
+          "note": "Correction: Tiamat gives the Tablet(s) of Destiny to Kingu (King I c. 137), and Marduk seizes them after the battle (King IV c. 119–122, p. 75). The assembly gives kingship (šarrūtu kiššat kal gimrēti, IV 14) and the throne, sceptre and palû (IV 30) and the weapon (IV 31). Line numbers are King's and approximate where the OCR breaks.",
+          "value_edited_for_release": false
+        }
+      },
+      "legacy": {
+        "reference": "Tablets II–VI",
+        "council_term": "puḫur ilāni (“the assembly of the gods”)",
+        "presiding_figure": "Anšar, then Marduk (elected)",
+        "members": "The great gods (the Anunnaki)",
+        "function": "The assembly grants Marduk kingship and the Tablet of Destinies to fight Tiamat"
+      }
     },
     {
       "id": "babylonian-atrahasis",
       "tradition": "Babylonian (Akkadian)",
       "source_text": "Atra-ḫasīs",
-      "reference": "Tablets I–III",
-      "council_term": "puḫrum (“the assembly”)",
-      "presiding_figure": "Enlil",
-      "members": "The great gods; Enki (Ea) dissents",
-      "function": "The assembly decrees the flood under oath — a decision Enki argues against",
-      "woh_library": "https://www.wheelofheaven.world/library/atrahasis-woh/"
+      "woh_library": "https://www.wheelofheaven.world/library/atrahasis-woh/",
+      "scene_type": "assembly",
+      "deliberation": "attested",
+      "deliberation_locator": "SEAL I 101–144, 172–226; II H 9–16 (restored); III C1 vi 18–27",
+      "reference": "I 7–18, 101–144, 172–226 (offices; assembly on the Igigi strike; creation of man); II Seg. A 5–15, E 9–16, E 67–74, G 49q–u, G 63–97, H 1–28; III C1 iii 36′–54′, v 39″–45″, vi 5–27, vi 41′–44′",
+      "reference_state": "attested",
+      "reference_references": "Atraḫasis I (all periods): SEAL I; SEAL II (synoptic segments); SEAL III Sippar C1 (https://seal.huji.ac.il/node/1515?tid=70)",
+      "reference_note": "Reference narrowed to the located passage. The assembly scenes are located in SEAL. II G 49q–u (flood oath) survives only in X-MB, a Middle Babylonian witness. These locators match the project's flood procedural comparison (A1/A2).",
+      "council_term": "puḫrum ('assembly'; OB pu-úḫ-ri(-im), e.g. ina puḫri īpulū anna, I 218; ana puḫrim ša ilī, II G 64/66; III C1 iii 36′, vi 27); later witnesses ina puḫur kala ilī (X-MB, II G 49r), Enlil ištakan puḫuršu (NA, II A 5)",
+      "council_term_state": "attested",
+      "council_term_references": "Atraḫasis II (all periods): SEAL I A iv 10; SEAL II C0 i 8–12, X-MB rev. i 45, S+T+-NA iv 37; SEAL III C1 iii 36′, vi 27 (https://seal.huji.ac.il/index.php/node/39732?tid=339)",
+      "council_term_note": "The term is confirmed in printed transliteration at several loci. The bound OB form is pu-úḫ-ri-im. 'ina puḫur kala ilī' is Middle Babylonian.",
+      "presiding_figure": "Anu is king (šarru); Enlil, their counsellor (mālikšunu), convenes and addresses the assembly; Anu swears first in the flood oath",
+      "presiding_figure_state": "qualified",
+      "presiding_figure_references": "Atraḫasis I (all periods): SEAL I 7–8 (A i 7–8: a-nu a-bu-šu-nu šarru / māliksunu qurādu Enlil); I 101–104; II A 5–6, E 67–68, G 49q–u (https://seal.huji.ac.il/node/1515?tid=70)",
+      "presiding_figure_note": "The text does not give Enlil the office of presiding. Anu sits as king of heaven, and 'Enlil arose and the case was presented' (I 101–104). Enlil summons the assembly (II A 5 var., E 67) and calls for the oath (G 49q–s), and 'Anu had sworn first; then Enlil swore, his sons with him' (G 49t–u, X-MB). In III Nintu blames both Anu ('who calls the shots', C1 iii 51′, v 39″) and Enlil. SEAL's commentary to I 8 notes that, Enlil usually being king of the gods, the scribe may play on malku 'ruler' in his counsellor title.",
+      "members": "The great gods / the great Anunnaki (Anu, Enlil, Enki/Ea, Ninurta, Ennugi named in office; Enlil's sons swear); Nintu/Mami speaks in the assembly; Enki (Ea) objects to the oath",
+      "members_state": "qualified",
+      "members_references": "Atraḫasis II (all periods): SEAL I 5–10, 101–103, 198–220; II G 49u, H 9–16; III C1 iii 36′–41′ (https://seal.huji.ac.il/index.php/node/39732?tid=339)",
+      "members_note": "'Enki dissents' is attested only in part. A speaker proposes to bind 'prince Enki' by oath (H 9–10); SEAL's commentary presumes Mama is the speaker, as these lines repeat part of her speech in I 240–243a, and notes that Enki's answer (H 11ff.) is addressed to the assembly. Enki asks 'Why will you bind me with an oath? … Can I lay my hands on my own people?' (H 13–14). H 9–10 are heavily restored (B vii, D vii).",
+      "function": "The assembly decides the human-creation plan (I 218 'Yes!'), then a series of plagues (II), and then the flood under oath (II G 49q–u, X-MB). Enki contests the oath before the flood (II H 9–16, restored) and criticizes the unconsidered flood afterwards (III C1 vi 18–26)",
+      "function_state": "qualified",
+      "function_references": "Atraḫasis OB III (Sippar): SEAL I 218–224; II E 11–14, G 49q–u, H 9–16; III C1 vi 7–8, 18–26 (https://seal.huji.ac.il/node/1517?tid=80)",
+      "function_note": "The baseline compresses the timing. The pre-flood oath is in the MB witness, and III C1 vi 7–8 recalls 'All we great Anunnaki decided together on oath'. Enki's objection is restoration-dependent. His later protest comes after the flood. The gods already decide on oath in the plague section (II E 11–12 // E 29–30; Enlil at G 28–29), so deciding by oath is attested outside the MB witness; the flood-specific oath is MB only. In III C1 vi 20–22 the phrase 'without deliberation' is restored.",
+      "observations": {
+        "reference": {
+          "value": "I 7–18, 101–144, 172–226 (offices; assembly on the Igigi strike; creation of man); II Seg. A 5–15, E 9–16, E 67–74, G 49q–u, G 63–97, H 1–28; III C1 iii 36′–54′, v 39″–45″, vi 5–27, vi 41′–44′",
+          "state": "attested",
+          "locator": "SEAL I; SEAL II (synoptic segments); SEAL III Sippar C1",
+          "source_ids": [
+            "seal-atra-i"
+          ],
+          "note": "Reference narrowed to the located passage. The assembly scenes are located in SEAL. II G 49q–u (flood oath) survives only in X-MB, a Middle Babylonian witness. These locators match the project's flood procedural comparison (A1/A2).",
+          "value_edited_for_release": false
+        },
+        "council_term": {
+          "value": "puḫrum ('assembly'; OB pu-úḫ-ri(-im), e.g. ina puḫri īpulū anna, I 218; ana puḫrim ša ilī, II G 64/66; III C1 iii 36′, vi 27); later witnesses ina puḫur kala ilī (X-MB, II G 49r), Enlil ištakan puḫuršu (NA, II A 5)",
+          "state": "attested",
+          "locator": "SEAL I A iv 10; SEAL II C0 i 8–12, X-MB rev. i 45, S+T+-NA iv 37; SEAL III C1 iii 36′, vi 27",
+          "source_ids": [
+            "seal-atra-ii"
+          ],
+          "note": "The term is confirmed in printed transliteration at several loci. The bound OB form is pu-úḫ-ri-im. 'ina puḫur kala ilī' is Middle Babylonian.",
+          "value_edited_for_release": false
+        },
+        "presiding_figure": {
+          "value": "Anu is king (šarru); Enlil, their counsellor (mālikšunu), convenes and addresses the assembly; Anu swears first in the flood oath",
+          "state": "qualified",
+          "locator": "SEAL I 7–8 (A i 7–8: a-nu a-bu-šu-nu šarru / māliksunu qurādu Enlil); I 101–104; II A 5–6, E 67–68, G 49q–u",
+          "source_ids": [
+            "seal-atra-i"
+          ],
+          "note": "The text does not give Enlil the office of presiding. Anu sits as king of heaven, and 'Enlil arose and the case was presented' (I 101–104). Enlil summons the assembly (II A 5 var., E 67) and calls for the oath (G 49q–s), and 'Anu had sworn first; then Enlil swore, his sons with him' (G 49t–u, X-MB). In III Nintu blames both Anu ('who calls the shots', C1 iii 51′, v 39″) and Enlil. SEAL's commentary to I 8 notes that, Enlil usually being king of the gods, the scribe may play on malku 'ruler' in his counsellor title.",
+          "value_edited_for_release": false
+        },
+        "members": {
+          "value": "The great gods / the great Anunnaki (Anu, Enlil, Enki/Ea, Ninurta, Ennugi named in office; Enlil's sons swear); Nintu/Mami speaks in the assembly; Enki (Ea) objects to the oath",
+          "state": "qualified",
+          "locator": "SEAL I 5–10, 101–103, 198–220; II G 49u, H 9–16; III C1 iii 36′–41′",
+          "source_ids": [
+            "seal-atra-ii"
+          ],
+          "note": "'Enki dissents' is attested only in part. A speaker proposes to bind 'prince Enki' by oath (H 9–10); SEAL's commentary presumes Mama is the speaker, as these lines repeat part of her speech in I 240–243a, and notes that Enki's answer (H 11ff.) is addressed to the assembly. Enki asks 'Why will you bind me with an oath? … Can I lay my hands on my own people?' (H 13–14). H 9–10 are heavily restored (B vii, D vii).",
+          "value_edited_for_release": false
+        },
+        "function": {
+          "value": "The assembly decides the human-creation plan (I 218 'Yes!'), then a series of plagues (II), and then the flood under oath (II G 49q–u, X-MB). Enki contests the oath before the flood (II H 9–16, restored) and criticizes the unconsidered flood afterwards (III C1 vi 18–26)",
+          "state": "qualified",
+          "locator": "SEAL I 218–224; II E 11–14, G 49q–u, H 9–16; III C1 vi 7–8, 18–26",
+          "source_ids": [
+            "seal-atra-iii"
+          ],
+          "note": "The baseline compresses the timing. The pre-flood oath is in the MB witness, and III C1 vi 7–8 recalls 'All we great Anunnaki decided together on oath'. Enki's objection is restoration-dependent. His later protest comes after the flood. The gods already decide on oath in the plague section (II E 11–12 // E 29–30; Enlil at G 28–29), so deciding by oath is attested outside the MB witness; the flood-specific oath is MB only. In III C1 vi 20–22 the phrase 'without deliberation' is restored.",
+          "value_edited_for_release": false
+        }
+      },
+      "legacy": {
+        "reference": "Tablets I–III",
+        "council_term": "puḫrum (“the assembly”)",
+        "presiding_figure": "Enlil",
+        "members": "The great gods; Enki (Ea) dissents",
+        "function": "The assembly decrees the flood under oath — a decision Enki argues against"
+      }
     },
     {
       "id": "second-temple-watchers",
       "tradition": "Second Temple / Apocrypha",
       "source_text": "Book of the Watchers (1 Enoch)",
-      "reference": "1 Enoch 6–16; 14",
-      "council_term": "The “Holy Ones” / the heavenly host before the throne",
-      "presiding_figure": "The Great Glory / the Lord of Spirits",
-      "members": "The Holy Ones; the Watchers (rebel members who descend)",
-      "function": "The heavenly court; the archangels petition; judgment on the Watchers",
-      "woh_library": "https://www.wheelofheaven.world/library/book-of-enoch-woh/"
-    },
-    {
-      "id": "anatolian-song-of-emergence",
-      "tradition": "Hurrian-Hittite",
-      "source_text": "Song of Emergence (Kingship in Heaven)",
-      "reference": "CTH 344",
-      "council_term": "The gods of heaven, in dynastic succession",
-      "presiding_figure": "The reigning sky-king (Alalu → Anu → Kumarbi → Teshub)",
-      "members": "The divine dynasty",
-      "function": "The succession of divine kingship in heaven",
-      "woh_library": ""
+      "woh_library": "https://www.wheelofheaven.world/library/book-of-enoch-woh/",
+      "scene_type": "court",
+      "deliberation": "explicitly_absent",
+      "deliberation_locator": "1 Enoch 14:22 (\"He needed no counsellor\", Charles 1912 pp. 34–35)",
+      "reference": "1 Enoch 9:1–11; 10:1–16; 12:1–16:4 (throne vision 14:8–25)",
+      "reference_state": "attested",
+      "reference_references": "The Book of Enoch or 1 Enoch: Charles pp. 20-37 (https://iapsop.com/ssoc/1912__charles___book_of_enoch.pdf)",
+      "reference_note": "\"6-16; 14\" overlaps itself; chs 6-8 narrate the descent, not the court. Court scenes: archangels' petition ch. 9, sentences ch. 10, Enoch's commission and throne vision chs 12-16. 10:5-16 and 12-13 only partly inspected.",
+      "council_term": "“The holy ones (of heaven)” (9:3; 14:23, 25); “ten thousand times ten thousand” before him (14:22)",
+      "council_term_state": "qualified",
+      "council_term_references": "The Book of Enoch or 1 Enoch: 1 Enoch 9:3; 14:22-25 (Charles pp. 20, 34-35) (https://iapsop.com/ssoc/1912__charles___book_of_enoch.pdf)",
+      "council_term_note": "English of Charles' translation; 9:3 phrase is in Charles' half-brackets (text-critical marking; lost in Greek through homoioteleuton per note). Ethiopic/Greek terms not checked. Note 14:22: \"yet He needed no counsellor\" - the text itself denies counsel.",
+      "presiding_figure": "The Great Glory (14:20); the Most High, the Holy and Great One (10:1); the Holy Great One (14:1)",
+      "presiding_figure_state": "qualified",
+      "presiding_figure_references": "The Book of Enoch or 1 Enoch: 1 Enoch 10:1; 14:1, 20 (Charles pp. 22, 31, 34); intro p. 66 (https://iapsop.com/ssoc/1912__charles___book_of_enoch.pdf)",
+      "presiding_figure_note": "\"Great Glory\" attested at 14:20 (and in a Greek fragment at 9:3 per Charles' note). \"Lord of Spirits\" does not belong here: Charles p. 66 lists it among divine names \"found only in 37-71\" (Similitudes). Remove it.",
+      "members": "The holy ones before the throne; the archangels Michael, Uriel, Raphael and Gabriel (9:1); the Watchers of heaven (14:1; 15:2), who left the high, holy and eternal heaven (15:3)",
+      "members_state": "attested",
+      "members_references": "The Book of Enoch or 1 Enoch: 1 Enoch 9:1; 14:1, 23; 15:2-3 (https://iapsop.com/ssoc/1912__charles___book_of_enoch.pdf)",
+      "members_note": "Archangels added as named members. \"Watchers of heaven\" at 15:2 is half-bracketed in Charles.",
+      "function": "Petition by the archangels to the Most High (9:1–11); sentences on Azazel, Semjaza and the Watchers (10); Watchers' petition via Enoch rejected (13–16)",
+      "function_state": "qualified",
+      "function_references": "The Book of Enoch or 1 Enoch: 1 Enoch 9-10; 14:1; 15:1-4 (https://iapsop.com/ssoc/1912__charles___book_of_enoch.pdf)",
+      "function_note": "Court and judgment attested. No deliberation: God decides alone and \"needed no counsellor\" (14:22). \"Heavenly court\" fits; \"council\" overstates.",
+      "observations": {
+        "reference": {
+          "value": "1 Enoch 9:1–11; 10:1–16; 12:1–16:4 (throne vision 14:8–25)",
+          "state": "attested",
+          "locator": "Charles pp. 20-37",
+          "source_ids": [
+            "charles1912"
+          ],
+          "note": "\"6-16; 14\" overlaps itself; chs 6-8 narrate the descent, not the court. Court scenes: archangels' petition ch. 9, sentences ch. 10, Enoch's commission and throne vision chs 12-16. 10:5-16 and 12-13 only partly inspected.",
+          "value_edited_for_release": false
+        },
+        "council_term": {
+          "value": "“The holy ones (of heaven)” (9:3; 14:23, 25); “ten thousand times ten thousand” before him (14:22)",
+          "state": "qualified",
+          "locator": "1 Enoch 9:3; 14:22-25 (Charles pp. 20, 34-35)",
+          "source_ids": [
+            "charles1912"
+          ],
+          "note": "English of Charles' translation; 9:3 phrase is in Charles' half-brackets (text-critical marking; lost in Greek through homoioteleuton per note). Ethiopic/Greek terms not checked. Note 14:22: \"yet He needed no counsellor\" - the text itself denies counsel.",
+          "value_edited_for_release": false
+        },
+        "presiding_figure": {
+          "value": "The Great Glory (14:20); the Most High, the Holy and Great One (10:1); the Holy Great One (14:1)",
+          "state": "qualified",
+          "locator": "1 Enoch 10:1; 14:1, 20 (Charles pp. 22, 31, 34); intro p. 66",
+          "source_ids": [
+            "charles1912"
+          ],
+          "note": "\"Great Glory\" attested at 14:20 (and in a Greek fragment at 9:3 per Charles' note). \"Lord of Spirits\" does not belong here: Charles p. 66 lists it among divine names \"found only in 37-71\" (Similitudes). Remove it.",
+          "value_edited_for_release": false
+        },
+        "members": {
+          "value": "The holy ones before the throne; the archangels Michael, Uriel, Raphael and Gabriel (9:1); the Watchers of heaven (14:1; 15:2), who left the high, holy and eternal heaven (15:3)",
+          "state": "attested",
+          "locator": "1 Enoch 9:1; 14:1, 23; 15:2-3",
+          "source_ids": [
+            "charles1912"
+          ],
+          "note": "Archangels added as named members. \"Watchers of heaven\" at 15:2 is half-bracketed in Charles.",
+          "value_edited_for_release": false
+        },
+        "function": {
+          "value": "Petition by the archangels to the Most High (9:1–11); sentences on Azazel, Semjaza and the Watchers (10); Watchers' petition via Enoch rejected (13–16)",
+          "state": "qualified",
+          "locator": "1 Enoch 9-10; 14:1; 15:1-4",
+          "source_ids": [
+            "charles1912"
+          ],
+          "note": "Court and judgment attested. No deliberation: God decides alone and \"needed no counsellor\" (14:22). \"Heavenly court\" fits; \"council\" overstates.",
+          "value_edited_for_release": false
+        }
+      },
+      "legacy": {
+        "reference": "1 Enoch 6–16; 14",
+        "council_term": "The “Holy Ones” / the heavenly host before the throne",
+        "presiding_figure": "The Great Glory / the Lord of Spirits",
+        "members": "The Holy Ones; the Watchers (rebel members who descend)",
+        "function": "The heavenly court; the archangels petition; judgment on the Watchers"
+      }
     },
     {
       "id": "mormon-council-in-heaven",
       "tradition": "Latter-day Saint",
       "source_text": "Book of Moses / Book of Abraham",
-      "reference": "Moses 4:1–4; Abraham 3:22–28",
-      "council_term": "The “council in heaven”; the “noble and great ones”",
-      "presiding_figure": "God the Father",
-      "members": "The premortal spirits / the noble and great ones",
-      "function": "The premortal council debates the plan and the choice of a Redeemer",
-      "woh_library": "https://www.wheelofheaven.world/library/book-of-moses/"
+      "woh_library": "https://www.wheelofheaven.world/library/book-of-moses/",
+      "scene_type": "assembly",
+      "deliberation": "qualified",
+      "deliberation_locator": "Abr 3:27 (offer and choice); Abr 4:26 (\"the Gods took counsel among themselves\", of the creation)",
+      "reference": "Moses 4:1–4; Abraham 3:22–28; cf. D&C 121:32",
+      "reference_state": "attested",
+      "reference_references": "Pearl of Great Price (Moses 4; Abraham 3) and Doctrine and Covenants 121: Moses 4:1-4; Abr 3:22-28; D&C 121:32 (https://www.churchofjesuschrist.org/study/scriptures/pgp/abr/3?lang=eng)",
+      "reference_note": "Existing ranges show the scene; D&C 121:32 is the scriptural source of \"Council of the Eternal God\".",
+      "council_term": "No council term in Moses 4 or Abraham 3; “the noble and great ones” (Abr 3:22); scripture elsewhere: “the Council of the Eternal God of all other gods before this world was” (D&C 121:32); “council in heaven” is a later teaching / study-aid label; deliberation wording: “the Gods took counsel among themselves” (Abr 4:26)",
+      "council_term_state": "qualified",
+      "council_term_references": "Pearl of Great Price (Moses 4; Abraham 3) and Doctrine and Covenants 121: Abr 3:22; D&C 121:32; Abr 4:26 (https://www.churchofjesuschrist.org/study/scriptures/pgp/abr/3?lang=eng)",
+      "council_term_note": "\"Council\" does not occur in the scripture text of Moses 4 or Abraham 3; \"Council in Heaven\" appears only as a Topical Guide cross-reference in footnotes. Joseph Smith's sermons not inspected.",
+      "presiding_figure": "God (Abr 3:23, “the Lord”, 3:27); “the Lord God”, addressed as “Father” (Moses 4:1–2)",
+      "presiding_figure_state": "attested",
+      "presiding_figure_references": "Pearl of Great Price (Moses 4; Abraham 3) and Doctrine and Covenants 121: Abr 3:23, 27; Moses 4:1-2 (https://www.churchofjesuschrist.org/study/scriptures/pgp/abr/3?lang=eng)",
+      "presiding_figure_note": "\"God the Father\" is a fair synthesis.",
+      "members": "The intelligences / spirits organized before the world, among them the noble and great ones (Abr 3:22–23); one “like unto God” (3:24); the Beloved Son and Satan (Moses 4:1–2)",
+      "members_state": "attested",
+      "members_references": "Pearl of Great Price (Moses 4; Abraham 3) and Doctrine and Covenants 121: Abr 3:22-24; Moses 4:1-2 (https://www.churchofjesuschrist.org/study/scriptures/pgp/abr/3?lang=eng)",
+      "members_note": "",
+      "function": "The Lord asks “Whom shall I send?”; two volunteer and the first is chosen; Satan, offering to redeem all mankind for God's honor, rebels and is cast down",
+      "function_state": "qualified",
+      "function_references": "Pearl of Great Price (Moses 4; Abraham 3) and Doctrine and Covenants 121: Abr 3:27-28; Moses 4:1-4 (https://www.churchofjesuschrist.org/study/scriptures/pgp/abr/3?lang=eng)",
+      "function_note": "Text shows offer and choice, not a debate; \"choosing of a Redeemer\" is the chapter heading's (editorial) wording. Moses 4:1 has Satan offer to \"redeem all mankind\".",
+      "observations": {
+        "reference": {
+          "value": "Moses 4:1–4; Abraham 3:22–28; cf. D&C 121:32",
+          "state": "attested",
+          "locator": "Moses 4:1-4; Abr 3:22-28; D&C 121:32",
+          "source_ids": [
+            "lds-scriptures"
+          ],
+          "note": "Existing ranges show the scene; D&C 121:32 is the scriptural source of \"Council of the Eternal God\".",
+          "value_edited_for_release": false
+        },
+        "council_term": {
+          "value": "No council term in Moses 4 or Abraham 3; “the noble and great ones” (Abr 3:22); scripture elsewhere: “the Council of the Eternal God of all other gods before this world was” (D&C 121:32); “council in heaven” is a later teaching / study-aid label; deliberation wording: “the Gods took counsel among themselves” (Abr 4:26)",
+          "state": "qualified",
+          "locator": "Abr 3:22; D&C 121:32; Abr 4:26",
+          "source_ids": [
+            "lds-scriptures"
+          ],
+          "note": "\"Council\" does not occur in the scripture text of Moses 4 or Abraham 3; \"Council in Heaven\" appears only as a Topical Guide cross-reference in footnotes. Joseph Smith's sermons not inspected.",
+          "value_edited_for_release": false
+        },
+        "presiding_figure": {
+          "value": "God (Abr 3:23, “the Lord”, 3:27); “the Lord God”, addressed as “Father” (Moses 4:1–2)",
+          "state": "attested",
+          "locator": "Abr 3:23, 27; Moses 4:1-2",
+          "source_ids": [
+            "lds-scriptures"
+          ],
+          "note": "\"God the Father\" is a fair synthesis.",
+          "value_edited_for_release": false
+        },
+        "members": {
+          "value": "The intelligences / spirits organized before the world, among them the noble and great ones (Abr 3:22–23); one “like unto God” (3:24); the Beloved Son and Satan (Moses 4:1–2)",
+          "state": "attested",
+          "locator": "Abr 3:22-24; Moses 4:1-2",
+          "source_ids": [
+            "lds-scriptures"
+          ],
+          "note": "",
+          "value_edited_for_release": false
+        },
+        "function": {
+          "value": "The Lord asks “Whom shall I send?”; two volunteer and the first is chosen; Satan, offering to redeem all mankind for God's honor, rebels and is cast down",
+          "state": "qualified",
+          "locator": "Abr 3:27-28; Moses 4:1-4",
+          "source_ids": [
+            "lds-scriptures"
+          ],
+          "note": "Text shows offer and choice, not a debate; \"choosing of a Redeemer\" is the chapter heading's (editorial) wording. Moses 4:1 has Satan offer to \"redeem all mankind\".",
+          "value_edited_for_release": false
+        }
+      },
+      "legacy": {
+        "reference": "Moses 4:1–4; Abraham 3:22–28",
+        "council_term": "The “council in heaven”; the “noble and great ones”",
+        "presiding_figure": "God the Father",
+        "members": "The premortal spirits / the noble and great ones",
+        "function": "The premortal council debates the plan and the choice of a Redeemer"
+      }
     },
     {
       "id": "greek-olympian-agora",
       "tradition": "Greek (Olympian)",
       "source_text": "Homer, Iliad",
+      "woh_library": "",
+      "scene_type": "assembly",
+      "deliberation": "attested",
+      "deliberation_locator": "Il. 4.14–67 (Zeus proposes, Hera objects)",
       "reference": "Iliad 4.1–72; 20.4–30",
-      "council_term": "ἀγορή (agorḗ, ‘assembly of the gods’)",
+      "reference_state": "attested",
+      "reference_references": "Homeri Opera (Iliad): Il. 4.1–72; 20.4–30 (https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-grc2.xml)",
+      "reference_note": "Both scenes are divine assemblies. 4.1–72 runs from the session to Zeus's order to Athena. 20.4–30 runs from Themis's summons to Zeus's speech.",
+      "council_term": "ἀγορή (θεοὺς ἀγορὴν δὲ καλέσσαι, Il. 20.4, 20.16); in Book 4 the verb ἠγορόωντο ‘were holding assembly’ (4.1)",
+      "council_term_state": "qualified",
+      "council_term_references": "Homeri Opera (Iliad): Il. 4.1; 20.4; 20.16 (https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-grc2.xml)",
+      "council_term_note": "The noun ἀγορή occurs at 20.4 and 20.16, not in 4.1–72. Book 4 uses the verb ἠγορόωντο (Murray: 'were holding assembly'). θόωκος is not in either passage.",
       "presiding_figure": "Zeus",
-      "members": "Hera, Athena, Poseidon, Apollo, Themis, and the Olympian gods",
-      "function": "The gods sit in assembly; Zeus raises whether to end or renew the war, Hera and Athena argue, and the destruction of Troy is resolved",
-      "woh_library": ""
+      "presiding_figure_state": "attested",
+      "presiding_figure_references": "Homeri Opera (Iliad): Il. 4.1 (πὰρ Ζηνὶ καθήμενοι); 20.4, 20.15–21 (https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-grc2.xml)",
+      "presiding_figure_note": "Book 4: the gods sit beside Zeus and he opens the question. Book 20: Zeus has Themis summon the assembly and states its purpose.",
+      "members": "Book 4: Zeus, Hera, Athena (silent), Hebe pouring nectar, the gods; Book 20: Themis (summoner), Poseidon, all rivers except Oceanus, the nymphs, the gods",
+      "members_state": "qualified",
+      "members_references": "Homeri Opera (Iliad): Il. 4.1–2, 4.20–24; 20.4–15 (https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-grc2.xml)",
+      "members_note": "Apollo is not named in either cited range. Aphrodite is only mentioned by Zeus (4.10). Book 20 says no river except Oceanus and no nymph stayed away.",
+      "function": "Book 4: Zeus asks whether to renew the war or make peace (4.14–19). Hera objects while Athena stays silent (4.22–24). Zeus concedes Troy's sack to Hera (4.37). On her proposal he sends Athena to make the Trojans break the oaths (4.62–72). Book 20: Zeus releases the gods to join either side (20.22–25)",
+      "function_state": "qualified",
+      "function_references": "Homeri Opera (Iliad): Il. 4.14–72; 20.20–30 (https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-grc2.xml)",
+      "function_note": "Only Hera argues; Athena 'held her peace' (Murray). The 4.1–72 assembly ends with Athena sent to provoke the breach of the truce (the breach itself follows later in Book 4), with the sack conceded in principle. The Book 20 assembly is not covered by the old value.",
+      "observations": {
+        "reference": {
+          "value": "Iliad 4.1–72; 20.4–30",
+          "state": "attested",
+          "locator": "Il. 4.1–72; 20.4–30",
+          "source_ids": [
+            "monro-iliad"
+          ],
+          "note": "Both scenes are divine assemblies. 4.1–72 runs from the session to Zeus's order to Athena. 20.4–30 runs from Themis's summons to Zeus's speech.",
+          "value_edited_for_release": false
+        },
+        "council_term": {
+          "value": "ἀγορή (θεοὺς ἀγορὴν δὲ καλέσσαι, Il. 20.4, 20.16); in Book 4 the verb ἠγορόωντο ‘were holding assembly’ (4.1)",
+          "state": "qualified",
+          "locator": "Il. 4.1; 20.4; 20.16",
+          "source_ids": [
+            "monro-iliad"
+          ],
+          "note": "The noun ἀγορή occurs at 20.4 and 20.16, not in 4.1–72. Book 4 uses the verb ἠγορόωντο (Murray: 'were holding assembly'). θόωκος is not in either passage.",
+          "value_edited_for_release": false
+        },
+        "presiding_figure": {
+          "value": "Zeus",
+          "state": "attested",
+          "locator": "Il. 4.1 (πὰρ Ζηνὶ καθήμενοι); 20.4, 20.15–21",
+          "source_ids": [
+            "monro-iliad"
+          ],
+          "note": "Book 4: the gods sit beside Zeus and he opens the question. Book 20: Zeus has Themis summon the assembly and states its purpose.",
+          "value_edited_for_release": false
+        },
+        "members": {
+          "value": "Book 4: Zeus, Hera, Athena (silent), Hebe pouring nectar, the gods; Book 20: Themis (summoner), Poseidon, all rivers except Oceanus, the nymphs, the gods",
+          "state": "qualified",
+          "locator": "Il. 4.1–2, 4.20–24; 20.4–15",
+          "source_ids": [
+            "monro-iliad"
+          ],
+          "note": "Apollo is not named in either cited range. Aphrodite is only mentioned by Zeus (4.10). Book 20 says no river except Oceanus and no nymph stayed away.",
+          "value_edited_for_release": false
+        },
+        "function": {
+          "value": "Book 4: Zeus asks whether to renew the war or make peace (4.14–19). Hera objects while Athena stays silent (4.22–24). Zeus concedes Troy's sack to Hera (4.37). On her proposal he sends Athena to make the Trojans break the oaths (4.62–72). Book 20: Zeus releases the gods to join either side (20.22–25)",
+          "state": "qualified",
+          "locator": "Il. 4.14–72; 20.20–30",
+          "source_ids": [
+            "monro-iliad"
+          ],
+          "note": "Only Hera argues; Athena 'held her peace' (Murray). The 4.1–72 assembly ends with Athena sent to provoke the breach of the truce (the breach itself follows later in Book 4), with the sack conceded in principle. The Book 20 assembly is not covered by the old value.",
+          "value_edited_for_release": false
+        }
+      },
+      "legacy": {
+        "reference": "Iliad 4.1–72; 20.4–30",
+        "council_term": "ἀγορή (agorḗ, ‘assembly of the gods’)",
+        "presiding_figure": "Zeus",
+        "members": "Hera, Athena, Poseidon, Apollo, Themis, and the Olympian gods",
+        "function": "The gods sit in assembly; Zeus raises whether to end or renew the war, Hera and Athena argue, and the destruction of Troy is resolved"
+      }
     },
     {
       "id": "egyptian-ennead-tribunal",
       "tradition": "Egyptian",
       "source_text": "The Contendings of Horus and Seth (Papyrus Chester Beatty I)",
-      "reference": "Chester Beatty I (20th Dynasty, c. 1147 BCE)",
-      "council_term": "the Great Ennead — psḏt (‘the Nine’)",
-      "presiding_figure": "Re-Horakhty (the Lord of All)",
-      "members": "Thoth, Isis, Geb, Neith, Atum, Shu",
-      "function": "A divine tribunal adjudicates the eighty-year succession dispute over Osiris's throne between Horus and Seth",
-      "woh_library": ""
+      "woh_library": "",
+      "scene_type": "court",
+      "deliberation": "attested",
+      "deliberation_locator": "Gardiner 1931 (the tribunal hears and decides the case; before it for eighty years, 2, 13; 13, 12)",
+      "reference": "P. Chester Beatty I, recto (Gardiner 1931); papyrus dated by Gardiner to the reign of Ramesses V, roughly 1160 BC",
+      "reference_state": "qualified",
+      "reference_references": "The Library of A. Chester Beatty: Description of a Hieratic Papyrus with a Mythological Story, Love-Songs, and Other Miscellaneous Texts: Gardiner 1931, ch. I §1 (https://chesterbeatty.ie/assets/uploads/2018/11/The-Library-of-A.-Chestera-Beatty-Description-of-a-Hieratic-Papyrus-with-a-Mythological-Story-Love-Songs-and-Other-Miscellaneous-Texts.pdf) | The Contendings of Horus and Seth (Wikipedia): Gardiner 1931, ch. I §1 (https://en.wikipedia.org/wiki/The_Contendings_of_Horus_and_Seth)",
+      "reference_note": "Gardiner places the papyrus in Ramesses V's reign, 'roughly dated to 1160 B.C.' The baseline's 'c. 1147 BCE' traces to an uncited Wikipedia infobox and is not supported by the inspected edition. Absolute Egyptian dates depend on the chronology used; Gardiner's is reported as his.",
+      "council_term": "the Ennead (psḏt); a few times 'the great Ennead'",
+      "council_term_state": "qualified",
+      "council_term_references": "The Library of A. Chester Beatty: Description of a Hieratic Papyrus with a Mythological Story, Love-Songs, and Other Miscellaneous Texts: Gardiner 1931 p. 14 n. 3 (https://chesterbeatty.ie/assets/uploads/2018/11/The-Library-of-A.-Chestera-Beatty-Description-of-a-Hieratic-Papyrus-with-a-Mythological-Story-Love-Songs-and-Other-Miscellaneous-Texts.pdf) | The Contendings of Horus and Seth (English translation, web page): Gardiner 1931 p. 14 n. 3 (http://web.archive.org/web/20190331002503/http://reshafim.org.il:80/ad/egypt/texts/horus_and_seth.htm)",
+      "council_term_note": "Gardiner: \"'Ennead' is the accepted English equivalent of the Egyptian psḏt\" and \"in our tale the Ennead is a few times named 'the great Ennead'\". The term is confirmed through Gardiner's note, not through a hieroglyphic transcription inspected here.",
+      "presiding_figure": "The sun-god, rendered 'the Master of the Universe' by Gardiner ('Universal Lord' in the web translation), also named Pre-Harakhti and Atum; he stands outside the Ennead",
+      "presiding_figure_state": "qualified",
+      "presiding_figure_references": "The Library of A. Chester Beatty: Description of a Hieratic Papyrus with a Mythological Story, Love-Songs, and Other Miscellaneous Texts: Gardiner 1931 p. 14 n. 3 (https://chesterbeatty.ie/assets/uploads/2018/11/The-Library-of-A.-Chestera-Beatty-Description-of-a-Hieratic-Papyrus-with-a-Mythological-Story-Love-Songs-and-Other-Miscellaneous-Texts.pdf) | The Contendings of Horus and Seth (English translation, web page): Gardiner 1931 p. 14 n. 3 (http://web.archive.org/web/20190331002503/http://reshafim.org.il:80/ad/egypt/texts/horus_and_seth.htm)",
+      "presiding_figure_note": "Gardiner: 'The sun-god is conceived of as standing outside [the Ennead]'. 'Lord of All' (baseline) matches neither inspected rendering.",
+      "members": "Shu, Thoth, Onuris, Banebdjedet, Isis (litigant's mother) and the Ennead; Neith and Osiris are consulted by letter",
+      "members_state": "qualified",
+      "members_references": "The Contendings of Horus and Seth (English translation, web page) (http://web.archive.org/web/20190331002503/http://reshafim.org.il:80/ad/egypt/texts/horus_and_seth.htm) | The Library of A. Chester Beatty: Description of a Hieratic Papyrus with a Mythological Story, Love-Songs, and Other Miscellaneous Texts (https://chesterbeatty.ie/assets/uploads/2018/11/The-Library-of-A.-Chestera-Beatty-Description-of-a-Hieratic-Papyrus-with-a-Mythological-Story-Love-Songs-and-Other-Miscellaneous-Texts.pdf)",
+      "members_note": "Geb is not named in the story; he appears only in Gardiner's list of the Heliopolitan Ennead (p. 14 n. 3) and in the web page's glossary. Neith takes part only by letter, from Sais. Atum is a name of the presiding god, not a separate member.",
+      "function": "A divine tribunal adjudicates the dispute between Horus and Seth over Osiris's office. The text says the case had been before the tribunal for eighty years",
+      "function_state": "attested",
+      "function_references": "The Library of A. Chester Beatty: Description of a Hieratic Papyrus with a Mythological Story, Love-Songs, and Other Miscellaneous Texts: Gardiner 1931: papyrus 2, 13 and 13, 12 (p. 12 n. 1) (https://chesterbeatty.ie/assets/uploads/2018/11/The-Library-of-A.-Chestera-Beatty-Description-of-a-Hieratic-Papyrus-with-a-Mythological-Story-Love-Songs-and-Other-Miscellaneous-Texts.pdf) | The Contendings of Horus and Seth (English translation, web page): Gardiner 1931: papyrus 2, 13 and 13, 12 (p. 12 n. 1) (http://web.archive.org/web/20190331002503/http://reshafim.org.il:80/ad/egypt/texts/horus_and_seth.htm)",
+      "function_note": "'eighty years … in the tribunal' occurs twice: in the letter to Neith and in Horus's complaint. This makes it the length of the case, not of the dispute generally. Gardiner gives both locators: 'before the tribunal (2, 13; 13, 12)'.",
+      "observations": {
+        "reference": {
+          "value": "P. Chester Beatty I, recto (Gardiner 1931); papyrus dated by Gardiner to the reign of Ramesses V, roughly 1160 BC",
+          "state": "qualified",
+          "locator": "Gardiner 1931, ch. I §1",
+          "source_ids": [
+            "gardiner1931",
+            "wikipedia-contendings"
+          ],
+          "note": "Gardiner places the papyrus in Ramesses V's reign, 'roughly dated to 1160 B.C.' The baseline's 'c. 1147 BCE' traces to an uncited Wikipedia infobox and is not supported by the inspected edition. Absolute Egyptian dates depend on the chronology used; Gardiner's is reported as his.",
+          "value_edited_for_release": true
+        },
+        "council_term": {
+          "value": "the Ennead (psḏt); a few times 'the great Ennead'",
+          "state": "qualified",
+          "locator": "Gardiner 1931 p. 14 n. 3",
+          "source_ids": [
+            "gardiner1931",
+            "reshafim-contendings"
+          ],
+          "note": "Gardiner: \"'Ennead' is the accepted English equivalent of the Egyptian psḏt\" and \"in our tale the Ennead is a few times named 'the great Ennead'\". The term is confirmed through Gardiner's note, not through a hieroglyphic transcription inspected here.",
+          "value_edited_for_release": false
+        },
+        "presiding_figure": {
+          "value": "The sun-god, rendered 'the Master of the Universe' by Gardiner ('Universal Lord' in the web translation), also named Pre-Harakhti and Atum; he stands outside the Ennead",
+          "state": "qualified",
+          "locator": "Gardiner 1931 p. 14 n. 3",
+          "source_ids": [
+            "gardiner1931",
+            "reshafim-contendings"
+          ],
+          "note": "Gardiner: 'The sun-god is conceived of as standing outside [the Ennead]'. 'Lord of All' (baseline) matches neither inspected rendering.",
+          "value_edited_for_release": false
+        },
+        "members": {
+          "value": "Shu, Thoth, Onuris, Banebdjedet, Isis (litigant's mother) and the Ennead; Neith and Osiris are consulted by letter",
+          "state": "qualified",
+          "locator": "",
+          "source_ids": [
+            "reshafim-contendings",
+            "gardiner1931"
+          ],
+          "note": "Geb is not named in the story; he appears only in Gardiner's list of the Heliopolitan Ennead (p. 14 n. 3) and in the web page's glossary. Neith takes part only by letter, from Sais. Atum is a name of the presiding god, not a separate member.",
+          "value_edited_for_release": false
+        },
+        "function": {
+          "value": "A divine tribunal adjudicates the dispute between Horus and Seth over Osiris's office. The text says the case had been before the tribunal for eighty years",
+          "state": "attested",
+          "locator": "Gardiner 1931: papyrus 2, 13 and 13, 12 (p. 12 n. 1)",
+          "source_ids": [
+            "gardiner1931",
+            "reshafim-contendings"
+          ],
+          "note": "'eighty years … in the tribunal' occurs twice: in the letter to Neith and in Horus's complaint. This makes it the length of the case, not of the dispute generally. Gardiner gives both locators: 'before the tribunal (2, 13; 13, 12)'.",
+          "value_edited_for_release": false
+        }
+      },
+      "legacy": {
+        "reference": "Chester Beatty I (20th Dynasty, c. 1147 BCE)",
+        "council_term": "the Great Ennead — psḏt (‘the Nine’)",
+        "presiding_figure": "Re-Horakhty (the Lord of All)",
+        "members": "Thoth, Isis, Geb, Neith, Atum, Shu",
+        "function": "A divine tribunal adjudicates the eighty-year succession dispute over Osiris's throne between Horus and Seth"
+      }
     },
     {
       "id": "roman-concilium-deorum",
       "tradition": "Roman",
       "source_text": "Ovid, Metamorphoses",
-      "reference": "Metamorphoses 1.163–252",
-      "council_term": "concilium (deorum)",
+      "woh_library": "",
+      "scene_type": "assembly",
+      "deliberation": "qualified",
+      "deliberation_locator": "Met. 1.244–249 (assent and questions; Jupiter's sentence already sworn)",
+      "reference": "Metamorphoses 1.163–252 (flood choice 1.253–261)",
+      "reference_state": "attested",
+      "reference_references": "P. Ovidius Naso, Metamorphoses: Met. 1.163–252 (https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi0959/phi006/phi0959.phi006.perseus-lat2.xml)",
+      "reference_note": "The council runs from its summons (1.167) to Jupiter's promise of a new race (1.250–252). The flood itself is chosen just after, at 1.253–261.",
+      "council_term": "concilium (conciliumque vocat, 1.167); the members are called superi (1.177, 1.196)",
+      "council_term_state": "attested",
+      "council_term_references": "P. Ovidius Naso, Metamorphoses: Met. 1.167 (https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi0959/phi006/phi0959.phi006.perseus-lat2.xml)",
+      "council_term_note": "Ovid writes concilium alone; 'deorum' does not qualify concilium; the word occurs at 1.171 in another construction. More: 'he convened a council'.",
       "presiding_figure": "Jupiter",
-      "members": "The assembled gods — the great gods and the commoner deities",
-      "function": "Jupiter convenes the gods, denounces Lycaon and humankind, and the assembly assents to his resolve to destroy the human race by flood",
-      "woh_library": ""
+      "presiding_figure_state": "attested",
+      "presiding_figure_references": "P. Ovidius Naso, Metamorphoses: Met. 1.163–181, 1.205–208 (https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi0959/phi006/phi0959.phi006.perseus-lat2.xml)",
+      "presiding_figure_note": "He sits higher than the rest, leaning on an ivory sceptre (1.178), and silences the assembly (1.205–208).",
+      "members": "The superi from the noble halls of the potentes caelicolae (1.171–177). The plebs lives elsewhere (1.173), and demigods, nymphs, fauns and satyrs are spoken of as outside heaven (1.192–195)",
+      "members_state": "qualified",
+      "members_references": "P. Ovidius Naso, Metamorphoses: Met. 1.171–177; 1.192–195 (https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi0959/phi006/phi0959.phi006.perseus-lat2.xml)",
+      "members_note": "The passage sets the commoner deities ('plebs habitat diversa locis') apart from the noble gods' quarter. It does not seat them in the council, so 'commoner deities' as members is not supported.",
+      "function": "Jupiter convenes the gods, tells the Lycaon story and announces a sentence already sworn: the human race must perish (1.188–191, 1.240–243 'sic stat sententia'). Some gods approve aloud and others assent (1.244–245), but all grieve and ask about the future (1.246–249), and he promises a new race (1.250–252). He chooses the flood afterwards, alone (1.253–261)",
+      "function_state": "qualified",
+      "function_references": "P. Ovidius Naso, Metamorphoses: Met. 1.188–191; 1.240–261 (https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi0959/phi006/phi0959.phi006.perseus-lat2.xml)",
+      "function_note": "The gods assent to destroying humankind, not to a flood. The flood is chosen after the council, in place of thunderbolts. More: 'some approved the words … others gave assent'.",
+      "observations": {
+        "reference": {
+          "value": "Metamorphoses 1.163–252 (flood choice 1.253–261)",
+          "state": "attested",
+          "locator": "Met. 1.163–252",
+          "source_ids": [
+            "magnus-met"
+          ],
+          "note": "The council runs from its summons (1.167) to Jupiter's promise of a new race (1.250–252). The flood itself is chosen just after, at 1.253–261.",
+          "value_edited_for_release": false
+        },
+        "council_term": {
+          "value": "concilium (conciliumque vocat, 1.167); the members are called superi (1.177, 1.196)",
+          "state": "attested",
+          "locator": "Met. 1.167",
+          "source_ids": [
+            "magnus-met"
+          ],
+          "note": "Ovid writes concilium alone; 'deorum' does not qualify concilium; the word occurs at 1.171 in another construction. More: 'he convened a council'.",
+          "value_edited_for_release": false
+        },
+        "presiding_figure": {
+          "value": "Jupiter",
+          "state": "attested",
+          "locator": "Met. 1.163–181, 1.205–208",
+          "source_ids": [
+            "magnus-met"
+          ],
+          "note": "He sits higher than the rest, leaning on an ivory sceptre (1.178), and silences the assembly (1.205–208).",
+          "value_edited_for_release": false
+        },
+        "members": {
+          "value": "The superi from the noble halls of the potentes caelicolae (1.171–177). The plebs lives elsewhere (1.173), and demigods, nymphs, fauns and satyrs are spoken of as outside heaven (1.192–195)",
+          "state": "qualified",
+          "locator": "Met. 1.171–177; 1.192–195",
+          "source_ids": [
+            "magnus-met"
+          ],
+          "note": "The passage sets the commoner deities ('plebs habitat diversa locis') apart from the noble gods' quarter. It does not seat them in the council, so 'commoner deities' as members is not supported.",
+          "value_edited_for_release": false
+        },
+        "function": {
+          "value": "Jupiter convenes the gods, tells the Lycaon story and announces a sentence already sworn: the human race must perish (1.188–191, 1.240–243 'sic stat sententia'). Some gods approve aloud and others assent (1.244–245), but all grieve and ask about the future (1.246–249), and he promises a new race (1.250–252). He chooses the flood afterwards, alone (1.253–261)",
+          "state": "qualified",
+          "locator": "Met. 1.188–191; 1.240–261",
+          "source_ids": [
+            "magnus-met"
+          ],
+          "note": "The gods assent to destroying humankind, not to a flood. The flood is chosen after the council, in place of thunderbolts. More: 'some approved the words … others gave assent'.",
+          "value_edited_for_release": false
+        }
+      },
+      "legacy": {
+        "reference": "Metamorphoses 1.163–252",
+        "council_term": "concilium (deorum)",
+        "presiding_figure": "Jupiter",
+        "members": "The assembled gods — the great gods and the commoner deities",
+        "function": "Jupiter convenes the gods, denounces Lycaon and humankind, and the assembly assents to his resolve to destroy the human race by flood"
+      }
     },
     {
       "id": "norse-rokstolar",
       "tradition": "Norse",
       "source_text": "Völuspá (Poetic Edda); Prose Edda (Gylfaginning)",
-      "reference": "Völuspá st. 6, 9, 23–25; Gylfaginning ch. 14",
-      "council_term": "rökstólar (‘seats of counsel’); the regin / ginnheilög goð",
-      "presiding_figure": "The regin collectively; Odin in the Prose Edda",
-      "members": "The Æsir (the ruling powers)",
-      "function": "The gods take their seats of counsel — ordering time, resolving to fashion the dwarves, and deliberating the Æsir–Vanir war",
-      "woh_library": ""
+      "woh_library": "",
+      "scene_type": "assembly",
+      "deliberation": "attested",
+      "deliberation_locator": "Vsp 6, 9, 23, 25 (the gods take their seats of counsel and decide; st. 23 a debate over tribute)",
+      "reference": "Völuspá st. 6, 9, 23, 25 (Codex Regius order; Bellows 6, 9, 24, 25); Gylfaginning ch. 14",
+      "reference_state": "qualified",
+      "reference_references": "Völuspá (Eddukvæði / Sæmundar-Edda): Vsp 6, 9, 23, 25 (GJ); Bellows pp. 4–10 (https://heimskringla.no/wiki/V%C3%B6lusp%C3%A1)",
+      "reference_note": "The rökstóla refrain occurs in four stanzas: 6, 9, 23 and 25. Stanza 24 is the war itself. Bellows transposes MS 23/24, so his numbers are 6, 9, 24 and 25.",
+      "council_term": "rökstólar (acc. pl. rökstóla); regin öll; ginnheilög goð. Translations: 'assembly-seats' (Bellows), 'seats of judgment' (Brodeur)",
+      "council_term_state": "attested",
+      "council_term_references": "Völuspá (Eddukvæði / Sæmundar-Edda): Vsp 6, 9, 23, 25 ('Þá gengu regin öll á rökstóla, ginnheilög goð, ok um þat gættusk') (https://heimskringla.no/wiki/V%C3%B6lusp%C3%A1)",
+      "council_term_note": "All three terms are printed at each refrain. The gloss 'seats of counsel' is the project's own; neither inspected translator uses it.",
+      "presiding_figure": "Völuspá: the regin collectively (no presider). Gylfaginning 14: Allfather (Odin), who set up the rulers and has the high-seat beside their twelve seats",
+      "presiding_figure_state": "attested",
+      "presiding_figure_references": "The Prose Edda: Vsp 6, 9, 23, 25; Gylf. XIV, Brodeur p. 25 (https://archive.org/details/proseedda00snor)",
+      "presiding_figure_note": "Brodeur: Allfather 'established rulers, and bade them ordain fates with him … the high-seat which Allfather himself has'.",
+      "members": "Völuspá: regin öll / ginnheilög goð. Gylfaginning 14: the rulers Allfather established (twelve seats)",
+      "members_state": "qualified",
+      "members_references": "Völuspá (Eddukvæði / Sæmundar-Edda): Vsp 6, 9, 23, 25; Gylf. XIV (https://heimskringla.no/wiki/V%C3%B6lusp%C3%A1)",
+      "members_note": "The council stanzas say regin/goð, not æsir. St. 23 has the council debate whether the æsir should pay tribute, which implies the Vanir also have a claim to it. 'Æsir' as the members is an inference.",
+      "function": "The gods take the rökstólar to name night, day and the times for counting years (st. 6), to decide who should shape the dwarves (st. 9), to debate whether the æsir pay tribute or all gods share worship (st. 23), and to find who mixed the air with poison and gave Óðr's maid to the giants (st. 25). Gylf. 14: rulers ordain fates and plan the town",
+      "function_state": "qualified",
+      "function_references": "Völuspá (Eddukvæði / Sæmundar-Edda): Vsp 6, 9, 23, 25; Gylf. XIV pp. 25–26 (https://heimskringla.no/wiki/V%C3%B6lusp%C3%A1)",
+      "function_note": "The old value leaves out st. 25 (the wall-builder / Freyja episode). St. 23 is about tribute or shared worship after the war, not the war itself.",
+      "observations": {
+        "reference": {
+          "value": "Völuspá st. 6, 9, 23, 25 (Codex Regius order; Bellows 6, 9, 24, 25); Gylfaginning ch. 14",
+          "state": "qualified",
+          "locator": "Vsp 6, 9, 23, 25 (GJ); Bellows pp. 4–10",
+          "source_ids": [
+            "gj-voluspa"
+          ],
+          "note": "The rökstóla refrain occurs in four stanzas: 6, 9, 23 and 25. Stanza 24 is the war itself. Bellows transposes MS 23/24, so his numbers are 6, 9, 24 and 25.",
+          "value_edited_for_release": false
+        },
+        "council_term": {
+          "value": "rökstólar (acc. pl. rökstóla); regin öll; ginnheilög goð. Translations: 'assembly-seats' (Bellows), 'seats of judgment' (Brodeur)",
+          "state": "attested",
+          "locator": "Vsp 6, 9, 23, 25 ('Þá gengu regin öll á rökstóla, ginnheilög goð, ok um þat gættusk')",
+          "source_ids": [
+            "gj-voluspa"
+          ],
+          "note": "All three terms are printed at each refrain. The gloss 'seats of counsel' is the project's own; neither inspected translator uses it.",
+          "value_edited_for_release": false
+        },
+        "presiding_figure": {
+          "value": "Völuspá: the regin collectively (no presider). Gylfaginning 14: Allfather (Odin), who set up the rulers and has the high-seat beside their twelve seats",
+          "state": "attested",
+          "locator": "Vsp 6, 9, 23, 25; Gylf. XIV, Brodeur p. 25",
+          "source_ids": [
+            "brodeur-gylf"
+          ],
+          "note": "Brodeur: Allfather 'established rulers, and bade them ordain fates with him … the high-seat which Allfather himself has'.",
+          "value_edited_for_release": false
+        },
+        "members": {
+          "value": "Völuspá: regin öll / ginnheilög goð. Gylfaginning 14: the rulers Allfather established (twelve seats)",
+          "state": "qualified",
+          "locator": "Vsp 6, 9, 23, 25; Gylf. XIV",
+          "source_ids": [
+            "gj-voluspa"
+          ],
+          "note": "The council stanzas say regin/goð, not æsir. St. 23 has the council debate whether the æsir should pay tribute, which implies the Vanir also have a claim to it. 'Æsir' as the members is an inference.",
+          "value_edited_for_release": false
+        },
+        "function": {
+          "value": "The gods take the rökstólar to name night, day and the times for counting years (st. 6), to decide who should shape the dwarves (st. 9), to debate whether the æsir pay tribute or all gods share worship (st. 23), and to find who mixed the air with poison and gave Óðr's maid to the giants (st. 25). Gylf. 14: rulers ordain fates and plan the town",
+          "state": "qualified",
+          "locator": "Vsp 6, 9, 23, 25; Gylf. XIV pp. 25–26",
+          "source_ids": [
+            "gj-voluspa"
+          ],
+          "note": "The old value leaves out st. 25 (the wall-builder / Freyja episode). St. 23 is about tribute or shared worship after the war, not the war itself.",
+          "value_edited_for_release": false
+        }
+      },
+      "legacy": {
+        "reference": "Völuspá st. 6, 9, 23–25; Gylfaginning ch. 14",
+        "council_term": "rökstólar (‘seats of counsel’); the regin / ginnheilög goð",
+        "presiding_figure": "The regin collectively; Odin in the Prose Edda",
+        "members": "The Æsir (the ruling powers)",
+        "function": "The gods take their seats of counsel — ordering time, resolving to fashion the dwarves, and deliberating the Æsir–Vanir war"
+      }
     },
     {
       "id": "sumerian-enlil-ninlil-assembly",
       "tradition": "Sumerian",
       "source_text": "Enlil and Ninlil (ETCSL 1.2.1)",
-      "reference": "ETCSL 1.2.1 (the Ki-ur / Ekur judgment scene)",
-      "council_term": "ukkin (the assembly) — ‘the fifty great gods’ and ‘the seven who decree the fates’ (the Anunna)",
-      "presiding_figure": "The assembly collectively (Enlil is the defendant, not the presider)",
-      "members": "The fifty great gods; the seven Anunna who decree the fates",
-      "function": "The divine assembly at Nippur seizes, judges, and banishes Enlil as ritually impure for defiling Ninlil",
-      "woh_library": ""
+      "woh_library": "",
+      "scene_type": "court",
+      "deliberation": "not_stated",
+      "deliberation_locator": "ETCSL 1.2.1 59–62 (decision reported impersonally)",
+      "reference": "ETCSL 1.2.1, lines 54–64 (Enlil seized in the Ki-ur)",
+      "reference_state": "attested",
+      "reference_references": "Enlil and Ninlil (ETCSL 1.2.1): translation and composite text: ETCSL 1.2.1 54–64 (https://etcsl.orinst.ox.ac.uk/section1/tr121.htm ; https://etcsl.orinst.ox.ac.uk/section1/c121.htm)",
+      "reference_note": "Reference narrowed to the located passage. The scene is set in the Ki-ur (ki-ur3-ra, 54–55, 58), not 'the Ekur'. E-kur occurs only in Nuska's title, 'master builder of the E-kur' (35–53).",
+      "council_term": "No assembly term in the passage. The groups are named dijir gal-gal 50-ne-ne 'the fifty great gods' and dijir nam-tar-ra 7-na-ne-ne 'the seven gods who decide destinies'",
+      "council_term_state": "not_stated",
+      "council_term_references": "Enlil and Ninlil (ETCSL 1.2.1): translation and composite text: ETCSL c121 56–57; whole composite searched (https://etcsl.orinst.ox.ac.uk/section1/tr121.htm ; https://etcsl.orinst.ox.ac.uk/section1/c121.htm)",
+      "council_term_note": "'ukkin' does not occur anywhere in the ETCSL 1.2.1 composite, and neither does 'Anuna' (a-nun). Both are supplied in the baseline. The passage names the two groups but uses no assembly term.",
+      "presiding_figure": "None named: 'the fifty great gods and the seven gods who decide destinies' are the subjects who have Enlil arrested; Enlil is the one seized",
+      "presiding_figure_state": "attested",
+      "presiding_figure_references": "Enlil and Ninlil (ETCSL 1.2.1): translation and composite text: ETCSL 1.2.1 54–58 (https://etcsl.orinst.ox.ac.uk/section1/tr121.htm ; https://etcsl.orinst.ox.ac.uk/section1/c121.htm)",
+      "presiding_figure_note": "The baseline's point that Enlil is not the presider holds. 'The assembly collectively' adds an institution the text does not name.",
+      "members": "The fifty great gods; the seven gods who decide destinies",
+      "members_state": "qualified",
+      "members_references": "Enlil and Ninlil (ETCSL 1.2.1): translation and composite text: ETCSL c121 56–57 (https://etcsl.orinst.ox.ac.uk/section1/tr121.htm ; https://etcsl.orinst.ox.ac.uk/section1/c121.htm)",
+      "members_note": "'The seven Anunna' is not in the text: 7-na is the numeral seven with a suffix. Do not gloss 'the seven who decree the fates' as 'Anunna'.",
+      "function": "In the Ki-ur, the fifty great gods and the seven who decide destinies have Enlil arrested. Enlil, 'the ritually impure' (u2-zug4), leaves the city 'in accordance with what had been decided' (2 mss.: 'Enlil, ritually impure, leave the city!')",
+      "function_state": "qualified",
+      "function_references": "Enlil and Ninlil (ETCSL 1.2.1): translation and composite text: ETCSL 1.2.1 54–64 (c121 58–62) (https://etcsl.orinst.ox.ac.uk/section1/tr121.htm ; https://etcsl.orinst.ox.ac.uk/section1/c121.htm)",
+      "function_note": "'At Nippur' is supported (lines 1–12, 59–60); 'judges' and 'for defiling Ninlil' go beyond the text. No trial or verdict speech is narrated. The decision is reported impersonally (nij2-nam-ce3 nam mu-un-tar-ra, 61–62), and the link to the act with Ninlil is implicit from the sequence.",
+      "observations": {
+        "reference": {
+          "value": "ETCSL 1.2.1, lines 54–64 (Enlil seized in the Ki-ur)",
+          "state": "attested",
+          "locator": "ETCSL 1.2.1 54–64",
+          "source_ids": [
+            "etcsl-121"
+          ],
+          "note": "Reference narrowed to the located passage. The scene is set in the Ki-ur (ki-ur3-ra, 54–55, 58), not 'the Ekur'. E-kur occurs only in Nuska's title, 'master builder of the E-kur' (35–53).",
+          "value_edited_for_release": false
+        },
+        "council_term": {
+          "value": "No assembly term in the passage. The groups are named dijir gal-gal 50-ne-ne 'the fifty great gods' and dijir nam-tar-ra 7-na-ne-ne 'the seven gods who decide destinies'",
+          "state": "not_stated",
+          "locator": "ETCSL c121 56–57; whole composite searched",
+          "source_ids": [
+            "etcsl-121"
+          ],
+          "note": "'ukkin' does not occur anywhere in the ETCSL 1.2.1 composite, and neither does 'Anuna' (a-nun). Both are supplied in the baseline. The passage names the two groups but uses no assembly term.",
+          "value_edited_for_release": false
+        },
+        "presiding_figure": {
+          "value": "None named: 'the fifty great gods and the seven gods who decide destinies' are the subjects who have Enlil arrested; Enlil is the one seized",
+          "state": "attested",
+          "locator": "ETCSL 1.2.1 54–58",
+          "source_ids": [
+            "etcsl-121"
+          ],
+          "note": "The baseline's point that Enlil is not the presider holds. 'The assembly collectively' adds an institution the text does not name.",
+          "value_edited_for_release": false
+        },
+        "members": {
+          "value": "The fifty great gods; the seven gods who decide destinies",
+          "state": "qualified",
+          "locator": "ETCSL c121 56–57",
+          "source_ids": [
+            "etcsl-121"
+          ],
+          "note": "'The seven Anunna' is not in the text: 7-na is the numeral seven with a suffix. Do not gloss 'the seven who decree the fates' as 'Anunna'.",
+          "value_edited_for_release": false
+        },
+        "function": {
+          "value": "In the Ki-ur, the fifty great gods and the seven who decide destinies have Enlil arrested. Enlil, 'the ritually impure' (u2-zug4), leaves the city 'in accordance with what had been decided' (2 mss.: 'Enlil, ritually impure, leave the city!')",
+          "state": "qualified",
+          "locator": "ETCSL 1.2.1 54–64 (c121 58–62)",
+          "source_ids": [
+            "etcsl-121"
+          ],
+          "note": "'At Nippur' is supported (lines 1–12, 59–60); 'judges' and 'for defiling Ninlil' go beyond the text. No trial or verdict speech is narrated. The decision is reported impersonally (nij2-nam-ce3 nam mu-un-tar-ra, 61–62), and the link to the act with Ninlil is implicit from the sequence.",
+          "value_edited_for_release": false
+        }
+      },
+      "legacy": {
+        "reference": "ETCSL 1.2.1 (the Ki-ur / Ekur judgment scene)",
+        "council_term": "ukkin (the assembly) — ‘the fifty great gods’ and ‘the seven who decree the fates’ (the Anunna)",
+        "presiding_figure": "The assembly collectively (Enlil is the defendant, not the presider)",
+        "members": "The fifty great gods; the seven Anunna who decree the fates",
+        "function": "The divine assembly at Nippur seizes, judges, and banishes Enlil as ritually impure for defiling Ninlil"
+      }
     },
     {
       "id": "hindu-devasabha",
       "tradition": "Hindu",
       "source_text": "Mahābhārata, Adi Parva (Āstīka Parva)",
-      "reference": "Adi Parva, Sections XVII–XVIII (the churning of the ocean of milk)",
-      "council_term": "devasabhā / sabhā (the conclave of the celestials)",
-      "presiding_figure": "Brahmā, with Nārāyaṇa (Vishnu) as counselor",
-      "members": "The devas, assembled on Mount Meru",
-      "function": "The celestials sit in conclave on Meru; Nārāyaṇa counsels Brahmā and they resolve to churn the ocean of milk for the amrita (the nectar of immortality)",
-      "woh_library": ""
+      "woh_library": "",
+      "scene_type": "assembly",
+      "deliberation": "attested",
+      "deliberation_locator": "CE 1.15.10 (mantrayitum ārabdhāḥ, \"began to deliberate\")",
+      "reference": "Ganguli Adi Parva Section XVII (council); XVIII (churning). Critical edition 1.15.5–13 (council), 1.16 (churning)",
+      "reference_state": "qualified",
+      "reference_references": "The Mahabharata, Book 1: Adi Parva: Ganguli pp. 78–81; CE 1.15.5–13 (https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_17)",
+      "reference_note": "The conclave on Meru is in Section XVII alone (CE 1.15.5–13). Section XVIII is the churning, with later consultations of Vishnu and Brahmā at Mandara and mid-churning.",
+      "council_term": "Sanskrit: mantrayitum ārabdhās tatrāsīnā … samāgamya ('seated there, having assembled, they began to deliberate', CE 1.15.10). Ganguli: 'held a conclave', 'the celestial assembly'",
+      "council_term_state": "qualified",
+      "council_term_references": "Mahābhārata, Ādiparvan (critical edition text): CE 1.15.9–11; Ganguli Sec. XVII p. 78 (https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/mbh_01_u.htm)",
+      "council_term_note": "Neither devasabhā nor sabhā occurs in CE 1.15.5–13. The text uses mantr- (deliberate) and samāgam- (assemble). The vulgate text behind Ganguli was not inspected. 'conclave' is Ganguli's English.",
+      "presiding_figure": "Not stated. Nārāyaṇa speaks to Brahmā (nārāyaṇo devo brahmāṇam idam abravīt); Brahmā is the one addressed",
+      "presiding_figure_state": "not_stated",
+      "presiding_figure_references": "Mahābhārata, Ādiparvan (critical edition text): CE 1.15.11; Ganguli Sec. XVII (https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/mbh_01_u.htm)",
+      "presiding_figure_note": "No presider is named. In the rejected starred line CE *262 the gods and daityas approach Brahmā; it does not make him presider. Later, in Sec. XVIII, the gods come to Vishnu and Brahmā 'who were sitting'.",
+      "members": "All the gods (surāḥ sarve, divaukasaḥ) on the summit of Meru",
+      "members_state": "attested",
+      "members_references": "Mahābhārata, Ādiparvan (critical edition text): CE 1.15.5, 1.15.9–10 (https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/mbh_01_u.htm)",
+      "members_note": "Ganguli: 'all the mighty celestials sat them down and held a conclave'. Brahmā and Nārāyaṇa are present.",
+      "function": "The gods, having come for amṛta, deliberate on Meru. Nārāyaṇa tells Brahmā that gods and asuras should churn the ocean (kalaśodadhi), which will yield amṛta with all herbs and gems",
+      "function_state": "qualified",
+      "function_references": "Mahābhārata, Ādiparvan (critical edition text): CE 1.15.10–13; Ganguli Sec. XVII (https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/mbh_01_u.htm)",
+      "function_note": "The text has Nārāyaṇa's advice but no explicit resolution by the gods. The churning starts in the next section. The asuras' part in the churning, given in the advice, is left out of the old value.",
+      "observations": {
+        "reference": {
+          "value": "Ganguli Adi Parva Section XVII (council); XVIII (churning). Critical edition 1.15.5–13 (council), 1.16 (churning)",
+          "state": "qualified",
+          "locator": "Ganguli pp. 78–81; CE 1.15.5–13",
+          "source_ids": [
+            "ganguli-adi"
+          ],
+          "note": "The conclave on Meru is in Section XVII alone (CE 1.15.5–13). Section XVIII is the churning, with later consultations of Vishnu and Brahmā at Mandara and mid-churning.",
+          "value_edited_for_release": false
+        },
+        "council_term": {
+          "value": "Sanskrit: mantrayitum ārabdhās tatrāsīnā … samāgamya ('seated there, having assembled, they began to deliberate', CE 1.15.10). Ganguli: 'held a conclave', 'the celestial assembly'",
+          "state": "qualified",
+          "locator": "CE 1.15.9–11; Ganguli Sec. XVII p. 78",
+          "source_ids": [
+            "bori-gretil-adi"
+          ],
+          "note": "Neither devasabhā nor sabhā occurs in CE 1.15.5–13. The text uses mantr- (deliberate) and samāgam- (assemble). The vulgate text behind Ganguli was not inspected. 'conclave' is Ganguli's English.",
+          "value_edited_for_release": false
+        },
+        "presiding_figure": {
+          "value": "Not stated. Nārāyaṇa speaks to Brahmā (nārāyaṇo devo brahmāṇam idam abravīt); Brahmā is the one addressed",
+          "state": "not_stated",
+          "locator": "CE 1.15.11; Ganguli Sec. XVII",
+          "source_ids": [
+            "bori-gretil-adi"
+          ],
+          "note": "No presider is named. In the rejected starred line CE *262 the gods and daityas approach Brahmā; it does not make him presider. Later, in Sec. XVIII, the gods come to Vishnu and Brahmā 'who were sitting'.",
+          "value_edited_for_release": false
+        },
+        "members": {
+          "value": "All the gods (surāḥ sarve, divaukasaḥ) on the summit of Meru",
+          "state": "attested",
+          "locator": "CE 1.15.5, 1.15.9–10",
+          "source_ids": [
+            "bori-gretil-adi"
+          ],
+          "note": "Ganguli: 'all the mighty celestials sat them down and held a conclave'. Brahmā and Nārāyaṇa are present.",
+          "value_edited_for_release": false
+        },
+        "function": {
+          "value": "The gods, having come for amṛta, deliberate on Meru. Nārāyaṇa tells Brahmā that gods and asuras should churn the ocean (kalaśodadhi), which will yield amṛta with all herbs and gems",
+          "state": "qualified",
+          "locator": "CE 1.15.10–13; Ganguli Sec. XVII",
+          "source_ids": [
+            "bori-gretil-adi"
+          ],
+          "note": "The text has Nārāyaṇa's advice but no explicit resolution by the gods. The churning starts in the next section. The asuras' part in the churning, given in the advice, is left out of the old value.",
+          "value_edited_for_release": false
+        }
+      },
+      "legacy": {
+        "reference": "Adi Parva, Sections XVII–XVIII (the churning of the ocean of milk)",
+        "council_term": "devasabhā / sabhā (the conclave of the celestials)",
+        "presiding_figure": "Brahmā, with Nārāyaṇa (Vishnu) as counselor",
+        "members": "The devas, assembled on Mount Meru",
+        "function": "The celestials sit in conclave on Meru; Nārāyaṇa counsels Brahmā and they resolve to churn the ocean of milk for the amrita (the nectar of immortality)"
+      }
     }
   ]
 }
