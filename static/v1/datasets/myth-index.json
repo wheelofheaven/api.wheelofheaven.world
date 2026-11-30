@@ -112,7 +112,7 @@
    "atu_type": "",
    "aarne_1910_type": "",
    "woh_wiki": "https://www.wheelofheaven.world/wiki/great-flood/",
-   "woh_library": "https://www.wheelofheaven.world/library/quran-woh/",
+   "woh_library": "https://www.wheelofheaven.world/library/quran/",
    "see_dataset": "flood-myths",
    "woh_reading": ""
   },
@@ -518,7 +518,7 @@
    "atu_type": "",
    "aarne_1910_type": "",
    "woh_wiki": "https://www.wheelofheaven.world/wiki/theomachy/",
-   "woh_library": "",
+   "woh_library": "https://www.wheelofheaven.world/library/enuma-elish/",
    "see_dataset": "theomachy-crossrefs",
    "woh_reading": ""
   },
@@ -570,7 +570,7 @@
    "atu_type": "",
    "aarne_1910_type": "",
    "woh_wiki": "https://www.wheelofheaven.world/wiki/theomachy/",
-   "woh_library": "",
+   "woh_library": "https://www.wheelofheaven.world/library/theogony-woh/",
    "see_dataset": "theomachy-crossrefs",
    "woh_reading": ""
   },
@@ -621,7 +621,7 @@
    "atu_type": "",
    "aarne_1910_type": "",
    "woh_wiki": "https://www.wheelofheaven.world/wiki/theomachy/",
-   "woh_library": "",
+   "woh_library": "https://www.wheelofheaven.world/library/papyrus-of-ani/",
    "see_dataset": "theomachy-crossrefs",
    "woh_reading": ""
   },
@@ -1160,7 +1160,7 @@
    "atu_type": "",
    "aarne_1910_type": "",
    "woh_wiki": "https://www.wheelofheaven.world/wiki/great-flood/",
-   "woh_library": "",
+   "woh_library": "https://www.wheelofheaven.world/library/vendidad-woh/",
    "see_dataset": "",
    "woh_reading": "Canon parallel: the vara’s seed-store matches the ark read as a genetic repository rather than a menagerie."
   },

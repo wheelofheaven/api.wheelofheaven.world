@@ -64,6 +64,9 @@ def project(data, baseline, digest):
         item["woh_library"] = old[row["id"]]["woh_library"]
         if row["id"] == "sumerian-ziusudra":
             item["woh_library"] = "https://www.wheelofheaven.world/library/flood-story-woh/"
+        if row["id"] == "islamic-nuh":
+            # Qur'an 11 is in the Arabic edition; the WoH translation covers other suras.
+            item["woh_library"] = "https://www.wheelofheaven.world/library/quran/"
         for field, cell in row["cells"].items():
             item[field] = cell["value"] if cell["value"] is not None else STATES[cell["state"]]
             item[field + "_state"] = cell["state"]

@@ -48,7 +48,7 @@
       "founder": "Ngô Văn Chiêu",
       "comparative_tier": "Highly likely",
       "principal_content": "Syncretism of Eastern and Western religions; spirit-communication narratives; supreme-being doctrine",
-      "woh_wiki": "https://www.wheelofheaven.world/wiki/caodism/"
+      "woh_wiki": "https://www.wheelofheaven.world/topics/new-religions/"
     },
     {
       "id": "thelema",
@@ -84,7 +84,7 @@
       "founder": "Joseph Smith",
       "comparative_tier": "Not graded (named in Raël's commentary, LWTE 3:27)",
       "principal_content": "Moroni visitation narrative; embodied-God and plural-gods theology; Kolob, a governing star near God's throne; plurality-of-worlds doctrine",
-      "woh_wiki": "https://www.wheelofheaven.world/wiki/mormonism/"
+      "woh_wiki": "https://www.wheelofheaven.world/wiki/joseph-smith/"
     },
     {
       "id": "bah-faith",
@@ -102,7 +102,7 @@
       "founder": "Guru Nanak",
       "comparative_tier": "Likely",
       "principal_content": "Monotheism; divine name; ten-guru lineage; Guru Granth Sahib",
-      "woh_wiki": "https://www.wheelofheaven.world/wiki/sikhism/"
+      "woh_wiki": ""
     },
     {
       "id": "islam",
@@ -111,7 +111,7 @@
       "founder": "Muhammad",
       "comparative_tier": "Canonical",
       "principal_content": "Quranic revelation; Gabriel-contact narrative; eschatological doctrine; final-prophet doctrine",
-      "woh_wiki": "https://www.wheelofheaven.world/wiki/islam/"
+      "woh_wiki": "https://www.wheelofheaven.world/topics/islam/"
     },
     {
       "id": "christianity",
@@ -120,7 +120,7 @@
       "founder": "Jesus of Nazareth; the apostles",
       "comparative_tier": "Canonical",
       "principal_content": "Incarnation; resurrection; Second Coming doctrine; apocalyptic literature; Trinity doctrine",
-      "woh_wiki": "https://www.wheelofheaven.world/wiki/christianity/"
+      "woh_wiki": "https://www.wheelofheaven.world/topics/christianity/"
     },
     {
       "id": "manichaeism",
@@ -183,7 +183,7 @@
       "founder": "—",
       "comparative_tier": "Likely",
       "principal_content": "Kami theology; ancestor veneration; sacred-place cosmology; imperial-ancestral myth",
-      "woh_wiki": "https://www.wheelofheaven.world/wiki/shinto/"
+      "woh_wiki": ""
     },
     {
       "id": "taoism",
@@ -192,7 +192,7 @@
       "founder": "Laozi (老子)",
       "comparative_tier": "Likely",
       "principal_content": "The Tao Te Ching; Zhuangzi; cosmic Tao; immortality traditions",
-      "woh_wiki": "https://www.wheelofheaven.world/wiki/taoism/"
+      "woh_wiki": ""
     },
     {
       "id": "confucianism",
@@ -210,7 +210,7 @@
       "founder": "Siddhārtha Gautama (the Buddha)",
       "comparative_tier": "Canonical",
       "principal_content": "Four Noble Truths; Eightfold Path; anatta; karma; nirvana; vast textual canon",
-      "woh_wiki": "https://www.wheelofheaven.world/wiki/buddhism/"
+      "woh_wiki": "https://www.wheelofheaven.world/wiki/buddha/"
     },
     {
       "id": "judaism",
@@ -219,7 +219,7 @@
       "founder": "Moses; the Hebrew prophets; the patriarchs",
       "comparative_tier": "Canonical",
       "principal_content": "Hebrew Bible; covenant theology; messianic doctrine; the Elohim themselves",
-      "woh_wiki": "https://www.wheelofheaven.world/wiki/judaism/"
+      "woh_wiki": "https://www.wheelofheaven.world/wiki/hebrew-bible/"
     },
     {
       "id": "zoroastrianism",
@@ -237,7 +237,7 @@
       "founder": "— (Vedic rishis)",
       "comparative_tier": "Highly likely",
       "principal_content": "Vedas, Upanishads, Bhagavad Gita, Mahabharata, Ramayana; atman–brahman; avatar doctrine; cyclical cosmology",
-      "woh_wiki": "https://www.wheelofheaven.world/wiki/hinduism/"
+      "woh_wiki": "https://www.wheelofheaven.world/topics/india-and-persia/"
     },
     {
       "id": "vedic-religion-pre-hindu",
