@@ -687,8 +687,18 @@ def process_library(lang: str = DEFAULT_LANG) -> int:
         (chapters_dir / "_index.md").write_text(chapters_index_md, encoding="utf-8")
 
         # Per-chapter pages.
-        n_chapters = int(book.get("chapters") or 0)
-        for n in range(1, n_chapters + 1):
+        # Chapter numbers come from the book's _meta.json chapterFiles when it
+        # has them (Qur'an 2, 11, 15 …; Enūma eliš 4–6; canon-cited Bible
+        # chapters); the catalog count 1..N is only the fallback.
+        chapter_ns = []
+        try:
+            meta = json.loads((SRC_LIBRARY / slug / "_meta.json").read_text(encoding="utf-8"))
+            chapter_ns = sorted({int(cf["n"]) for cf in meta.get("chapterFiles") or [] if str(cf.get("n", "")).isdigit()})
+        except (OSError, ValueError, KeyError, TypeError):
+            chapter_ns = []
+        if not chapter_ns:
+            chapter_ns = list(range(1, int(book.get("chapters") or 0) + 1))
+        for n in chapter_ns:
             chapter_md = (
                 "+++\n"
                 f"title = {_dumps(title + ' c' + str(n))}\n"

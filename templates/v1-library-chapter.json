@@ -4,6 +4,7 @@
 {%- set lang_prefix = page.extra.lang_prefix | default(value="") -%}
 {%- set chapter_path = "data/library/" ~ slug ~ "/chapter-" ~ chapter_n ~ ".json" -%}
 {%- set chapter = load_data(path=chapter_path, required=false) -%}
+{%- if not chapter -%}{%- set chapter = load_data(path="data/library/" ~ slug ~ "/tablet-" ~ chapter_n ~ ".json", required=false) -%}{%- endif -%}
 {%- if chapter -%}
 {%- set primary_lang = chapter.bookCode and chapter.bookCode or "en" -%}
 {%- set ch_title = "" -%}
