@@ -31,6 +31,9 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_passages import main as build_passages  # noqa: E402  (refs index + passage shards)
+
 
 class _JSONEncoder(json.JSONEncoder):
     """JSON encoder that serialises date/datetime as ISO strings."""
@@ -1158,6 +1161,7 @@ def main() -> int:
         process_library(lang=lang)
     process_glossary()
     build_graph()
+    build_passages()
 
     print("Prebuild complete.")
     return 0

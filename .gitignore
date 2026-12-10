@@ -50,3 +50,7 @@ public/
 
 # Distribution packaging output (HuggingFace + Kaggle upload folders; derived)
 scripts/dist/
+
+# Passage addresses (scripts/build_passages.py): refs index + per-chapter shards
+/static/v1/refs/
+/static/v1/passages/
