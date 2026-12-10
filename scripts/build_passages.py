@@ -10,7 +10,10 @@ where it differs.
 
 Writes (gitignored, regenerated on every build):
 
-    static/v1/refs/index.json
+    static/v1/refs/index.html  (JSON; served at /v1/refs/ and, through the
+        /v1/*/index.json rewrite in postbuild.sh, at /v1/refs/index.json.
+        A file named index.json would never be reached: that rewrite wins
+        over static files on Cloudflare Pages.)
         {codes: {CODE: {slug, titles, kind, originalLang, chapters, url}},
          anchors: {CODE: {canonicalRefId: anchor}}   # only where the anchor
                                                      # is not c{ch}p{n}
@@ -256,7 +259,7 @@ def build() -> tuple[int, int]:
                     found.append(by_slug[s])
         if found:
             aliases[name] = found
-    dump(OUT / "refs" / "index.json", {
+    dump(OUT / "refs" / "index.html", {
         "apiVersion": "v1", "kind": "RefIndex", "generated": generated,
         "pattern": "{CODE}-{locator}; locator is chapter:n for most books (GEN-WOH-1:26), tablet and column for some (ATRA-WOH-II:vii.5)",
         "passages": "/v1/passages/{slug}/{chapter}.json",
