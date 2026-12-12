@@ -16,7 +16,9 @@ Writes (gitignored, regenerated on every build):
         over static files on Cloudflare Pages.)
         {codes: {CODE: {slug, titles, kind, originalLang, chapters, url}},
          anchors: {CODE: {canonicalRefId: anchor}}   # only where the anchor
-                                                     # is not c{ch}p{n}
+                                                     # is not c{ch}p{n}, and
+                                                     # for each address a
+                                                     # merged unit absorbed
          aliases: {"genesis": ["GEN-WOH", "GEN"], ...}}
 
     static/v1/passages/{slug}/{chapter}.json
@@ -194,6 +196,13 @@ def build() -> tuple[int, int]:
                 unit = {"refId": canonical, "anchor": anchor, "n": u.get("n")}
                 if stored and stored != canonical:
                     unit["storedRefId"] = stored
+                # A merged quotation (`through`, TBWTT/ETTMTTP) holds a range
+                # of addresses; the ones it absorbed resolve to it.
+                if u.get("through") and len(cv) == 2 and str(u.get("n")) == cv[1]:
+                    unit["through"] = u["through"]
+                    unit["aliases"] = [f"{code}-{cv[0]}:{k}" for k in range(u["n"] + 1, u["through"] + 1)]
+                    for alias in unit["aliases"]:
+                        book_anchors[alias] = anchor
                 if u.get("kind") and u.get("kind") != "body":
                     unit["kind"] = u["kind"]
                 if text_is_original:
@@ -225,6 +234,9 @@ def build() -> tuple[int, int]:
                         refs.append({"label": layer.get("label", layer["id"]), "text": t, "layer": layer["id"]})
                 if refs:
                     unit["references"] = refs
+                # citation marks kept as metadata: reference + printed label
+                if u.get("cites"):
+                    unit["cites"] = [{"ref": c["ref"], "label": c["label"]} for c in u["cites"]]
                 notes = (u.get("notes") or {}).get("official")
                 if notes:
                     unit["notes"] = notes
