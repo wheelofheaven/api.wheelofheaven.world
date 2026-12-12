@@ -41,6 +41,7 @@
         {% endif %}
         {% set kind = p.kindByLang[lang] | default(value=p.kind | default(value="")) %}
         {% if kind %}"kind": {{ kind | json_encode | safe }},
+        {% endif %}{% if p.attachTo %}"attachTo": {{ p.attachTo | json_encode | safe }},
         {% endif %}
         {% if p.alignment[lang] %}"alignment": {{ p.alignment[lang] | json_encode | safe }},
         "sourceText": {{ p.text | default(value="") | json_encode | safe }},
