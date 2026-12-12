@@ -46,7 +46,8 @@
         "sourceText": {{ p.text | default(value="") | json_encode | safe }},
         {% endif %}
         {% if p.speaker %}"speaker": {{ p.speaker | json_encode | safe }},
-        {% endif %}"refId": {{ p.refId | default(value="") | json_encode | safe }},
+        {% endif %}{% if p.parts and text %}{% set_global parts_ok = true %}{% for part in p.parts %}{% if p.i18n and p.i18n[lang] and not part.i18n[lang] %}{% set_global parts_ok = false %}{% endif %}{% endfor %}{% if parts_ok %}"parts": [{% for part in p.parts %}{"speaker": {{ part.speaker | json_encode | safe }}, "text": {% if p.i18n and p.i18n[lang] %}{{ part.i18n[lang] | json_encode | safe }}{% else %}{{ part.text | json_encode | safe }}{% endif %}}{% if not loop.last %}, {% endif %}{% endfor %}],
+        {% endif %}{% endif %}"refId": {{ p.refId | default(value="") | json_encode | safe }},
         {% if p.verseRef %}"verseRef": {{ p.verseRef | json_encode | safe }},
         {% endif %}"text": {{ text | json_encode | safe }}
       }{% if not loop.last %},{% endif %}
