@@ -34,7 +34,7 @@
 {%- if p.i18n and p.i18n[lang] -%}{%- set text = p.i18n[lang] -%}
 {%- elif not p.alignment[lang] and p.text -%}{%- set text = p.text -%}{%- endif -%}
       {
-        "n": {{ p.n }},
+        "n": {{ p.n | json_encode | safe }},
         {% if p.preserveLineBreaks %}"preserveLineBreaks": true,
         {% endif %}
         {% if p.headingBefore %}"headingBefore": {% if p.headingBefore.i18n[lang] %}{{ p.headingBefore.i18n[lang] | json_encode | safe }}{% else %}{{ p.headingBefore.text | json_encode | safe }}{% endif %},
