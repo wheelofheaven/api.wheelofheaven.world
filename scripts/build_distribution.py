@@ -56,6 +56,11 @@ DATASETS = {
         "files": ["graph/content-graph.json", "graph/content-graph.graphml"],
         "landing": f"{WWW}/datasets/content-graph/",
         "records": "graph over the full corpus",
+        # No counts here: the knowledge graph is rebuilt on its own schedule.
+        "card_note": "**See also: [wheelofheaven/knowledge-graph](https://huggingface.co/datasets/"
+                     "wheelofheaven/knowledge-graph)**: the larger graph that adds a topic "
+                     "vocabulary, the library, core claim records and cited sources. This "
+                     "page-only graph stays available unchanged.",
     },
     "flood-myths": {
         "title": "Wheel of Heaven Flood-Myth Concordance",
@@ -241,7 +246,8 @@ def hf_card(slug, d):
     )
     body = (
         f"# {d['title']}\n\n"
-        f"{d['blurb']}\n\n"
+        + (f"> {d['card_note']}\n\n" if d.get("card_note") else "")
+        + f"{d['blurb']}\n\n"
         f"- **Records:** {d['records']}\n"
         f"- **Columns / structure:** {d['columns']}\n"
         f"- **Formats:** {', '.join(Path(f).suffix[1:].upper() for f in d['files'])}\n"
