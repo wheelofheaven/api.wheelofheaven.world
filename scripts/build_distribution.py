@@ -29,6 +29,8 @@ import shutil
 import sys
 from pathlib import Path
 
+from kaggle_columns import COLUMN_DOCS  # column descriptions for Kaggle
+
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / "static" / "v1"
 DIST = Path(__file__).resolve().parent / "dist"
@@ -302,7 +304,10 @@ def kaggle_resource(rel, d):
         with open(STATIC / rel, encoding="utf-8", newline="") as f:
             header = next(csv.reader(f), [])
         res["description"] = f"{d['title']}: one record per row, as CSV."
-        res["schema"] = {"fields": [{"name": c, "type": "string"} for c in header]}
+        docs = COLUMN_DOCS.get(name, {})
+        res["schema"] = {"fields": [
+            {"name": c, "description": docs[c], "type": "string"} if c in docs
+            else {"name": c, "type": "string"} for c in header]}
     elif name.endswith(".json"):
         res["description"] = f"{d['title']}: the same records as JSON (columns and rows)."
     else:
