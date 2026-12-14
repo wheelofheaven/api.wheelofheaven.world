@@ -22,6 +22,7 @@ Then, per the printed commands:
     kaggle datasets create -p scripts/dist/kaggle/<slug>
 """
 import argparse
+import csv
 import json
 import re
 import shutil
@@ -155,6 +156,7 @@ DATASETS = {
     },
     "aarne-1910-tale-types": {
         "title": "Aarne 1910 Tale-Type Index (Verzeichnis der Märchentypen)",
+        "kaggle_title": "Aarne 1910 Tale-Type Index (FFC 3)",
         "subtitle": "The founding 1910 tale-type catalogue, fully structured (CC0)",
         "blurb": "A complete structured digitization of Antti Aarne's *Verzeichnis der Märchentypen* "
                  "(Folklore Fellows' Communications 3, Helsinki 1910) — the founding catalogue of the "
@@ -263,6 +265,10 @@ def kaggle_meta(slug, d, kaggle_user):
     subtitle = d["subtitle"]
     if not (20 <= len(subtitle) <= 80):
         sys.exit(f"{slug}: subtitle must be 20–80 chars, got {len(subtitle)}: {subtitle!r}")
+    # Kaggle titles must be 6–50 characters; kaggle_title overrides a longer one.
+    title = d.get("kaggle_title", d["title"])
+    if not (6 <= len(title) <= 50):
+        sys.exit(f"{slug}: Kaggle title must be 6–50 chars, got {len(title)}: {title!r}")
     desc = (
         f"{d['blurb'].replace('*', '')}\n\n"
         f"Records: {d['records']}. Columns: {d['columns']}. License: CC0-1.0 (public domain).\n\n"
@@ -274,14 +280,34 @@ def kaggle_meta(slug, d, kaggle_user):
     if d.get("limitations"):
         desc += "\n" + d["limitations"] + "\n"
     return {
-        "title": d["title"],
+        "title": title,
         "id": f"{kaggle_user}/{slug}",
         "subtitle": subtitle,
         "description": desc,
         "licenses": [{"name": "CC0-1.0"}],
-        "keywords": d.get("kaggle_keywords", d["keywords"]),
-        "resources": [{"path": Path(f).name, "description": d["title"]} for f in d["files"]],
+        # Kaggle accepts only tags from its own vocabulary and rejects free-text
+        # keywords; "history" and "text" are valid for every dataset here.
+        "keywords": d.get("kaggle_keywords", ["history", "text"]),
+        "expectedUpdateFrequency": "quarterly",
+        "resources": [kaggle_resource(f, d) for f in d["files"]],
     }
+
+
+def kaggle_resource(rel, d):
+    """File description plus, for CSVs, the column names (both count towards
+    Kaggle's usability rating)."""
+    name = Path(rel).name
+    res = {"path": name}
+    if name.endswith(".csv"):
+        with open(STATIC / rel, encoding="utf-8", newline="") as f:
+            header = next(csv.reader(f), [])
+        res["description"] = f"{d['title']}: one record per row, as CSV."
+        res["schema"] = {"fields": [{"name": c, "type": "string"} for c in header]}
+    elif name.endswith(".json"):
+        res["description"] = f"{d['title']}: the same records as JSON (columns and rows)."
+    else:
+        res["description"] = d["title"]
+    return res
 
 
 def build(slug, d, kaggle_user):
