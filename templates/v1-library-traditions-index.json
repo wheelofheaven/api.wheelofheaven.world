@@ -12,11 +12,11 @@
   "data": [
 {%- for tradition in catalog.traditions %}
 {%- set t_name = tradition.id -%}
-{%- if tradition.name and tradition.name[lang] -%}{%- set t_name = tradition.name[lang] -%}
-{%- elif tradition.name and tradition.name.en -%}{%- set t_name = tradition.name.en -%}{%- endif -%}
+{%- if tradition.name and tradition.name?[lang] -%}{%- set t_name = tradition.name?[lang] -%}
+{%- elif tradition.name and tradition.name?.en -%}{%- set t_name = tradition.name?.en -%}{%- endif -%}
 {%- set t_desc = "" -%}
-{%- if tradition.description and tradition.description[lang] -%}{%- set t_desc = tradition.description[lang] -%}
-{%- elif tradition.description and tradition.description.en -%}{%- set t_desc = tradition.description.en -%}{%- endif -%}
+{%- if tradition.description and tradition.description?[lang] -%}{%- set t_desc = tradition.description?[lang] -%}
+{%- elif tradition.description and tradition.description?.en -%}{%- set t_desc = tradition.description?.en -%}{%- endif -%}
     {
       "id": "{{ tradition.id }}",
       "code": "{{ tradition.code | default(value="") }}",

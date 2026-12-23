@@ -1,2 +1,4 @@
 {# API stub: paired-tag wiki cross-link. Body is already in target lang (extracted per-lang from data/content). #}
+{% component wiki(slug) -%}
 <a class="wikilink" href="/wiki/{{ slug }}/">{{ body | safe }}</a>
+{%- endcomponent wiki %}

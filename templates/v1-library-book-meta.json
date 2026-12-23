@@ -12,8 +12,8 @@
 {%- set meta_path = "data/library/" ~ slug ~ "/_meta.json" -%}
 {%- set book_meta = load_data(path=meta_path, required=false) -%}
 {%- set localized_title = slug -%}
-{%- if book_entry.titles and book_entry.titles[lang] -%}{%- set localized_title = book_entry.titles[lang] -%}
-{%- elif book_entry.titles and book_entry.titles.en -%}{%- set localized_title = book_entry.titles.en -%}{%- endif -%}
+{%- if book_entry.titles and book_entry.titles?[lang] -%}{%- set localized_title = book_entry.titles?[lang] -%}
+{%- elif book_entry.titles and book_entry.titles?.en -%}{%- set localized_title = book_entry.titles?.en -%}{%- endif -%}
 {%- set has_lang = book_entry.completeLangs and lang in book_entry.completeLangs -%}
 {
   "apiVersion": "v1",
@@ -32,13 +32,13 @@
     "collection": "{{ book_entry.collection | default(value="") }}",
     "author": "{{ book_entry.author | default(value="") }}",
     "primaryLang": "{{ book_entry.primaryLang }}",
-    "availableLangs": {% if book_entry.availableLangs %}{{ book_entry.availableLangs | json_encode() | safe }}{% else %}[]{% endif %},
-    "completeLangs": {% if book_entry.completeLangs %}{{ book_entry.completeLangs | json_encode() | safe }}{% else %}[]{% endif %},
+    "availableLangs": {% if book_entry.availableLangs %}{{ book_entry.availableLangs | json_encode | safe }}{% else %}[]{% endif %},
+    "completeLangs": {% if book_entry.completeLangs %}{{ book_entry.completeLangs | json_encode | safe }}{% else %}[]{% endif %},
     "publicationYear": {% if book_entry.publicationYear %}{{ book_entry.publicationYear }}{% else %}null{% endif %},
     "chapters": {{ book_entry.chapters | default(value=0) }},
     "paragraphs": {{ book_entry.paragraphs | default(value=0) }},
     "status": "{{ book_entry.status | default(value="unknown") }}",
-    "tags": {% if book_entry.tags %}{{ book_entry.tags | json_encode() | safe }}{% else %}[]{% endif %},
+    "tags": {% if book_entry.tags %}{{ book_entry.tags | json_encode | safe }}{% else %}[]{% endif %},
     "version": {% if book_meta and book_meta.version %}{{ book_meta.version | json_encode(pretty=true) | safe }}{% else %}null{% endif %}
   },
   "links": {

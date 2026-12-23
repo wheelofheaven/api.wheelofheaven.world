@@ -10,11 +10,11 @@
 {%- endfor -%}
 {%- if tradition_entry -%}
 {%- set t_name = tid -%}
-{%- if tradition_entry.name and tradition_entry.name[lang] -%}{%- set t_name = tradition_entry.name[lang] -%}
-{%- elif tradition_entry.name and tradition_entry.name.en -%}{%- set t_name = tradition_entry.name.en -%}{%- endif -%}
+{%- if tradition_entry.name and tradition_entry.name?[lang] -%}{%- set t_name = tradition_entry.name?[lang] -%}
+{%- elif tradition_entry.name and tradition_entry.name?.en -%}{%- set t_name = tradition_entry.name?.en -%}{%- endif -%}
 {%- set t_desc = "" -%}
-{%- if tradition_entry.description and tradition_entry.description[lang] -%}{%- set t_desc = tradition_entry.description[lang] -%}
-{%- elif tradition_entry.description and tradition_entry.description.en -%}{%- set t_desc = tradition_entry.description.en -%}{%- endif -%}
+{%- if tradition_entry.description and tradition_entry.description?[lang] -%}{%- set t_desc = tradition_entry.description?[lang] -%}
+{%- elif tradition_entry.description and tradition_entry.description?.en -%}{%- set t_desc = tradition_entry.description?.en -%}{%- endif -%}
 {
   "apiVersion": "v1",
   "kind": "Tradition",
@@ -37,8 +37,8 @@
     {%- if not first %},{% endif -%}
     {%- set_global first = false -%}
     {%- set b_title = book.slug -%}
-    {%- if book.titles and book.titles[lang] -%}{%- set b_title = book.titles[lang] -%}
-    {%- elif book.titles and book.titles.en -%}{%- set b_title = book.titles.en -%}{%- endif %}
+    {%- if book.titles and book.titles?[lang] -%}{%- set b_title = book.titles?[lang] -%}
+    {%- elif book.titles and book.titles?.en -%}{%- set b_title = book.titles?.en -%}{%- endif %}
       {
         "slug": "{{ book.slug }}",
         "code": "{{ book.code }}",

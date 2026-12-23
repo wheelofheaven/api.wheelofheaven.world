@@ -1,3 +1,4 @@
 {# API stub: numeric reference marker. #}
-{%- set ref_num = num | default(value="?") -%}
-<sup class="ref" data-ref="{{ ref_num }}"{% if title %} title="{{ title }}"{% endif %}>[{{ ref_num }}]</sup>
+{% component ref(num="?", title="") -%}
+<sup class="ref" data-ref="{{ num }}"{% if title %} title="{{ title }}"{% endif %}>[{{ num }}]</sup>
+{%- endcomponent ref %}

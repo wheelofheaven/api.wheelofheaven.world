@@ -101,11 +101,12 @@ def parse_toml_frontmatter(raw: str) -> tuple[dict, str]:
     return fm, raw[m.end():]
 
 
-# Inline claim markers ({% claim(type=…, id=…) %}…{% end %}): extracted per
+# Inline claim markers ({% <claim type=… id=…> %}…{% </claim> %}): extracted per
 # page into data/extracted/claims/{lang}/{kind}/{slug}.json, which the page
 # templates emit as a structured `claims` field.
 _CLAIM_RE = re.compile(
-    r'\{%\s*claim\(\s*type\s*=\s*"(?P<type>[a-z]+)"(?:\s*,\s*id\s*=\s*"(?P<id>[^"]+)")?\s*\)\s*%\}(?P<body>.*?)\{%\s*end\s*%\}',
+    r'\{%-?\s*<claim\s+type\s*=\s*"(?P<type>[a-z]+)"(?:\s+id\s*=\s*"(?P<id>[^"]+)")?\s*>\s*-?%\}'
+    r'(?P<body>.*?)\{%-?\s*</claim>\s*-?%\}',
     re.S,
 )
 _MD_LINK_RE = re.compile(r'\[([^\]]+)\]\([^)]*\)')
@@ -147,11 +148,28 @@ def _promote_weight_to_toplevel(fm_block: str, fm_dict: dict) -> str:
     return f"weight = {int(weight_val)}\n" + fm_block
 
 
+_INFOBOX_ROWS_RE = re.compile(r'^\[extra\.infobox\]\nrows = \[\n.*?^\]\n?', re.MULTILINE | re.DOTALL)
+
+
+def _infobox_as_table(fm_block: str, fm_dict: dict) -> str:
+    """Sources list infobox rows as pairs to keep their order on the website
+    (Zola sorts table keys). The API's `extra.infobox` is an object, so turn
+    the pairs back into a table."""
+    infobox = (fm_dict.get("extra") or {}).get("infobox")
+    if not isinstance(infobox, dict) or not isinstance(infobox.get("rows"), list):
+        return fm_block
+    table = "[extra.infobox]\n" + "".join(f"{_dumps(k, ensure_ascii=False)} = {_dumps(v, ensure_ascii=False)}\n" for k, v in infobox["rows"])
+    fm_block, found = _INFOBOX_ROWS_RE.subn(lambda _: table, fm_block, count=1)
+    if not found:
+        raise ValueError(f"infobox rows not found in the frontmatter of {fm_dict.get('title')!r}")
+    return fm_block
+
+
 def patch_frontmatter(raw: str, fm_dict: dict, *, new_template: str) -> str:
     """Patch the original markdown source: replace the template line,
-    drop www-only fields, promote weight from [extra] if needed. Keeps
-    everything else byte-for-byte so the complex TOML (array-of-tables,
-    infoboxes, etc.) round-trips exactly."""
+    drop www-only fields, promote weight from [extra] and turn infobox rows
+    into a table if needed. Keeps everything else byte-for-byte so the
+    complex TOML (array-of-tables etc.) round-trips exactly."""
     m = FRONTMATTER_RE.match(raw)
     if not m:
         return raw
@@ -165,6 +183,7 @@ def patch_frontmatter(raw: str, fm_dict: dict, *, new_template: str) -> str:
     fm_block = _TOC_LINE_RE.sub("", fm_block)
     fm_block = _ALIASES_LINE_RE.sub("", fm_block)
     fm_block = _promote_weight_to_toplevel(fm_block, fm_dict)
+    fm_block = _infobox_as_table(fm_block, fm_dict)
     # Collapse triple newlines introduced by deletions.
     fm_block = re.sub(r"\n{3,}", "\n\n", fm_block)
     return f"+++\n{fm_block}\n+++\n{body}"
@@ -771,7 +790,7 @@ def process_glossary() -> int:
 # .claude/plans/strategy-distribution-2026.md §"The graph / relatedness
 # surface"). Builds a typed graph over the English content nodes
 # (wiki/articles/timeline/news) from curated see_also/canon_links edges plus
-# in-body {% wiki(slug="...") %} cross-links, and emits:
+# in-body <wiki slug="..."> cross-links, and emits:
 #   data/extracted/graph.json                     — the full graph (the dataset)
 #   data/extracted/graph_nodes/{sec}__{slug}.json — per-node ego networks
 #   content/v1/graph/ pages                        — /v1/graph/ + /v1/graph/{sec}/{slug}/
@@ -786,7 +805,7 @@ GRAPH_SECTION_KIND = {
     "news": "NewsArticle",
 }
 _GRAPH_LANG_CODES = {"en", "de", "es", "fr", "ja", "ko", "ru", "zh", "zh-Hant", "he"}
-_WIKI_SHORTCODE_RE = re.compile(r'\{%\s*wiki\(\s*slug\s*=\s*"([a-z0-9-]+)"\s*\)\s*%\}')
+_WIKI_LINK_RE = re.compile(r'\{%-?\s*<wiki\s+slug\s*=\s*"([a-z0-9-]+)"\s*>\s*-?%\}')
 
 
 def _graph_path(path: str) -> str | None:
@@ -921,7 +940,7 @@ def build_graph() -> None:
             if not path:
                 continue
             resolve_link(nid, path, "see_also")
-        for m in _WIKI_SHORTCODE_RE.finditer(bodies.get(nid, "")):
+        for m in _WIKI_LINK_RE.finditer(bodies.get(nid, "")):
             resolve_link(nid, f"wiki/{m.group(1)}", "in_body")
 
     out_deg = {nid: 0 for nid in nodes}

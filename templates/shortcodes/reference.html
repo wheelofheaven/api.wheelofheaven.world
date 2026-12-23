@@ -1,4 +1,5 @@
 {# API stub: keyed/numbered reference marker. #}
-{%- set ref_id = key | default(value=number | default(value="unknown")) -%}
-{%- set display_text = text | default(value=ref_id) -%}
-<sup class="reference" data-ref="{{ ref_id }}">[{{ display_text }}]</sup>
+{% component reference(key="", number="", text="") -%}
+{%- set ref_id = key or number or "unknown" -%}
+<sup class="reference" data-ref="{{ ref_id }}">[{{ text or ref_id }}]</sup>
+{%- endcomponent reference %}

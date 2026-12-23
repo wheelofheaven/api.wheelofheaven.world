@@ -55,11 +55,11 @@ class ContentGraphTests(unittest.TestCase):
     def test_drafts_excluded_in_every_section_and_incoming_links(self):
         for section in prebuild.GRAPH_SECTIONS:
             self.page(f"{section}/secret.md", 'draft = true\naliases = ["/old-secret/"]' if section == "wiki"
-                      else 'draft = true', '{% wiki(slug="visible") %}visible{% end %}')
+                      else 'draft = true', '{% <wiki slug="visible"> %}visible{% </wiki> %}')
         self.page("wiki/visible.md", '''[extra]
 see_also = [{path = "/wiki/secret/"}, {path = "/articles/secret/"},
             {path = "/timeline/secret/"}, {path = "/news/secret/"}, {path = "/old-secret/"}]
-''', '{% wiki(slug="secret") %}secret{% end %}')
+''', '{% <wiki slug="secret"> %}secret{% </wiki> %}')
         graph = self.build()
         self.assertEqual([n["id"] for n in graph["nodes"]], ["wiki/visible"])
         self.assertEqual(graph["edges"], [])
@@ -76,7 +76,7 @@ see_also = [{path = "/wiki/secret/"}, {path = "/articles/secret/"},
 see_also = [{path = "wiki/old"}, {path = "/en/wiki/canonical/"},
             {path = "https://www.wheelofheaven.world/de/wiki/old/?ref=a#section"}]
 canon_links = [{path = "/intro/old/"}, {path = "/wiki/age/"}]
-''', '{% wiki(slug="old") %}old{% end %}\n{% wiki(slug="canonical") %}canonical{% end %}')
+''', '{% <wiki slug="old"> %}old{% </wiki> %}\n{% <wiki slug="canonical"> %}canonical{% </wiki> %}')
         graph = self.build()
         self.assertEqual(graph["qa"]["dangling"], [])
         self.assertEqual({(e["target"], e["type"]) for e in graph["edges"]},
@@ -101,7 +101,7 @@ see_also = [{path = "/library/book/"}, {path = "/sources/source/"},
             {path = "/wiki/absent/"}, {path = "/wiki/source/not-a-page/"},
             {path = "/library/translated-only/"}, {path = "/library/draft/"},
             {path = "https://elsewhere.example/wiki/source/"}]
-''', '{% wiki(slug="book") %}book{% end %}')
+''', '{% <wiki slug="book"> %}book{% </wiki> %}')
         graph = self.build()
         self.assertEqual(graph["stats"]["outside_graph_links"], 5)
         self.assertEqual(graph["stats"]["dangling_links"], 4)
@@ -112,7 +112,7 @@ see_also = [{path = "/library/book/"}, {path = "/sources/source/"},
 
     def test_slug_override_does_not_invent_a_filename_alias(self):
         self.page("wiki/old.md", 'slug = "new"')
-        self.page("wiki/source.md", body='{% wiki(slug="old") %}old{% end %}')
+        self.page("wiki/source.md", body='{% <wiki slug="old"> %}old{% </wiki> %}')
         graph = self.build()
         self.assertEqual(graph["qa"]["dangling"], [dict(source="wiki/source", path="wiki/old",
                                                        reason="internal_missing", via="in_body")])
@@ -121,7 +121,7 @@ see_also = [{path = "/library/book/"}, {path = "/sources/source/"},
         self.page("wiki/node.md", '''aliases = ["/wiki/old/"]
 [extra]
 see_also = [{path = "/wiki/old/"}, {path = "/wiki/node/"}]
-''', '{% wiki(slug="old") %}old{% end %}')
+''', '{% <wiki slug="old"> %}old{% </wiki> %}')
         graph = self.build()
         self.assertEqual(graph["nodes"][0]["degree"], dict(out=0, **{"in": 0}, total=0))
         self.assertEqual(graph["edges"], [])
@@ -134,7 +134,7 @@ see_also = [{path = "/wiki/old/"}, {path = "/wiki/node/"}]
 
     def test_rebuild_removes_drafted_deleted_and_renamed_artifacts(self):
         self.page("wiki/visible.md", '[extra]\nsee_also = [{path = "/articles/secret/"}]')
-        self.page("articles/secret.md", body='{% wiki(slug="visible") %}visible{% end %}')
+        self.page("articles/secret.md", body='{% <wiki slug="visible"> %}visible{% </wiki> %}')
         deleted = self.page("news/deleted.md")
         self.page("timeline/old.md")
         self.build()

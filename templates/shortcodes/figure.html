@@ -1,1 +1,3 @@
-<figure data-figure-src="{{ src | default(value='') }}">{% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}</figure>
+{% component figure(src="", alt="", caption="") -%}
+<figure data-figure-src="{{ src }}">{% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}</figure>
+{%- endcomponent figure %}

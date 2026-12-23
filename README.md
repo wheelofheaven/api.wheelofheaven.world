@@ -70,7 +70,7 @@ All responses follow a consistent structure:
 Downloads are available at `/v1/graph/content-graph.json` and `/v1/graph/content-graph.graphml`.
 Drafts are excluded from every graph surface.
 
-Curated `see_also`/`canon_links` and in-body wiki shortcodes share canonical slug and declared alias resolution.
+Curated `see_also`/`canon_links` and in-body `<wiki>` components share canonical slug and declared alias resolution.
 Links to the same canonical node are deduplicated per edge type; self-links are omitted.
 Language prefixes project onto the English graph, and query strings/fragments do not change page identity.
 A filename is not treated as an alias unless the page declares it.
@@ -90,7 +90,7 @@ For the verified baseline and alias inventory, see [the graph audit](docs/conten
 ### Prerequisites
 
 - [mise](https://mise.jdx.dev/) for tooling
-- Zola 0.21.0 (installed via mise)
+- Zola 0.23.6 (installed via mise)
 
 ### Commands
 

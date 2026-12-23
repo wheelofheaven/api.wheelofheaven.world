@@ -10,8 +10,8 @@
   },
   "data": {{ ego | json_encode(pretty=true) | safe }},
   "links": {
-    "self": {{ ego.node.graph_url | json_encode | safe }},
-    "node": {{ ego.node.url | json_encode | safe }},
+    "self": {{ ego.node?.graph_url | json_encode | safe }},
+    "node": {{ ego.node?.url | json_encode | safe }},
     "graph": "/v1/graph/",
     "schema": "/v1/schema/graph-node/"
   }

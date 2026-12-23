@@ -1,7 +1,7 @@
 {%- set glossary = load_data(path="data/extracted/glossary.json") -%}
 {%- set term_id = page.slug -%}
 {%- set term = "" -%}
-{%- for t in glossary.source.terms -%}
+{%- for t in glossary.source?.terms -%}
 {%- if t.id == term_id -%}
 {%- set_global term = t -%}
 {%- endif -%}

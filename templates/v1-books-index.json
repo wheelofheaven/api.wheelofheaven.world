@@ -14,7 +14,7 @@
       "tradition": "{{ book.tradition }}",
       "collection": "{{ book.collection | default(value="") }}",
       "primaryLang": "{{ book.primaryLang }}",
-      "availableLangs": {{ book.availableLangs | default(value=[]) | json_encode() | safe }},
+      "availableLangs": {{ book.availableLangs | default(value=[]) | json_encode | safe }},
       "chapters": {{ book.chapters | default(value=0) }},
       "paragraphs": {{ book.paragraphs | default(value=0) }},
       "status": "{{ book.status | default(value="unknown") }}",

@@ -23,8 +23,8 @@
 {%- if not first %},{% endif -%}
 {%- set_global first = false -%}
 {%- set title = book.slug -%}
-{%- if book.titles and book.titles[lang] -%}{%- set title = book.titles[lang] -%}
-{%- elif book.titles and book.titles.en -%}{%- set title = book.titles.en -%}{%- endif %}
+{%- if book.titles and book.titles?[lang] -%}{%- set title = book.titles?[lang] -%}
+{%- elif book.titles and book.titles?.en -%}{%- set title = book.titles?.en -%}{%- endif %}
     {
       "slug": "{{ book.slug }}",
       "code": "{{ book.code }}",
@@ -32,8 +32,8 @@
       "tradition": "{{ book.tradition }}",
       "collection": "{{ book.collection | default(value="") }}",
       "primaryLang": "{{ book.primaryLang }}",
-      "availableLangs": {{ book.availableLangs | default(value=[]) | json_encode() | safe }},
-      "completeLangs": {{ book.completeLangs | default(value=[]) | json_encode() | safe }},
+      "availableLangs": {{ book.availableLangs | default(value=[]) | json_encode | safe }},
+      "completeLangs": {{ book.completeLangs | default(value=[]) | json_encode | safe }},
       "chapters": {{ book.chapters | default(value=0) }},
       "paragraphs": {{ book.paragraphs | default(value=0) }},
       "status": "{{ book.status | default(value="unknown") }}",
