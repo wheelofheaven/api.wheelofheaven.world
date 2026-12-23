@@ -21,8 +21,8 @@
       {"name": "Age of Gemini", "start_year": "-6690", "end_year": "-4530", "headline": "The flood and its aftermath.", "url": "/v1/timeline/age-of-gemini/"},
       {"name": "Age of Taurus", "start_year": "-4530", "end_year": "-2370", "headline": "Post-flood reconstruction; first major civilizations.", "url": "/v1/timeline/age-of-taurus/"},
       {"name": "Age of Aries", "start_year": "-2370", "end_year": "-210", "headline": "The Hebrew prophetic mission; most biblical history.", "url": "/v1/timeline/age-of-aries/"},
-      {"name": "Age of Pisces", "start_year": "-210", "end_year": "1950", "headline": "Universal distribution of the message; major world religions take canonical form.", "url": "/v1/timeline/age-of-pisces/"},
-      {"name": "Age of Aquarius", "start_year": "1950", "end_year": "4110", "headline": "The age of disclosure. The current age.", "url": "/v1/timeline/age-of-aquarius/"}
+      {"name": "Age of Pisces", "start_year": "-210", "end_year": "1946", "headline": "Universal distribution of the message; major world religions take canonical form.", "url": "/v1/timeline/age-of-pisces/"},
+      {"name": "Age of Aquarius", "start_year": "1946", "end_year": "4106", "headline": "The age of disclosure. The current age.", "url": "/v1/timeline/age-of-aquarius/"}
     ],
     "framing_pages": [
       {"name": "Preamble", "url": "/v1/timeline/preamble/", "purpose": "Pre-arrival framing."},
