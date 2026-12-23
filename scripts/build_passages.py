@@ -248,7 +248,7 @@ def build() -> tuple[int, int]:
                 "chapterTitle": pick(ch.get("title")) if not isinstance(ch.get("title"), str) else ch.get("title"),
                 "titles": titles, "originalLang": original_lang,
                 "url": f"{SITE}/library/{slug}/",
-                "license": meta.get("versionLicense") or b.get("license") or "",
+                "license": ((meta.get("licensing") or {}).get("output") or {}).get("spdx") or meta.get("versionLicense") or b.get("license") or "",
                 "units": out_units,
             })
             shards += 1

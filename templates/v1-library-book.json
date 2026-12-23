@@ -11,6 +11,9 @@
 {%- if book_entry -%}
 {%- set meta_path = "data/library/" ~ slug ~ "/_meta.json" -%}
 {%- set book_meta = load_data(path=meta_path, required=false) -%}
+{%- set_global book_license = "CC0-1.0" -%}
+{%- if book_meta and book_meta.licensing?.output?.spdx -%}{%- set_global book_license = book_meta.licensing.output.spdx -%}
+{%- elif book_meta and book_meta.versionLicense == "Public Domain" -%}{%- set_global book_license = "LicenseRef-Public-Domain" -%}{%- endif -%}
 {%- set localized_title = slug -%}
 {%- if book_entry.titles and book_entry.titles?[lang] -%}{%- set localized_title = book_entry.titles?[lang] -%}
 {%- elif book_entry.titles and book_entry.titles?.en -%}{%- set localized_title = book_entry.titles?.en -%}{%- endif -%}
@@ -39,6 +42,8 @@
     "paragraphs": {{ book_entry.paragraphs | default(value=0) }},
     "status": "{{ book_entry.status | default(value="unknown") }}",
     "tags": {% if book_entry.tags %}{{ book_entry.tags | json_encode | safe }}{% else %}[]{% endif %},
+    "license": {{ book_license | json_encode | safe }},
+    "licensing": {% if book_meta and book_meta.licensing %}{{ book_meta.licensing | json_encode(pretty=true) | safe }}{% else %}null{% endif %},
     "version": {% if book_meta and book_meta.version %}{{ book_meta.version | json_encode(pretty=true) | safe }}{% else %}null{% endif %},
     "chapterIndex": {% if book_meta and book_meta.chapterFiles %}[
       {%- for ch in book_meta.chapterFiles %}

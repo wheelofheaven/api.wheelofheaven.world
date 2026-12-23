@@ -41,6 +41,8 @@
     },
     "status": {"type": "string", "description": "Editorial status (stable, draft, planned, etc.)."},
     "licensing_status": {"type": "string", "enum": ["public_domain", "licensed", "fair_use_excerpt", "metadata_only", "unknown"]},
+    "license": {"type": "string", "description": "Licence of the text as served: SPDX id or LicenseRef (e.g. 'CC0-1.0', 'CC-BY-3.0', 'LicenseRef-Public-Domain', 'LicenseRef-All-Rights-Reserved' for texts reproduced with permission). Also sent as the X-License header."},
+    "licensing": {"type": ["object", "null"], "description": "The book's declared licensing block from data-library _meta.json (output, source, model, note); null when the book uses the library default.", "additionalProperties": true},
     "version": {
       "type": ["object", "null"],
       "description": "Structured version and provenance metadata exported from data-library `_meta.json` when available.",

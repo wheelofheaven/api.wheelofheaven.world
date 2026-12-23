@@ -6,6 +6,10 @@
 {%- set chapter = load_data(path=chapter_path, required=false) -%}
 {%- if not chapter -%}{%- set chapter = load_data(path="data/library/" ~ slug ~ "/tablet-" ~ chapter_n ~ ".json", required=false) -%}{%- endif -%}
 {%- if chapter -%}
+{%- set book_meta = load_data(path="data/library/" ~ slug ~ "/_meta.json", required=false) -%}
+{%- set_global book_license = "CC0-1.0" -%}
+{%- if book_meta and book_meta.licensing?.output?.spdx -%}{%- set_global book_license = book_meta.licensing.output.spdx -%}
+{%- elif book_meta and book_meta.versionLicense == "Public Domain" -%}{%- set_global book_license = "LicenseRef-Public-Domain" -%}{%- endif -%}
 {%- set primary_lang = chapter.bookCode and chapter.bookCode or "en" -%}
 {%- set ch_title = "" -%}
 {%- if chapter.i18n and chapter.i18n?[lang] -%}{%- set ch_title = chapter.i18n?[lang] -%}
@@ -25,6 +29,7 @@
     "bookCode": "{{ chapter.bookCode | default(value="") }}",
     "refId": "{{ chapter.refId | default(value="") }}",
     "title": {{ ch_title | json_encode | safe }},
+    "license": {{ book_license | json_encode | safe }},
     "translation": {% if chapter.translation %}{{ chapter.translation | json_encode | safe }}{% else %}null{% endif %},
     "segments": {% if chapter.segments %}{{ chapter.segments | json_encode(pretty=true) | safe }}{% else %}[]{% endif %},
     "lines": {% if chapter.lines %}{{ chapter.lines | json_encode(pretty=true) | safe }}{% else %}[]{% endif %},

@@ -72,6 +72,24 @@ cat > public/_headers << 'EOF'
   Content-Type: text/plain; charset=utf-8
 EOF
 
+# Books with their own licence (data/library/<slug>/_meta.json
+# licensing.output.spdx other than CC0, e.g. the Raëlian books, copyrighted
+# and reproduced with permission) must not be served as X-License: CC0-1.0.
+# "! X-License" detaches the site-wide value before setting the book's own.
+python3 - >> public/_headers << 'PY'
+import json, pathlib
+for meta in sorted(pathlib.Path("data/library").glob("*/_meta.json")):
+    try:
+        spdx = ((json.loads(meta.read_text(encoding="utf-8")).get("licensing") or {}).get("output") or {}).get("spdx")
+    except ValueError:
+        continue
+    if not spdx or spdx == "CC0-1.0":
+        continue
+    slug = meta.parent.name
+    for path in (f"/v1/library/books/{slug}/*", f"/v1/:lang/library/books/{slug}/*", f"/v1/passages/{slug}/*"):
+        print(f"\n{path}\n  ! X-License\n  X-License: {spdx}")
+PY
+
 # _redirects: keep historical .json-extension URLs working, alias bare paths to dirs.
 cat > public/_redirects << 'EOF'
 # Map old explicit-extension URLs to the new clean ones.

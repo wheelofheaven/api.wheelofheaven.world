@@ -19,5 +19,6 @@
   "mcp": "https://mcp.wheelofheaven.world/mcp",
   "apiCatalog": "https://www.wheelofheaven.world/.well-known/api-catalog",
   "license": "CC0-1.0",
+  "licenseNote": "Project prose, datasets and Wheel of Heaven translations are CC0-1.0. Library books state their own licence in `license` / `licensing`: public-domain editions, CC BY 3.0 for the Tanzil Quran, and the Raëlian books, which are copyrighted and reproduced with permission (not CC0).",
   "source": "https://github.com/wheelofheaven/api.wheelofheaven.world"
 }

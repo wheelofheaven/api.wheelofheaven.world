@@ -12,6 +12,7 @@
       "url": "https://www.wheelofheaven.world",
       "author": "Zara Zinsfuss",
       "license": "CC0-1.0",
+      "license_note": "Project prose, datasets and Wheel of Heaven translations are CC0-1.0. Library books state their own licence in `license` / `licensing`: public-domain editions, CC BY 3.0 for the Tanzil Quran, and the Raëlian books, which are copyrighted and reproduced with permission (not CC0).",
       "languages": ["en", "de", "fr", "es", "ru", "ja", "zh", "zh-Hant", "ko", "he"]
     },
     "summary": "Wheel of Heaven is a long reading of the ancient world's creation traditions through a single working hypothesis: that the beings the Hebrew Bible calls Elohim — a plural noun, masked by translation as the singular God — were a small advanced human civilization from elsewhere who came here, prepared the planet, designed life on Earth, and left a record in the religious texts. The reading runs across twelve ages of the precessional cycle, from the project's beginning approximately twenty-two thousand years ago to the present age and into the long future the next Great Year is opening.",
