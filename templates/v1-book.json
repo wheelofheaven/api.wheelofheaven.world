@@ -1,5 +1,6 @@
 {%- set slug = page.slug -%}
 {%- set catalog = load_data(path="data/library/catalog.json") -%}
+{%- set all_names = load_data(path="data/extracted/book_titles.json") -%}
 {%- set_global book_entry = false -%}
 {%- for b in catalog.books -%}
   {%- if b.slug == slug -%}
@@ -21,7 +22,7 @@
   "data": {
     "slug": "{{ book_entry.slug }}",
     "code": "{{ book_entry.code }}",
-    "titles": {% if book_entry.titles %}{{ book_entry.titles | json_encode | safe }}{% else %}{}{% endif %},
+    "titles": {% if all_names[book_entry.slug].titles %}{{ all_names[book_entry.slug].titles | json_encode | safe }}{% else %}{}{% endif %},
     "tradition": "{{ book_entry.tradition }}",
     "collection": "{{ book_entry.collection | default(value="") }}",
     "author": "{{ book_entry.author | default(value="") }}",

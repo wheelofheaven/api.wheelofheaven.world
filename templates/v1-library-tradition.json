@@ -2,6 +2,7 @@
 {%- set lang = page.extra.lang | default(value="en") -%}
 {%- set lang_prefix = page.extra.lang_prefix | default(value="") -%}
 {%- set catalog = load_data(path="data/library/catalog.json") -%}
+{%- set all_names = load_data(path="data/extracted/book_titles.json") -%}
 {%- set_global tradition_entry = false -%}
 {%- for t in catalog.traditions -%}
   {%- if t.id == tid -%}
@@ -37,12 +38,13 @@
     {%- if not first %},{% endif -%}
     {%- set_global first = false -%}
     {%- set b_title = book.slug -%}
-    {%- if book.titles and book.titles?[lang] -%}{%- set b_title = book.titles?[lang] -%}
-    {%- elif book.titles and book.titles?.en -%}{%- set b_title = book.titles?.en -%}{%- endif %}
+    {%- if all_names[book.slug].titles and all_names[book.slug].titles?[lang] -%}{%- set b_title = all_names[book.slug].titles?[lang] -%}
+    {%- elif all_names[book.slug].titles and all_names[book.slug].titles?.en -%}{%- set b_title = all_names[book.slug].titles?.en -%}{%- endif %}
       {
         "slug": "{{ book.slug }}",
         "code": "{{ book.code }}",
         "title": {{ b_title | json_encode | safe }},
+        "versionTitle": {{ (all_names[book.slug].versionTitles?[lang] or all_names[book.slug].versionTitles?.en) | json_encode | safe }},
         "primaryLang": "{{ book.primaryLang }}",
         "chapters": {{ book.chapters | default(value=0) }},
         "paragraphs": {{ book.paragraphs | default(value=0) }},

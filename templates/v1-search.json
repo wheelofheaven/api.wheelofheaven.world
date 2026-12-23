@@ -1,4 +1,5 @@
 {%- set catalog = load_data(path="data/library/catalog.json") -%}
+{%- set all_names = load_data(path="data/extracted/book_titles.json") -%}
 {%- set wiki = load_data(path="data/extracted/wiki.json") -%}
 {%- set timeline = load_data(path="data/extracted/timeline.json") -%}
 {%- set active_books = [it for it in catalog.books if it.status == "planned"] | length -%}
@@ -33,8 +34,8 @@
         "type": "book",
         "slug": {{ book.slug | json_encode | safe }},
         "code": "{{ book.code }}",
-        "title": {% if book.titles and book.titles?.en %}{{ book.titles?.en | json_encode | safe }}{% else %}{{ book.slug | json_encode | safe }}{% endif %},
-        "titles": {% if book.titles %}{{ book.titles | json_encode | safe }}{% else %}{}{% endif %},
+        "title": {% if all_names[book.slug].titles and all_names[book.slug].titles?.en %}{{ all_names[book.slug].titles?.en | json_encode | safe }}{% else %}{{ book.slug | json_encode | safe }}{% endif %},
+        "titles": {% if all_names[book.slug].titles %}{{ all_names[book.slug].titles | json_encode | safe }}{% else %}{}{% endif %},
         "author": {{ book.author | default(value="") | json_encode | safe }},
         "tradition": "{{ book.tradition }}",
         "url": "/library/{{ book.slug }}/",
@@ -84,7 +85,7 @@
     {
       "type": "book",
       "slug": {{ book.slug | json_encode | safe }},
-      "title": {% if book.titles and book.titles?.en %}{{ book.titles?.en | json_encode | safe }}{% else %}{{ book.slug | json_encode | safe }}{% endif %},
+      "title": {% if all_names[book.slug].titles and all_names[book.slug].titles?.en %}{{ all_names[book.slug].titles?.en | json_encode | safe }}{% else %}{{ book.slug | json_encode | safe }}{% endif %},
       "text": {{ book.author | default(value="") | json_encode | safe }},
       "url": "/library/{{ book.slug }}/"
     }{% if idx < total %},{% endif %}

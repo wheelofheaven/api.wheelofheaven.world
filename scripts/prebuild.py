@@ -532,6 +532,33 @@ def process_sources() -> int:
     return count
 
 
+def build_book_titles() -> int:
+    """Collect every catalog book's titles into data/extracted/book_titles.json.
+
+    The catalog has no titles; they live in each book's _meta.json. Planned
+    books have no _meta.json yet, so their English title comes from
+    data/planned-book-titles.json. Fails when a book has no English title, so
+    that the API never falls back to showing a slug.
+    """
+    catalog = json.loads((SRC_LIBRARY / "catalog.json").read_text(encoding="utf-8"))
+    planned = json.loads((SRC_LIBRARY.parent / "planned-book-titles.json").read_text(encoding="utf-8"))
+    out: dict[str, dict] = {}
+    missing = []
+    for book in catalog.get("books", []):
+        slug = book["slug"]
+        meta_path = SRC_LIBRARY / slug / "_meta.json"
+        meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+        titles = meta.get("titles") or ({"en": planned[slug]} if slug in planned else {})
+        if not titles.get("en"):
+            missing.append(slug)
+        out[slug] = {"titles": titles, "versionTitles": meta.get("versionTitles") or {}}
+    if missing:
+        raise SystemExit(f"books without an English title: {', '.join(missing)}")
+    write_json(SRC_LIBRARY.parent / "extracted" / "book_titles.json", out)
+    print(f"  book titles: {len(out)}")
+    return len(out)
+
+
 def process_library(lang: str = DEFAULT_LANG) -> int:
     """Generate the library-prefixed content tree from data/library/catalog.json
     and per-book chapter files, for one language.
@@ -1170,6 +1197,7 @@ def main() -> int:
     OUT_DATA.mkdir(parents=True, exist_ok=True)
     OUT_CONTENT.mkdir(parents=True, exist_ok=True)
 
+    build_book_titles()
     process_all_languages()
     process_traditions()
     process_sources()

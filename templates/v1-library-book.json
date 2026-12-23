@@ -2,6 +2,7 @@
 {%- set lang = section?.extra?.lang | default(value=page?.extra?.lang) | default(value="en") -%}
 {%- set lang_prefix = section?.extra?.lang_prefix | default(value=page?.extra?.lang_prefix) | default(value="") -%}
 {%- set catalog = load_data(path="data/library/catalog.json") -%}
+{%- set all_names = load_data(path="data/extracted/book_titles.json") -%}
 {%- set_global book_entry = false -%}
 {%- for b in catalog.books -%}
   {%- if b.slug == slug -%}
@@ -15,8 +16,8 @@
 {%- if book_meta and book_meta.licensing?.output?.spdx -%}{%- set_global book_license = book_meta.licensing.output.spdx -%}
 {%- elif book_meta and book_meta.versionLicense == "Public Domain" -%}{%- set_global book_license = "LicenseRef-Public-Domain" -%}{%- endif -%}
 {%- set localized_title = slug -%}
-{%- if book_entry.titles and book_entry.titles?[lang] -%}{%- set localized_title = book_entry.titles?[lang] -%}
-{%- elif book_entry.titles and book_entry.titles?.en -%}{%- set localized_title = book_entry.titles?.en -%}{%- endif -%}
+{%- if all_names[book_entry.slug].titles and all_names[book_entry.slug].titles?[lang] -%}{%- set localized_title = all_names[book_entry.slug].titles?[lang] -%}
+{%- elif all_names[book_entry.slug].titles and all_names[book_entry.slug].titles?.en -%}{%- set localized_title = all_names[book_entry.slug].titles?.en -%}{%- endif -%}
 {%- set has_lang = book_entry.completeLangs and lang in book_entry.completeLangs -%}
 {
   "apiVersion": "v1",
@@ -31,6 +32,7 @@
     "slug": "{{ book_entry.slug }}",
     "code": "{{ book_entry.code }}",
     "title": {{ localized_title | json_encode | safe }},
+    "versionTitle": {{ (all_names[book_entry.slug].versionTitles?[lang] or all_names[book_entry.slug].versionTitles?.en) | json_encode | safe }},
     "tradition": "{{ book_entry.tradition }}",
     "collection": "{{ book_entry.collection | default(value="") }}",
     "author": "{{ book_entry.author | default(value="") }}",
