@@ -73,21 +73,30 @@ cat > public/_headers << 'EOF'
 EOF
 
 # Books with their own licence (data/library/<slug>/_meta.json
-# licensing.output.spdx other than CC0, e.g. the Raëlian books, copyrighted
-# and reproduced with permission) must not be served as X-License: CC0-1.0.
+# licensing.output.spdx other than CC0, or versionLicense "Public Domain";
+# e.g. the Raëlian books, copyrighted and reproduced with permission) must
+# not be served as X-License: CC0-1.0. Three rules per book; Cloudflare Pages
+# reads at most 100 _headers rules, so the script fails before that.
 # "! X-License" detaches the site-wide value before setting the book's own.
 python3 - >> public/_headers << 'PY'
-import json, pathlib
+import json, pathlib, sys
+rules = 0
 for meta in sorted(pathlib.Path("data/library").glob("*/_meta.json")):
     try:
-        spdx = ((json.loads(meta.read_text(encoding="utf-8")).get("licensing") or {}).get("output") or {}).get("spdx")
+        data = json.loads(meta.read_text(encoding="utf-8"))
     except ValueError:
         continue
+    spdx = ((data.get("licensing") or {}).get("output") or {}).get("spdx")
+    if not spdx and data.get("versionLicense") == "Public Domain":
+        spdx = "LicenseRef-Public-Domain"
     if not spdx or spdx == "CC0-1.0":
         continue
     slug = meta.parent.name
     for path in (f"/v1/library/books/{slug}/*", f"/v1/:lang/library/books/{slug}/*", f"/v1/passages/{slug}/*"):
         print(f"\n{path}\n  ! X-License\n  X-License: {spdx}")
+        rules += 1
+if rules > 80:
+    sys.exit(f"postbuild: {rules} per-book X-License rules; Cloudflare reads at most 100 _headers rules in all")
 PY
 
 # _redirects: keep historical .json-extension URLs working, alias bare paths to dirs.
