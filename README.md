@@ -1,4 +1,11 @@
-# Wheel of Heaven API
+<p align="center">
+  <a href="https://api.wheelofheaven.world/v1/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+      <img alt="Wheel of Heaven API: the library and the wiki as static JSON" src=".github/assets/banner-light.png" width="100%">
+    </picture>
+  </a>
+</p>
 
 Static JSON API for Wheel of Heaven library and content data.
 
