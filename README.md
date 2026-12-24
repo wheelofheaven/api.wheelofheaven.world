@@ -171,4 +171,4 @@ For the architectural context (who consumes the API, how it's built, how it sits
 
 ## License
 
-CC0-1.0 (Public Domain)
+CC0-1.0 for the code and the wiki, timeline, article and news texts. Library books keep their own terms, given in the `license` and `licensing` fields of each book. Some are all rights reserved. See [LICENSE](LICENSE).
