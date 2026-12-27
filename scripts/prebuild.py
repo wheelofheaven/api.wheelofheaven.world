@@ -110,13 +110,18 @@ _CLAIM_RE = re.compile(
     re.S,
 )
 _MD_LINK_RE = re.compile(r'\[([^\]]+)\]\([^)]*\)')
+# A claim may wrap other components: {% <wiki …> %}words{% </wiki> %} keeps its words,
+# {{ <footnote … /> }} has none of its own.
+_COMPONENT_SELF_RE = re.compile(r'\{\{-?\s*<\w+.*?/>\s*-?\}\}', re.S)
+_COMPONENT_TAG_RE = re.compile(r'\{%-?\s*</?\w+(?:[^%]|%(?!\}))*?%\}', re.S)
 
 
 def extract_inline_claims(body: str) -> list[dict]:
     """The page's inline claim markers as data: label, record id, plain text."""
     out = []
     for m in _CLAIM_RE.finditer(body):
-        text = _MD_LINK_RE.sub(r'\1', m.group("body"))
+        text = _COMPONENT_TAG_RE.sub('', _COMPONENT_SELF_RE.sub('', m.group("body")))
+        text = _MD_LINK_RE.sub(r'\1', text)
         text = re.sub(r'[*_`]', '', text)
         text = re.sub(r'\s+', ' ', text).strip()
         item = {"label": m.group("type"), "text": text}
