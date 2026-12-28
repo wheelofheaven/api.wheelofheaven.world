@@ -30,7 +30,8 @@
     "publicationYear": {% if book_entry.publicationYear %}{{ book_entry.publicationYear }}{% else %}null{% endif %},
     "chapters": {{ book_entry.chapters | default(value=0) }},
     "paragraphs": {{ book_entry.paragraphs | default(value=0) }},
-    "status": "{{ book_entry.status | default(value="unknown") }}",
+    {% if book_meta and book_meta.notice %}"notice": {{ book_meta.notice | json_encode | safe }},
+    {% endif %}"status": "{{ book_entry.status | default(value="unknown") }}",
     "tags": {% if book_entry.tags %}{{ book_entry.tags | json_encode | safe }}{% else %}[]{% endif %},
     "version": {% if book_meta and book_meta.version %}{{ book_meta.version | json_encode(pretty=true) | safe }}{% else %}null{% endif %}
   },

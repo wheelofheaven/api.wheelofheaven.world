@@ -30,7 +30,8 @@
     "refId": "{{ chapter.refId | default(value="") }}",
     "title": {{ ch_title | json_encode | safe }},
     "license": {{ book_license | json_encode | safe }},
-    "translation": {% if chapter.translation %}{{ chapter.translation | json_encode | safe }}{% else %}null{% endif %},
+    {% if book_meta and book_meta.notice %}"notice": {{ book_meta.notice | json_encode | safe }},
+    {% endif %}"translation": {% if chapter.translation %}{{ chapter.translation | json_encode | safe }}{% else %}null{% endif %},
     "segments": {% if chapter.segments %}{{ chapter.segments | json_encode(pretty=true) | safe }}{% else %}[]{% endif %},
     "lines": {% if chapter.lines %}{{ chapter.lines | json_encode(pretty=true) | safe }}{% else %}[]{% endif %},
     "paragraphs": [
