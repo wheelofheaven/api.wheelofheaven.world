@@ -214,7 +214,7 @@ def build() -> tuple[int, int]:
                         unit["original"] = orig
                     if u.get("text"):
                         unit.setdefault("i18n", {})[primary_lang] = u["text"]
-                for key in ("translit", "rasm", "witness_primary", "text_lang"):
+                for key in ("translit", "cuneiform", "cuneiform_confidence", "hieroglyphs", "rasm", "witness_primary", "text_lang"):
                     if u.get(key):
                         unit[key] = u[key]
                 if u.get("i18n"):
