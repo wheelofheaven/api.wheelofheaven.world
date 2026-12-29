@@ -48,7 +48,7 @@
    "total_years_mt": null,
    "total_years_sp": null,
    "total_years_lxx": null,
-   "reference": "SKL 3–4 (ETCSL 2.1.1)",
+   "reference": "SKL i:3–4 (prism W-B 444)",
    "note": "",
    "woh_library": "https://www.wheelofheaven.world/library/sumerian-king-list-woh/#c1p3"
   },
@@ -71,9 +71,9 @@
    "total_years_mt": null,
    "total_years_sp": null,
    "total_years_lxx": null,
-   "reference": "SKL 5 (ETCSL 2.1.1)",
+   "reference": "SKL i:5 (prism W-B 444)",
    "note": "",
-   "woh_library": "https://www.wheelofheaven.world/library/sumerian-king-list-woh/#c1p5"
+   "woh_library": "https://www.wheelofheaven.world/library/sumerian-king-list-woh/#c1p4"
   },
   {
    "id": "skl-03-enmenluana",
@@ -94,9 +94,9 @@
    "total_years_mt": null,
    "total_years_sp": null,
    "total_years_lxx": null,
-   "reference": "SKL 11–12 (ETCSL 2.1.1)",
+   "reference": "SKL i:11–12 (prism W-B 444)",
    "note": "",
-   "woh_library": "https://www.wheelofheaven.world/library/sumerian-king-list-woh/#c1p11"
+   "woh_library": "https://www.wheelofheaven.world/library/sumerian-king-list-woh/#c1p8"
   },
   {
    "id": "skl-04-enmengalana",
@@ -117,9 +117,9 @@
    "total_years_mt": null,
    "total_years_sp": null,
    "total_years_lxx": null,
-   "reference": "SKL 13–14 (ETCSL 2.1.1)",
+   "reference": "SKL i:13–14 (prism W-B 444)",
    "note": "",
-   "woh_library": "https://www.wheelofheaven.world/library/sumerian-king-list-woh/#c1p13"
+   "woh_library": "https://www.wheelofheaven.world/library/sumerian-king-list-woh/#c1p9"
   },
   {
    "id": "skl-05-dumuzid",
@@ -140,9 +140,9 @@
    "total_years_mt": null,
    "total_years_sp": null,
    "total_years_lxx": null,
-   "reference": "SKL 15 (ETCSL 2.1.1)",
+   "reference": "SKL i:15 (prism W-B 444)",
    "note": "",
-   "woh_library": "https://www.wheelofheaven.world/library/sumerian-king-list-woh/#c1p15"
+   "woh_library": "https://www.wheelofheaven.world/library/sumerian-king-list-woh/#c1p10"
   },
   {
    "id": "skl-06-ensipadzidana",
@@ -163,9 +163,9 @@
    "total_years_mt": null,
    "total_years_sp": null,
    "total_years_lxx": null,
-   "reference": "SKL 20–21 (ETCSL 2.1.1)",
+   "reference": "SKL i:20–21 (prism W-B 444)",
    "note": "",
-   "woh_library": "https://www.wheelofheaven.world/library/sumerian-king-list-woh/#c1p20"
+   "woh_library": "https://www.wheelofheaven.world/library/sumerian-king-list-woh/#c1p14"
   },
   {
    "id": "skl-07-enmendurana",
@@ -186,9 +186,9 @@
    "total_years_mt": null,
    "total_years_sp": null,
    "total_years_lxx": null,
-   "reference": "SKL 26–27 (ETCSL 2.1.1)",
+   "reference": "SKL i:26–27 (prism W-B 444)",
    "note": "",
-   "woh_library": "https://www.wheelofheaven.world/library/sumerian-king-list-woh/#c1p26"
+   "woh_library": "https://www.wheelofheaven.world/library/sumerian-king-list-woh/#c1p18"
   },
   {
    "id": "skl-08-ubaratutu",
@@ -209,9 +209,9 @@
    "total_years_mt": null,
    "total_years_sp": null,
    "total_years_lxx": null,
-   "reference": "SKL 32–33 (ETCSL 2.1.1)",
+   "reference": "SKL i:32–33 (prism W-B 444)",
    "note": "Last king before the Flood; the WB-444 recension has no Ziusudra — other witnesses (WB-62, the Dynastic Chronicle, Berossos) add a flood hero at Shuruppak.",
-   "woh_library": "https://www.wheelofheaven.world/library/sumerian-king-list-woh/#c1p32"
+   "woh_library": "https://www.wheelofheaven.world/library/sumerian-king-list-woh/#c1p22"
   },
   {
    "id": "ber-01-aloros",
